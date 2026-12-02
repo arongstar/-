@@ -1,54 +1,75 @@
-// 허브(여러 사이트를 모아 보여 주는 곳)가 읽어 가는 사이트 정보 파일: /hub.json
-// 빌드할 때마다 교안·슬라이드 목록에서 자동으로 만들어져요. 직접 고칠 필요가 없어요.
-// 강사 이름 같은 개인 정보는 넣지 않아요.
+/**
+ * hub.json — 「아롱별 교실」 허브가 빌드할 때 읽어 가는 목록 (디지털·AI 연수 교안 사이트용)
+ *
+ * 넣는 곳: 교안 사이트 저장소(arongstar/-)의  src/pages/hub.json.ts  (이 파일 그대로)
+ * 결과 주소: https://arongstar.github.io/-/hub.json
+ *
+ * 교안(src/content/lessons)과 사이트 모음(src/data/sites.yaml)을 그대로 읽으므로,
+ * 교안을 새로 올리면 이 파일은 손대지 않아도 허브에 자동으로 들어갑니다.
+ * 제목·요약·날짜·태그·주소만 내보내고 개인정보는 넣지 않습니다.
+ */
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../site.config';
+import { url } from '../lib/url';
+import { lessonsWithDeck } from '../lib/deck';
 
-const day = (d: Date) => d.toISOString().slice(0, 10);
+export const prerender = true;
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const origin = (site?.origin ?? '').replace(/\/$/, '');
-  const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${origin}${base}/${path.replace(/^\//, '')}`);
+  // 배포할 때 SITE_URL 이 채워짐. 로컬 빌드에서는 실제 주소를 기본값으로 쓴다.
+  const origin = site ?? new URL('https://arongstar.github.io');
+  const abs = (path: string) => new URL(url(path), origin).href;
+  const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
-  const lessons = (await getCollection('lessons', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
-  const decks = new Set((await getCollection('decks')).map((d) => d.id));
-  const siteCount = (await getCollection('sites')).length;
+  const decks = await lessonsWithDeck();
+  const lessons = (await getCollection('lessons', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .map((lesson) => {
+      const d = lesson.data;
+      const page = abs(`/lessons/${lesson.id}/`);
+      const links = [
+        { label: '교안 보기', url: page },
+        ...(decks.has(lesson.id) ? [{ label: '발표 슬라이드', url: abs(`/slides/${lesson.id}/`) }] : []),
+        { label: 'PDF', url: abs(`/pdf/${lesson.id}.pdf`) },
+      ];
+      return {
+        id: lesson.id,
+        type: 'lesson' as const,
+        title: d.title,
+        description: d.summary,
+        url: page,
+        date: ymd(d.date),
+        tags: d.tags,
+        emoji: '📘',
+        duration: d.duration,
+        links,
+        thumbnail: d.cover ? abs(d.cover) : undefined,
+      };
+    });
 
-  const body = {
+  const sites = (await getCollection('sites')).map((s) => ({
+    id: `site-${s.id}`,
+    type: 'site' as const,
+    title: s.data.name,
+    description: s.data.description,
+    url: s.data.url,
+    tags: [s.data.category, s.data.use],
+    emoji: '🔗',
+  }));
+
+  const feed = {
     version: 1,
-    type: 'lesson-site',
-    name: SITE.title,
-    shortName: SITE.shortTitle,
-    description: SITE.description,
-    url: abs('/'),
-    image: abs('/images/covers/home.jpg'),
-    language: 'ko',
-    audience: '초등 교사',
-    updated: lessons.length ? day(lessons[0].data.date) : null,
-    counts: { lessons: lessons.length, sites: siteCount },
-    links: { lessons: abs('/#lessons'), sites: abs('/sites') },
-    tags: [...new Set(lessons.flatMap((l) => l.data.tags))],
-    lessons: lessons.map((l) => ({
-      id: l.id,
-      title: l.data.title,
-      summary: l.data.summary,
-      date: day(l.data.date),
-      duration: l.data.duration ?? null,
-      audience: l.data.audience,
-      tags: l.data.tags,
-      url: abs(`/lessons/${l.id}/`),
-      image: l.data.cover ? abs(l.data.cover) : null,
-      pdf: abs(`/pdf/${l.id}.pdf`),
-      slides: decks.has(l.id) ? abs(`/slides/${l.id}/`) : null,
-      slidesPdf: decks.has(l.id) ? abs(`/pdf/${l.id}-slides.pdf`) : null,
-    })),
+    site: {
+      id: 'lessons',
+      title: SITE.title,
+      url: abs('/'),
+      updatedAt: lessons[0]?.date ?? ymd(new Date()),
+    },
+    items: [...lessons, ...sites],
   };
 
-  return new Response(JSON.stringify(body, null, 2), {
+  return new Response(JSON.stringify(feed, null, 2), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
