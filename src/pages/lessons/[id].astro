@@ -71,16 +71,27 @@ const hasDeck = (await lessonsWithDeck()).has(lesson.id);
           <ul class="material-list">
             {lesson.data.materials.map((m) => (
               <li>
-                <a
-                  href={url(m.file)}
-                  {...(isExternal(m.file) ? { target: '_blank', rel: 'noopener' } : { download: fileName(m.file) })}
-                >
-                  <span class="material-icon" aria-hidden="true">{isExternal(m.file) ? '🔗' : '⬇'}</span>
-                  <span>
-                    <strong>{m.title}</strong>
-                    {m.description && <small>{m.description}</small>}
-                  </span>
-                </a>
+                {!m.file ? (
+                  <div class="material-onsite">
+                    <span class="material-icon" aria-hidden="true">🔒</span>
+                    <span>
+                      <strong>{m.title}</strong>
+                      {m.description && <small>{m.description}</small>}
+                      <small class="onsite-note">연수에 참여하면 받을 수 있어요</small>
+                    </span>
+                  </div>
+                ) : (
+                  <a
+                    href={url(m.file)}
+                    {...(isExternal(m.file) ? { target: '_blank', rel: 'noopener' } : { download: fileName(m.file) })}
+                  >
+                    <span class="material-icon" aria-hidden="true">{isExternal(m.file) ? '🔗' : '⬇'}</span>
+                    <span>
+                      <strong>{m.title}</strong>
+                      {m.description && <small>{m.description}</small>}
+                    </span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

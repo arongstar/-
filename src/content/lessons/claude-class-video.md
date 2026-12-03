@@ -14,7 +14,7 @@ materials:
     file: /files/claude-class-video/연수인트로.mp4
     description: 12.5초 · 도입·인트로 영상 예시
   - title: 영상 원본 묶음 (.zip)
-    file: /files/claude-class-video/수업영상_원본_HyperFrames.zip
+    onsite: true
     description: 위 두 영상의 HyperFrames 원본 — 클로드에게 주고 "우리 단원으로 바꿔 줘"
   - title: 스토리보드 활동지 (.docx)
     file: /files/claude-class-video/수업영상_스토리보드_활동지.docx
@@ -39,7 +39,7 @@ sites: [claude-code, hyperframes, remotion, openmontage, higgsfield]
 
 - 노트북 (Windows 또는 Mac) — 영상은 내 컴퓨터에서 만들어져요.
 - **Claude 유료 요금제**(Pro 이상)와 **Claude 데스크톱 앱** — 왼쪽 메뉴의 *Code* 를 써요.
-- 오른쪽(휴대폰은 위쪽) **자료 내려받기**의 영상 원본 묶음과 스토리보드 활동지
+- 오른쪽(휴대폰은 위쪽) **자료 내려받기**의 스토리보드 활동지, 그리고 연수 때 받은 영상 원본 묶음
 
 > 💡 영상 작업은 대화보다 사용량을 많이 써요. 처음에는 **1분 이내** 짧은 영상부터 만들어 보세요.
 

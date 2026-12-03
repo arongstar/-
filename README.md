@@ -76,7 +76,11 @@ materials:
     description: 한글 파일
   - title: 발표 자료
     file: https://docs.google.com/presentation/d/...   # 외부 링크도 됩니다
+  - title: 완성 코드 (.zip)
+    onsite: true      # 공개하지 않고 연수 때만 나눠 주는 자료 → 「연수 때 받을 수 있어요」로 표시
 ```
+
+> **선택 공개 (2026-12-04~):** 편집 가능한 원본(영상 원본 묶음 등), 완성·정답 코드, 강사 노트, 평가 문항은 이 저장소에 올리지 않고 `onsite: true` 로만 적어요. 저장소가 공개라서 올리는 순간 누구나 받을 수 있어요. 실제 파일은 선생님 컴퓨터의 「연수-배포자료」 폴더에 있어요.
 
 > 큰 파일(수십 MB 이상, 영상 등)은 구글 드라이브에 올리고 링크로 연결하는 것을 추천해요. (GitHub은 파일 하나당 100MB 제한)
 
@@ -156,7 +160,6 @@ npm run dev
 
 ## 폴더 구조
 
-- `apps-script/` : Apps Script 웹앱 4종의 원본 코드와 테스트. 코드를 고친 뒤 `python3 apps-script/package.py` 로 내려받기용 zip 을 다시 만들고, `node apps-script/test/test-B.cjs` 처럼 테스트할 수 있어요.
 
 ```
 src/content/lessons/   교안 (.md 파일 하나 = 교안 하나)
