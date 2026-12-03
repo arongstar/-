@@ -103,6 +103,8 @@ button { font: inherit; cursor: pointer; }
 .nav a.active { color: var(--accent-strong); background: var(--accent-soft); }
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 20px 0; }
+.site-footer .site-credit { margin-top: 6px; font-size: 13px; }
+.site-footer .site-credit a { color: inherit; text-underline-offset: 2px; }
 
 /* Buttons & chips */
 .btn {
