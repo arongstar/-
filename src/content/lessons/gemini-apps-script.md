@@ -8,7 +8,7 @@ duration: 100분
 tags: [제미나이, Apps Script, 웹앱, 구글 시트, 학급 운영, 프롬프트]
 materials:
   - title: 완성 코드 — 우리 반 복습 퀴즈 (.zip)
-    file: /files/gemini-apps-script/우리반_복습퀴즈_완성코드.zip
+    onsite: true
     description: 제미나이 코드가 안 될 때 비교해 보는 참고용 · Code.gs · Index.html · 사용법
   - title: 프롬프트 모음 (.txt)
     file: /files/gemini-apps-script/제미나이_웹앱_프롬프트.txt
@@ -330,4 +330,4 @@ sites: [gemini, apps-script, padlet]
 - **주문서(설계)가 반**이에요. 코드는 제미나이가 써요.
 - 선생님은 **붙여 넣기 · setup · 배포** 세 가지만 기억하면 돼요.
 - 코드를 고치면 **새 버전**으로 배포해요. 주소는 그대로예요.
-- 제미나이 코드가 잘 안 되면 **완성 코드**(자료 내려받기)와 비교해 보세요.
+- 제미나이 코드가 잘 안 되면 **완성 코드**(연수 때 받은 자료)와 비교해 보세요.

@@ -19,11 +19,11 @@ materials:
   - title: D. 우리 반 독서 기록장 — 시트 사본 만들기
     file: https://docs.google.com/spreadsheets/d/1mBzeBOCm9DNVzSnab87kYOLI-7hVw7HfqTmb9P05ozQ/copy
     description: 학급 설정·학생·독서 시트
-  - title: 웹앱 코드 4종 한 번에 받기 (.zip)
-    file: /files/apps-script/앱스스크립트_웹앱_4종.zip
+  - title: 웹앱 코드 4종 묶음 (.zip)
+    onsite: true
     description: 앱마다 Code.gs · Index.html · 사용법.txt
-  - title: B 코드만 받기 (.zip)
-    file: /files/apps-script/B_배움기록장_평가대시보드.zip
+  - title: B 코드만 (.zip)
+    onsite: true
     description: 배움 기록장 + 평가 대시보드
 sites: [apps-script, gb-aischool, claude, gemini]
 ---
@@ -45,7 +45,7 @@ sites: [apps-script, gb-aischool, claude, gemini]
 
 - 노트북과 크롬 브라우저
 - **학교 구글 계정**: 경북은 **경북AI배움터 계정**이 구글 클래스룸과 연동되어 있어요. 학생들도 같은 학교 계정으로 로그인해요.
-- 오른쪽(휴대폰은 위쪽) **자료 내려받기**의 시트 사본 링크와 코드 묶음
+- 오른쪽(휴대폰은 위쪽) **자료 내려받기**의 시트 사본 링크, 그리고 연수 때 받은 코드 묶음
 
 > ⚠ 개인 Gmail이 아니라 **학교 구글 계정으로 로그인한 상태**에서 사본을 만들고 배포해야 해요. 크롬에 계정이 여러 개 로그인되어 있으면 엉뚱한 계정으로 열릴 수 있으니, 학교 계정만 로그인한 크롬 프로필을 쓰는 것을 추천해요.
 

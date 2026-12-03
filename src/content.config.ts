@@ -16,13 +16,19 @@ const lessons = defineCollection({
     cover: z.string().optional(),
     tags: z.array(z.string()).default([]),
     // 다운로드 자료: file 은 public/files 아래 경로 또는 외부 링크(구글 드라이브 등)
+    // 공개하지 않고 연수 때만 나눠 주는 자료는 file 대신 onsite: true (화면에 「연수 때 받을 수 있어요」)
     materials: z
       .array(
-        z.object({
-          title: z.string(),
-          file: z.string(),
-          description: z.string().optional(),
-        }),
+        z
+          .object({
+            title: z.string(),
+            file: z.string().optional(),
+            onsite: z.boolean().default(false),
+            description: z.string().optional(),
+          })
+          .refine((m) => (m.onsite ? !m.file : !!m.file), {
+            message: 'materials 에는 file 또는 onsite: true 중 하나만 적어요',
+          }),
       )
       .default([]),
     // 이 교안에서 소개하는 사이트 (src/data/sites.yaml 의 id)

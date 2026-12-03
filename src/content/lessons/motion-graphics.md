@@ -14,7 +14,7 @@ materials:
     file: /files/motion-graphics/우리반1년_v2_고친뒤.mp4
     description: 21초 · 효과음 3번 · 7가지 방법을 모두 넣은 버전
   - title: 영상 원본 묶음 (.zip)
-    file: /files/motion-graphics/숫자로보는우리반1년_원본_HyperFrames.zip
+    onsite: true
     description: v1·v2 원본 — 클로드에게 주고 "우리 반 숫자로 바꿔 줘"
   - title: 설계·고치기 활동지 (.docx)
     file: /files/motion-graphics/모션그래픽_설계·고치기_활동지.docx
@@ -225,7 +225,7 @@ npx hyperframes check 로 점검하고, 오류와 경고를 쉬운 말로 설명
 
 ## 7. ✋ 실습③ 우리 반 숫자로 바꾸고 MP4 만들기
 
-[원본 묶음(.zip)](/files/motion-graphics/숫자로보는우리반1년_원본_HyperFrames.zip)을 내려받아 압축을 풀고, 클로드 코드에서 그 폴더를 열어요.
+연수 때 받은 **원본 묶음(.zip)** 의 압축을 풀고, 클로드 코드에서 그 폴더를 열어요.
 
 ```prompt 우리 반 숫자로 바꾸기
 2_고친뒤_v2 폴더의 영상을 우리 반 숫자로 바꿔 줘.

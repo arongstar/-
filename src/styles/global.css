@@ -232,6 +232,11 @@ button { font: inherit; cursor: pointer; }
 .material-list strong { display: block; }
 .material-list small { color: var(--muted); display: block; line-height: 1.5; }
 .material-icon { font-size: 18px; line-height: 1.5; }
+.material-onsite {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px;
+  border: 1px dashed var(--line); color: var(--text);
+}
+.material-list .onsite-note { color: var(--accent); font-weight: 600; margin-top: 2px; }
 
 /* Prose */
 .prose { font-size: calc(17px * var(--content-scale)); min-width: 0; }
