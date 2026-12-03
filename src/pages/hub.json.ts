@@ -2,7 +2,7 @@
  * hub.json — 「아롱별 교실」 허브가 빌드할 때 읽어 가는 목록 (디지털·AI 연수 교안 사이트용)
  *
  * 넣는 곳: 교안 사이트 저장소(arongstar/-)의  src/pages/hub.json.ts  (이 파일 그대로)
- * 결과 주소: https://arongstar.github.io/-/hub.json
+ * 결과 주소: https://arongstar.kr/-/hub.json
  *
  * 교안(src/content/lessons)과 사이트 모음(src/data/sites.yaml)을 그대로 읽으므로,
  * 교안을 새로 올리면 이 파일은 손대지 않아도 허브에 자동으로 들어갑니다.
@@ -18,7 +18,7 @@ export const prerender = true;
 
 export const GET: APIRoute = async ({ site }) => {
   // 배포할 때 SITE_URL 이 채워짐. 로컬 빌드에서는 실제 주소를 기본값으로 쓴다.
-  const origin = site ?? new URL('https://arongstar.github.io');
+  const origin = site ?? new URL('https://arongstar.kr');
   const abs = (path: string) => new URL(url(path), origin).href;
   const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
