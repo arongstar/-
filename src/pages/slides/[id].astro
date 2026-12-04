@@ -58,7 +58,7 @@ const short = lesson.data.title.split(' — ')[0];
   <body>
     <div class="stage" id="stage">
       <div class="stage-inner" id="inner">
-        <Deck deck={deck} lessonDate={lesson.data.date} mode="web" qrSvg={qrSvg} onlineUrl={onlineUrl} />
+        <Deck deck={deck} lessonDate={lesson.data.date} lessonId={lesson.id} mode="web" qrSvg={qrSvg} onlineUrl={onlineUrl} />
       </div>
     </div>
     <div class="progress" id="progress"></div>

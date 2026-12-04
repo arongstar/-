@@ -245,10 +245,15 @@
 .center-text { font-size: 25px; color: var(--muted); }
 .slide-break { background: #fdf1e7; }
 .slide-thanks { background: linear-gradient(135deg, #fdf3e6 0%, #fbf8f1 55%, #eef5f1 100%); }
-.thanks-qr { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
-.thanks-qr .qr { width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 12px; }
+.thanks { gap: 12px; }
+.thanks .big-title { font-size: 56px; }
+.thanks .center-text { font-size: 22px; max-width: 980px; }
+.thanks-qrs { display: flex; justify-content: center; gap: 48px; margin-top: 8px; }
+.thanks-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 220px; }
+.thanks-qr .qr { width: 190px; height: 190px; background: #fff; padding: 10px; border-radius: 12px; box-shadow: 0 2px 10px rgba(28, 37, 64, 0.08); }
 .thanks-qr .qr svg { width: 100%; height: 100%; display: block; }
-.thanks-qr span { font-size: 16px; color: var(--muted); }
+.thanks-qr b { font-size: 22px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+.thanks-qr span { font-size: 15px; color: var(--muted); white-space: nowrap; }
 .thanks-who { font-size: 20px; font-weight: 700; color: var(--ink); }
 
 /* 그림 위 번호 표시 · 예시 그림 표시 */
