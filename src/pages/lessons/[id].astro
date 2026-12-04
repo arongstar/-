@@ -20,6 +20,8 @@ const stats = lessonStats(lesson.body ?? '', lesson.data.materials.length);
 const pdfHref = url(`/pdf/${lesson.id}.pdf`);
 const pdfName = `${lesson.data.title.split(' — ')[0]} 교안.pdf`;
 const hasDeck = (await lessonsWithDeck()).has(lesson.id);
+// 연수 때만 나눠 주는 자료(onsite)는 허브의 「연수 자료 받기」에서 참여 코드로 받는다
+const TRAINING_URL = 'https://arongstar.kr/training/';
 ---
 <Base title={lesson.data.title} description={lesson.data.summary}>
   <nav class="breadcrumb"><a href={url('/')}>← 교안 목록</a></nav>
@@ -72,14 +74,15 @@ const hasDeck = (await lessonsWithDeck()).has(lesson.id);
             {lesson.data.materials.map((m) => (
               <li>
                 {!m.file ? (
-                  <div class="material-onsite">
+                  <a class="material-onsite" href={TRAINING_URL}>
                     <span class="material-icon" aria-hidden="true">🔒</span>
                     <span>
                       <strong>{m.title}</strong>
                       {m.description && <small>{m.description}</small>}
                       <small class="onsite-note">연수에 참여하면 받을 수 있어요</small>
+                      <small class="onsite-go">참여하셨다면 참여 코드로 받기 →</small>
                     </span>
-                  </div>
+                  </a>
                 ) : (
                   <a
                     href={url(m.file)}
