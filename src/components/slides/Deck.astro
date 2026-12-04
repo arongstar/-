@@ -5,15 +5,19 @@
 import '../../styles/slides.css';
 import { INSTRUCTOR } from '../../site.config';
 import { url, formatDate } from '../../lib/url';
+import { closingQrs } from '../../lib/deck';
 
 interface Props {
   deck: any;
   lessonDate: Date;
+  lessonId: string;
   mode: 'web' | 'pdf';
   qrSvg: string;
   onlineUrl: string;
 }
-const { deck, lessonDate, mode, qrSvg, onlineUrl } = Astro.props;
+const { deck, lessonDate, lessonId, mode, qrSvg, onlineUrl } = Astro.props;
+// 마지막 장: 오늘 교안 + 연수 자료 받기 + 후기 남기기 (모든 슬라이드에 같게)
+const closing = await closingQrs(lessonId);
 const isPdf = mode === 'pdf';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -273,9 +277,19 @@ pages.push(...deck.slides, { type: 'thanks' });
           <div class="center thanks">
             <h2 class="big-title">감사합니다</h2>
             <p class="center-text" set:html={fmt(deck.thanks || '교안 · 예시 프롬프트 · 실습 자료는 언제든 이 주소에서 다시 볼 수 있어요.')} />
-            <div class="thanks-qr">
-              <div class="qr" set:html={qrSvg} />
-              <span>{shortUrl}</span>
+            <div class="thanks-qrs">
+              <div class="thanks-qr">
+                <div class="qr" set:html={qrSvg} />
+                <b>오늘 교안</b>
+                <span>{shortUrl}</span>
+              </div>
+              {closing.map((q) => (
+                <div class="thanks-qr">
+                  <div class="qr" set:html={q.svg} />
+                  <b>{q.label}</b>
+                  <span>{q.short}</span>
+                </div>
+              ))}
             </div>
             {isPdf && <p class="thanks-who">{instructor}</p>}
           </div>

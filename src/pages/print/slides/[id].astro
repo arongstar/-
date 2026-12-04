@@ -26,6 +26,6 @@ const { onlineUrl, qrSvg } = await lessonQr(Astro.site, lesson.id);
     </style>
   </head>
   <body>
-    <Deck deck={deck} lessonDate={lesson.data.date} mode="pdf" qrSvg={qrSvg} onlineUrl={onlineUrl} />
+    <Deck deck={deck} lessonDate={lesson.data.date} lessonId={lesson.id} mode="pdf" qrSvg={qrSvg} onlineUrl={onlineUrl} />
   </body>
 </html>
