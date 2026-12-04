@@ -237,6 +237,8 @@ button { font: inherit; cursor: pointer; }
   border: 1px dashed var(--line); color: var(--text);
 }
 .material-list .onsite-note { color: var(--accent); font-weight: 600; margin-top: 2px; }
+.material-list a.material-onsite { background: transparent; }
+.material-list .onsite-go { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Prose */
 .prose { font-size: calc(17px * var(--content-scale)); min-width: 0; }
