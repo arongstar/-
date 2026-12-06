@@ -1,0 +1,269 @@
+# 「AI 브라우저로 업무 가볍게」 발표 슬라이드
+# 표지 · 강사 소개(PDF만) · 감사합니다 장은 자동으로 붙어요.
+# 연수 때 쓰는 PPT(발표자 노트 포함)는 「연수 자료 받기」에서 나눠요. 이 웹 슬라이드는 같은 흐름을 짧게 줄인 것이에요.
+lesson: ai-browser-work
+badge: AI 브라우저 · 초등 교원 연수
+title: "일을 대신해 주는\nAI 브라우저"
+parts:
+  - "1부  이해하고, 설치하고, 첫 일 맡기기"
+  - "2부  숨은 기능과 교사 업무 시나리오"
+  - "3부  반복 업무 · 다른 브라우저 · 안전"
+cover: /images/covers/ai-browser-work.jpg
+thanks: "실습 놀이터 · 한글 학습지 틀 · 실습 활동지는 온라인 교안에서 언제든 다시 받을 수 있어요."
+
+slides:
+  - type: guide
+    title: 연수 안내
+    have:
+      - "📘  오늘 교안 (웹 · PDF)"
+      - "🧪  실습 놀이터 (가짜 게시판 · 메일함)"
+      - "💬  예시 지시문 [복사]"
+      - "📝  한글 학습지 틀 · 실습 활동지"
+    need:
+      - { title: 학교 PC 또는 노트북, text: "설치 가능한 것 · Windows 10 22H2+ / macOS 15+" }
+      - { title: 이메일 주소, text: "Aside 계정 만들기" }
+      - { title: "(있으면) Claude · ChatGPT 구독", text: "없으면 무료 크레딧으로" }
+
+  - type: flow
+    title: 오늘의 흐름 (2시간)
+    columns:
+      - label: 1부 · 45분
+        title: 이해하고 첫 일 맡기기
+        items: [챗봇과 AI 브라우저, "실습① 설치하고 시작", 지시문 4요소, "실습② 첫 일 시켜 보기"]
+      - label: 2부 · 40분
+        title: 기능과 업무 시나리오
+        items: ["Lasso · 번역 · 화면 나누기", "공고 · 답장 · 번역 · 학습지 · 영상", "실습③ 내 업무 맡기기"]
+      - label: 3부 · 35분
+        title: "반복 · 고르기 · 안전"
+        items: [스킬과 루틴, 다른 AI 브라우저, "권한 설정 · 숨은 명령", 안전 약속 5가지]
+    note:
+      title: 실습은 모두 ‘실습 놀이터’에서
+      text: 지어낸 기관 · 사람 · 내용이라 개인정보 걱정 없이 연습해요
+
+  - type: break
+    title: "이런 일, 하루에\n몇 번 하세요?"
+    text: "공지 들락거리기 · 비슷한 안내문 또 쓰기 · 번역하고 옮겨 적기 — 이런 ‘손으로 하는 반복’을 맡겨 봐요"
+
+  - type: section
+    part: 1부
+    title: "이해하고,\n첫 일 맡기기"
+    lead: 물어보기에서 맡기기로
+    items: [챗봇과 AI 브라우저, "실습① 설치하고 시작", 지시문 4요소, "실습② 첫 일 시켜 보기"]
+    image: /images/ai-browser-work/slides/notice.jpg
+
+  - type: compare
+    tag: 차이
+    title: 챗봇은 답을 주고, AI 브라우저는 일을 해요
+    columns:
+      - title: AI 챗봇
+        items: [대화창에서 답을 줘요, 결과는 내가 직접 옮겨요, 묻고 답하는 방식]
+      - title: AI 브라우저 (AI 에이전트)
+        items: ["목표를 주면 **직접 해요**", "브라우저에서 클릭 · 입력 · 정리", 내가 로그인한 사이트에서 일해요]
+    note:
+      title: 브라우저 속에 일꾼이 한 명 들어 있다
+      text: Aside는 크롬과 같은 바탕(크로미움)의 독립 브라우저예요
+
+  - type: list
+    tag: Aside
+    title: Aside는 AI 일꾼이 들어 있는 브라우저
+    image: /images/ai-browser-work/slides/what.jpg
+    items:
+      - { title: 내 계정으로 일해요, text: "내가 로그인한 사이트에서 작업" }
+      - { title: 기록은 내 컴퓨터에, text: "작업 · 기억은 기본적으로 내 PC에 저장" }
+      - { title: 윈도우 · 맥, text: "Windows 10(22H2+) · 11 · macOS 15+" }
+      - { title: 13세 이상 가입, text: "오늘은 선생님 업무용으로" }
+
+  - type: steps
+    tag: 실습 ①
+    title: 설치하고 시작하기 (10분)
+    steps:
+      - { title: 설치, text: "aside.com/download" }
+      - { title: 계정 만들기, text: "이메일로" }
+      - { title: 가져오기, text: "크롬 · 엣지의\n북마크 · 로그인" }
+      - { title: 언어 확인, text: "Settings ›\nGeneral › Languages" }
+    note:
+      title: 학교 PC는 설치해도 되는지 먼저 확인해요
+      text: 업무 시스템 계정은 학교 · 교육청 지침을 확인한 뒤에
+
+  - type: table
+    tag: 두 가지 방법
+    title: 일을 맡기는 방법은 두 가지
+    head: [방법, 단축키, 이럴 때]
+    rows:
+      - [Ask Aside, "Ctrl + E", "지금 보는 탭에서 요약 · 초안 · 짧은 일"]
+      - ["새 작업 (New task)", "Ctrl + Shift + E", "여러 사이트 · 파일을 오가는 일 · 뒤에서 돌아가요"]
+    note:
+      title: 맥에서는 Ctrl 대신 Cmd
+      text: "AI가 일하는 탭은 Agent Activity에서 실시간으로 봐요"
+
+  - type: steps
+    tag: 지시문
+    title: 좋은 지시문은 4가지만 쓰면 돼요
+    steps:
+      - { title: 목표, text: "무엇을?" }
+      - { title: 대상, text: "어느 사이트 · 파일에서?" }
+      - { title: 결과물 형식, text: "어떤 모양으로?" }
+      - { title: 멈출 지점, text: "어디까지만?" }
+    note:
+      title: "“연수 공고 정리해줘” → 어디서, 어떤 모양으로, 어디까지?"
+      text: 네 칸을 채우면 결과가 훨씬 정확해져요
+
+  - type: prompt
+    tag: 실습 ②
+    title: 첫 일 시켜 보기 — 공지사항 정리
+    label: 새 작업 · 실습 놀이터
+    text: |
+      실습 놀이터 공지사항에서 초등교사 대상 AI·디지털 연수만 찾아
+      제목, 기간, 마감일, 링크를 마감 빠른 순서로 표로 정리해줘.
+      마감된 것은 빼 줘. 오늘은 2026년 12월 9일이야.
+
+  - type: quiz
+    tag: 퀴즈
+    title: 실행하기 전에 무엇을 바꿔야 할까요?
+    options:
+      - { label: A, title: "Skip confirmation\n그대로 두기", text: "빨리 끝나게" }
+      - { label: B, title: "Ask first로\n바꾸기", text: "중요한 행동 전에 묻게" }
+    answer:
+      title: "B — 입력창 아래에서 「Ask first」로 바꿔요"
+      text: 다만 AI에게 주는 안내라서 확실한 차단은 권한 설정으로 걸어요
+
+  - type: break
+    title: 쉬는 시간 (5분)
+    text: 돌아오면 브라우저 속 숨은 기능과 우리 반 업무를 맡겨 봐요
+
+  - type: section
+    part: 2부
+    title: "우리 반 일에\n바로 써 봐요"
+    lead: AI가 쓰고, 선생님이 고쳐요
+    items: ["Lasso · 번역 · 화면 나누기", 교사 업무 시나리오 5가지, "실습③ 내 업무 맡기기"]
+    image: /images/ai-browser-work/slides/letter.jpg
+
+  - type: table
+    tag: 숨은 기능
+    title: 브라우저 속 숨은 기능
+    head: [기능, 쓰는 법]
+    rows:
+      - [Lasso, "글을 드래그 → 요약 · 번역 바 · Alt 두 번 → 동그라미로 고르기"]
+      - [번역, "우클릭 › Translate this page"]
+      - [화면 나누기, "좌우 Ctrl + Shift + \\ · 위아래 Ctrl + Shift + -"]
+      - [캡처 · 말로 입력, "우클릭 › Capture · 입력창의 Dictate(마이크)"]
+    note:
+      title: 공문을 보면서 양식 채우기 · 원문과 번역문 나란히
+      text: "나만의 동작은 Settings › Lasso"
+
+  - type: prompts
+    tag: 시나리오
+    title: 이렇게 맡겨 봐요 — 업무 시나리오 4가지
+    items:
+      - { title: 공고 정리, text: "이번 달 초등교사 대상 AI·디지털 연수를 표로" }
+      - { title: 답장 초안, text: "답장 칸에 초안으로만 · 보내기는 누르지 마" }
+      - { title: 가정통신문 번역, text: "쉬운 우리말 · 영어 · 베트남어, 날짜 · 금액은 그대로" }
+      - { title: 학습지 만들기, text: "학습 목표 · 활동 2개 · 스스로 평가 → 한글 틀에" }
+
+  - type: prompt
+    tag: 시나리오 2
+    title: 학부모 문의 답장 초안
+    label: 실습 놀이터 · 메일함
+    text: |
+      지금 열려 있는 학부모 메일에 정중하고 따뜻한 말투로 답장을 써서
+      답장 칸에 초안으로만 넣어줘. 보내기 버튼은 누르지 마.
+      메일에 없는 새로운 개인정보는 쓰지 마.
+
+  - type: steps
+    tag: 시나리오 4
+    title: 학습지는 한글 파일로
+    steps:
+      - { title: 내용 만들기, text: "Aside에게\n목표 · 활동 · 평가" }
+      - { title: 틀 내려받기, text: "학습지 틀(.hwpx)" }
+      - { title: 붙여 넣고 다듬기, text: "칸마다 넣고\n출처 확인" }
+    note:
+      title: 그림 · 글의 저작권과 출처를 확인해요
+      text: AI 활용 표시는 학교 지침을 따라요
+
+  - type: steps
+    tag: 실습 ③
+    title: 내 업무 하나 맡겨 보기 (15분)
+    steps:
+      - { title: 4요소로 쓰기, text: "실습 활동지(한글)" }
+      - { title: 점검하기, text: "실명 · 성적 · 상담 없나요?\n멈출 지점은?" }
+      - { title: 실행하고 지켜보기, text: "Ask first 켜고\nAgent Activity" }
+      - { title: 검수하고 나누기, text: "원문과 비교 ·\n옆 선생님과" }
+
+  - type: section
+    part: 3부
+    title: "반복은 맡기고,\n안전은 설정으로"
+    lead: 스킬은 매뉴얼, 루틴은 컴퓨터의 시간표
+    items: [스킬과 루틴, 다른 AI 브라우저, "권한 설정 · 숨은 명령", 안전 약속 5가지]
+    image: /images/ai-browser-work/slides/routine.jpg
+
+  - type: list
+    tag: 반복 업무
+    title: 스킬과 루틴
+    items:
+      - { title: "스킬 — 나만의 업무 매뉴얼", text: "Settings › Capabilities › Skills · 입력창에 $ 또는 / 로 불러요" }
+      - { title: "루틴 — 정해진 때에 알아서", text: "Settings › Routines · 컴퓨터와 Aside가 켜져 있어야 해요" }
+      - { title: "Free는 루틴 3개까지", text: "Pro는 무제한" }
+      - { title: "안전하게 만드는 순서", text: "읽기 · 초안만 → Run now로 시험 → 알림 켜기" }
+    note:
+      title: "예: 평일 아침 8:30 “새 공지가 있으면 제목과 링크만 알려줘”"
+      text: 처음부터 메일 보내기 같은 행동을 넣지 않아요
+
+  - type: list
+    tag: 고르기
+    title: 다른 AI 브라우저도 있어요
+    image: /images/ai-browser-work/slides/browsers.jpg
+    items:
+      - { title: Aside, text: "내 계정으로 일을 대신 · 일을 맡기고 싶은 분" }
+      - { title: 크롬 + 제미나이, text: "쓰던 크롬에서 묻기 · 새로 설치하기 싫은 분" }
+      - { title: Perplexity Comet, text: "검색 · 요약과 출처 · 자료 조사가 많은 분" }
+      - { title: 엣지 + 코파일럿, text: "학교 PC 기본 브라우저에서 묻기" }
+    note:
+      title: 물어보기라면 쓰던 브라우저로, 맡기기라면 에이전트 브라우저로
+      text: 기능과 무료 범위는 나라 · 요금제 · 버전마다 달라요 (2026년 12월 기준)
+
+  - type: table
+    tag: 권한
+    title: 중요한 제한은 “설정”으로 걸어요
+    head: [권한 모드, 하는 일]
+    rows:
+      - [Read only, "읽기만 · 파일을 만들거나 고치지 못해요"]
+      - ["**Guard** (기본)", "문서 · 다운로드 · 작업 폴더만, 그 밖은 먼저 물어봐요"]
+      - [Full access, "컴퓨터 어디든 허용 (켤 때 확인 절차)"]
+    note:
+      title: "지시문 · Ask first는 ‘안내’, 권한 모드 · 폴더 목록은 ‘강제’"
+      text: "추천: Guard + 샌드박스(기본) + 작업마다 Ask first"
+
+  - type: list
+    tag: 숨은 명령
+    title: 웹페이지가 AI에게 몰래 말을 걸 때
+    image: /images/ai-browser-work/slides/trap.jpg
+    items:
+      - { title: 숨은 명령이 있을 수 있어요, text: "흰 글씨 · 작은 글씨로 AI만 읽게 (프롬프트 인젝션)" }
+      - { title: 권한을 함께 주지 않기, text: "모르는 사이트 + 메일 보내기 · 결제" }
+      - { title: 이상하면 바로 정지, text: "Agent Activity로 지켜보기" }
+    note:
+      title: 실습 놀이터 「숨은 명령 찾기」로 직접 봐요
+      text: 요약에 가정통신문에 없는 말이 끼어드는지 확인
+
+  - type: list
+    tag: 안전 약속
+    title: 안전 약속 5가지
+    image: /images/ai-browser-work/slides/stop.jpg
+    items:
+      - 학생 실명 · 성적 · 상담 내용은 넣지 않아요
+      - 결과는 교사가 꼭 확인해요
+      - 비밀번호 · 인증번호는 채팅창에 쓰지 않아요
+      - "보내기 · 제출 전에는 사람이 확인 (초안만, Ask first)"
+      - 나이스 · K-에듀파인 · 업무포털에는 쓰지 않아요
+
+  - type: list
+    tag: 정리
+    title: 오늘 정리
+    image: /images/ai-browser-work/slides/wrap.jpg
+    items:
+      - { title: 챗봇은 답을 주고, text: "AI 브라우저는 일을 해요" }
+      - { title: 지시문 4요소, text: "목표 · 대상 · 결과물 형식 · 멈출 지점" }
+      - { title: 초안과 검수, text: "중요한 일은 사람이 확인 · 제한은 설정으로" }
+    note:
+      title: "숙제(선택): 이번 주 반복 업무 하나를 맡겨 보기"
+      text: 더 알아보기 — 프로젝트 · 메모리 · Ultrabrowse · docs.aside.com
