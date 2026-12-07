@@ -4,7 +4,7 @@
 // mode="pdf"  : 표지에 강사, 2쪽에 강사 소개 장
 import '../../styles/slides.css';
 import { INSTRUCTOR } from '../../site.config';
-import { url, formatDate } from '../../lib/url';
+import { url } from '../../lib/url';
 import { closingQrs } from '../../lib/deck';
 
 interface Props {
@@ -46,7 +46,7 @@ pages.push(...deck.slides, { type: 'thanks' });
               <ul class="cover-parts">{deck.parts.map((p: string) => <li set:html={fmt(p)} />)}</ul>
               <p class="cover-meta">
                 {isPdf ? (
-                  <>{formatDate(lessonDate)} &nbsp;|&nbsp; 강사 {instructor}</>
+                  <>강사 {instructor}</>
                 ) : (
                   <>디지털·AI 연수 교안 &nbsp;|&nbsp; {shortUrl}</>
                 )}
