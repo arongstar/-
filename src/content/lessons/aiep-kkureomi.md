@@ -13,9 +13,6 @@ materials:
   - title: 예시 꾸러미 파일 4벌 (PPT 16개 · 활동지 PDF 16개 · 교사용 안내 4개)
     onsite: true
     description: 1학년 수학(시계 보기 · 덧셈과 뺄셈 · 규칙 찾기)과 6학년 사회(지구촌 문제) — 오늘 화면에 나온 꾸러미 그대로
-  - title: 발표 PPT 원본
-    onsite: true
-    description: 연수 화면 그대로 (교안 · 슬라이드 PDF는 이 페이지에서 언제든)
 sites: [gb-aischool, google-classroom, clipo, claude, chatgpt, gemini]
 ---
 
