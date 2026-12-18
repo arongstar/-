@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d655f"/></marker>
+  </defs>
+  <rect width="960" height="330" rx="18" fill="#fbfaf6"/>
+  <text x="480" y="44" text-anchor="middle" font-size="20" font-weight="800" fill="#1f2421">셋이 일하는 기본 흐름 — 만들기 · 서로 검토 · 직접 확인</text>
+
+  <g>
+    <rect x="24" y="78" width="210" height="170" rx="16" fill="#fff1ea" stroke="#b4532a" stroke-width="2"/>
+    <text x="129" y="112" text-anchor="middle" font-size="14" fill="#5d655f">① 클로드 코드</text>
+    <text x="129" y="144" text-anchor="middle" font-size="21" font-weight="800" fill="#8e3d1c">계획</text>
+    <text x="129" y="178" text-anchor="middle" font-size="14" fill="#1f2421">일 나누기 · 담당 정하기</text>
+    <text x="129" y="202" text-anchor="middle" font-size="14" fill="#1f2421">합격 기준 먼저 정하기</text>
+  </g>
+  <path d="M236,163 L262,163" stroke="#5d655f" stroke-width="2.5" marker-end="url(#a)"/>
+  <g>
+    <rect x="266" y="78" width="210" height="170" rx="16" fill="#eaf6f1" stroke="#2f6f5e" stroke-width="2"/>
+    <text x="371" y="112" text-anchor="middle" font-size="14" fill="#5d655f">② 코덱스 · 안티그래비티</text>
+    <text x="371" y="144" text-anchor="middle" font-size="21" font-weight="800" fill="#245647">동시에 만들기</text>
+    <text x="371" y="178" text-anchor="middle" font-size="14" fill="#1f2421">맡은 파일만 고치기</text>
+    <text x="371" y="202" text-anchor="middle" font-size="14" fill="#1f2421">정해진 형식으로 보고</text>
+  </g>
+  <path d="M478,163 L504,163" stroke="#5d655f" stroke-width="2.5" marker-end="url(#a)"/>
+  <g>
+    <rect x="508" y="78" width="210" height="170" rx="16" fill="#fff4dc" stroke="#8a5a00" stroke-width="2"/>
+    <text x="613" y="112" text-anchor="middle" font-size="14" fill="#5d655f">③ 다른 회사 AI가</text>
+    <text x="613" y="144" text-anchor="middle" font-size="21" font-weight="800" fill="#8a5a00">서로 검토</text>
+    <text x="613" y="178" text-anchor="middle" font-size="14" fill="#1f2421">코덱스 것 → 안티그래비티</text>
+    <text x="613" y="202" text-anchor="middle" font-size="14" fill="#1f2421">안티그래비티 것 → 코덱스</text>
+  </g>
+  <path d="M720,163 L746,163" stroke="#5d655f" stroke-width="2.5" marker-end="url(#a)"/>
+  <g>
+    <rect x="750" y="78" width="186" height="170" rx="16" fill="#fff1ea" stroke="#b4532a" stroke-width="2"/>
+    <text x="843" y="112" text-anchor="middle" font-size="14" fill="#5d655f">④ 클로드 코드</text>
+    <text x="843" y="144" text-anchor="middle" font-size="21" font-weight="800" fill="#8e3d1c">직접 확인</text>
+    <text x="843" y="178" text-anchor="middle" font-size="14" fill="#1f2421">실행 · 화면 보기</text>
+    <text x="843" y="202" text-anchor="middle" font-size="14" fill="#1f2421">선생님께 보고</text>
+  </g>
+  <path d="M843,252 C843,300 129,300 129,252" stroke="#c9c4b5" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>
+  <text x="480" y="316" text-anchor="middle" font-size="14" fill="#5d655f">문제가 있으면 원인 쪽 담당에게 되돌려 보내고, 큰 일은 작게 나눠 이 흐름을 여러 번 돌려요</text>
+</svg>
