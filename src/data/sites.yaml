@@ -125,6 +125,22 @@
   use: 교사용
   note: Claude 유료 요금제(Pro 이상)가 필요해요. 실제 업무 파일은 복사본으로 작업하세요.
 
+- id: codex
+  name: 코덱스 (Codex)
+  url: https://openai.com/codex/
+  category: AI 에이전트
+  description: OpenAI가 만든 코딩 에이전트. ChatGPT 데스크톱 앱과 명령 창(CLI)에서 쓰며, 명령을 실행하며 될 때까지 고치는 일에 강해요. 클로드 코드의 서브 에이전트로 묶어 쓸 수 있어요.
+  use: 교사용
+  note: 무료·Go 요금제는 가벼운 작업만 돼요. 명령 창으로 쓰려면 ChatGPT Plus 이상을 권해요. 18세 미만은 보호자 동의가 필요해요.
+
+- id: antigravity
+  name: 안티그래비티 (Google Antigravity)
+  url: https://antigravity.google/
+  category: AI 에이전트
+  description: 구글이 만든 에이전트 개발 도구. 앱·IDE와 명령 창(agy)으로 쓰며, 여러 파일을 한꺼번에 읽고 화면을 만드는 일에 강해요. 클로드 코드의 서브 에이전트로 묶어 쓸 수 있어요.
+  use: 교사용
+  note: 개인 Google 계정은 무료로 시작할 수 있어요(사용량 제한). 만 18세 미만은 쓸 수 없고, 학교 계정은 관리자가 허용해야 해요.
+
 - id: claude-in-chrome
   name: Claude in Chrome
   url: https://claude.com/chrome

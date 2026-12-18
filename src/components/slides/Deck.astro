@@ -192,7 +192,7 @@ pages.push(...deck.slides, { type: 'thanks' });
         )}
 
         {s.type === 'compare' && (
-          <div class:list={['s-body', 'compare', { three: s.columns.length > 2 }]} style={`--cols:${s.columns.length}`}>
+          <div class:list={['s-body', 'compare', { three: s.columns.length > 2, one: s.columns.length === 1 }]} style={`--cols:${s.columns.length}`}>
             {s.columns.map((c: any, k: number) =>
               c.image ? (
                 <figure class="frame">

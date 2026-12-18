@@ -193,6 +193,8 @@
 .compare { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 22px; }
 .compare > .frame { min-height: 0; }
 .compare > .frame img { flex: 1 1 0; min-height: 0; height: auto; }
+/* 칸이 하나면 그림 한 장 크게 — 구조도처럼 잘리면 안 되는 그림은 통째로 보여 줌 */
+.compare.one > .frame img { object-fit: contain; border: none; background: transparent; }
 .compare-col { background: var(--cs); border-radius: 24px; padding: 30px 34px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
 .compare-col h3 { font-size: 34px; color: #fff; background: var(--c); border-radius: 999px; padding: 10px 0; font-weight: 800; text-align: center; }
 .compare-col ul { display: flex; flex-direction: column; gap: 26px; }
