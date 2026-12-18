@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Pretendard, 'Malgun Gothic', sans-serif">
+  <rect width="800" height="440" rx="18" fill="#fbf8f1"/>
+  <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">에이전트가 일하는 순서 — 보기 · 계획 · 행동 · 확인</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8fa6"/></marker></defs>
+  <!-- center goal -->
+  <circle cx="400" cy="240" r="70" fill="#1b1f3b"/>
+  <text x="400" y="232" text-anchor="middle" font-size="18" fill="#ffc83d" font-weight="700">목표</text>
+  <text x="400" y="258" text-anchor="middle" font-size="15" fill="#fff">사람이 맡긴 일</text>
+  <!-- boxes -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="300" y="68" width="200" height="74" rx="14" fill="#e7f3ff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="400" y="98" font-size="20" font-weight="800" fill="#1f5fa8">① 보기</text>
+    <text x="400" y="124" fill="#1b1f3b">페이지 · 화면 · 메일을 읽음</text>
+    <rect x="570" y="203" width="200" height="74" rx="14" fill="#fff3d2" stroke="#8a5a00" stroke-width="2"/>
+    <text x="670" y="233" font-size="20" font-weight="800" fill="#8a5a00">② 계획</text>
+    <text x="670" y="259" fill="#1b1f3b">할 일을 단계로 쪼갬</text>
+    <rect x="300" y="340" width="200" height="74" rx="14" fill="#fbe9e4" stroke="#c2412d" stroke-width="2"/>
+    <text x="400" y="370" font-size="20" font-weight="800" fill="#c2412d">③ 행동</text>
+    <text x="400" y="396" fill="#1b1f3b">클릭 · 입력 · 전화 · 결제</text>
+    <rect x="30" y="203" width="200" height="74" rx="14" fill="#e3f5ee" stroke="#12896a" stroke-width="2"/>
+    <text x="130" y="233" font-size="20" font-weight="800" fill="#12896a">④ 확인</text>
+    <text x="130" y="259" fill="#1b1f3b">결과가 맞는지 다시 봄</text>
+  </g>
+  <g stroke="#8a8fa6" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M505 110 Q620 130 655 195"/>
+    <path d="M660 285 Q630 360 507 375"/>
+    <path d="M295 375 Q170 360 140 285"/>
+    <path d="M145 197 Q180 125 293 110"/>
+  </g>
+  <!-- approval gate -->
+  <rect x="560" y="330" width="220" height="86" rx="14" fill="#fff" stroke="#4152d9" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="670" y="360" text-anchor="middle" font-size="16" font-weight="800" fill="#4152d9">사람 승인</text>
+  <text x="670" y="384" text-anchor="middle" font-size="15" fill="#1b1f3b">결제 · 전송 · 삭제 · 예약 같은</text>
+  <text x="670" y="402" text-anchor="middle" font-size="15" fill="#1b1f3b">되돌리기 어려운 행동 앞에서</text>
+  <text x="40" y="100" font-size="15" fill="#4a5068">↻ 일이 끝날 때까지 되풀이</text>
+</svg>

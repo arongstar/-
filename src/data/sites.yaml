@@ -268,3 +268,43 @@
   description: AI로 서·논술형 평가를 돕는 서비스. 채점 기준 만들기, AI 자동 채점, 학생별 피드백 초안, 평가 리포트를 만들어요. 개인 요금제와 무료 체험이 있어요.
   use: 학생 활동 가능
   note: 유료 서비스예요. 학생 글을 받기 전에 학교 개인정보 수집·이용 동의 절차를 확인하세요.
+
+- id: gemini-agent
+  name: 제미나이 에이전트
+  url: https://gemini.google/overview/agent/
+  category: AI 에이전트
+  description: 제미나이 앱의 비서 기능. 지메일 · 캘린더로 아침 브리핑을 해 주고 답장 초안 · 가격 조사를 맡을 수 있어요. 2026년 12월 국내 출시, 무료.
+  use: 교사용
+  note: 만 18세 이상 개인 구글 계정만 쓸 수 있어요(학교 · 회사 계정 불가). 대신 전화 · 결제는 미국에서만 돼요.
+
+- id: muse
+  name: 메타 뮤즈 (Muse)
+  url: https://muse.ai
+  category: AI 에이전트
+  description: 메타의 AI 비서. 쇼핑 · 배달 · 여행 예약을 대신 처리해요. 2026년 12월 국내 출시, 기본 무료 + 유료 요금제.
+  use: 교사용
+  note: 만 18세 이상. 결제 · 주소 전송 같은 행동은 "항상 허용" 대신 그때그때 승인하세요.
+
+- id: chatgpt-dots
+  name: 챗GPT 닷츠 (dots)
+  url: https://help.openai.com/ko-kr/articles/20001530
+  category: AI 에이전트
+  description: 챗GPT 안에서 리서치 · 문서 · 쇼핑 같은 일을 맡아 처리하는 비서 기능이에요.
+  use: 교사용
+  note: Plus · Pro 유료 요금제, 만 18세 이상.
+
+- id: claude-duet
+  name: 클로드 듀엣 (Claude Duet)
+  url: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+  category: AI 에이전트
+  description: 업무 메일 · 문서를 먼저 챙겨 정리해 주는 앤트로픽의 휴대폰 비서 앱이에요.
+  use: 교사용
+  note: Pro 이상 유료 요금제. 다른 사람에게 전화 · 문자는 하지 않아요.
+
+- id: modu-ai
+  name: 모두의 AI
+  url: https://www.korea.kr/news/policyNewsView.do?newsId=148977036
+  category: AI 에이전트
+  description: 과학기술정보통신부와 SKT(에이닷올) · KT(이음큐브) · 카카오(톡톡박사)가 낸 공공 AI 비서. 앱 · 웹 · 전화로 이용해요.
+  use: 교사용
+  note: 2026-12-15 출시. 요금 · 연령 기준은 서비스별로 확인하세요.

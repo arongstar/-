@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" font-family="Pretendard, 'Malgun Gothic', sans-serif">
+<rect width="840" height="440" rx="20" fill="#fbf8f1"/><rect x="370" y="24" width="446" height="392" rx="18" fill="#fff" stroke="#4152d9" stroke-width="2"/>
+<rect x="24" y="24" width="324" height="392" rx="34" fill="#1b1f3b"/><rect x="34" y="34" width="304" height="372" rx="26" fill="#fff"/><rect x="146" y="42" width="80" height="8" rx="4" fill="#1b1f3b"/><text x="186" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1f3b">제미나이 에이전트</text><line x1="46" y1="102" x2="326" y2="102" stroke="#e4ded0"/><rect x="50" y="132" width="266" height="68" rx="14" fill="#e9ecff"/><text x="64" y="162" font-size="17" fill="#1b1f3b">☀ 오늘 브리핑: 회의 2건이</text><text x="64" y="187" font-size="17" fill="#1b1f3b">겹쳐요 · 급한 메일 1통</text><text x="54" y="126" font-size="14" text-anchor="start" fill="#8a8fa6">AI 비서</text><rect x="56" y="228" width="266" height="68" rx="14" fill="#1b1f3b"/><text x="70" y="258" font-size="17" fill="#fff">학부모 메일에 보낼</text><text x="70" y="283" font-size="17" fill="#fff">답장 초안 써 줘</text><text x="318" y="222" font-size="14" text-anchor="end" fill="#8a8fa6">나</text>
+<rect x="400" y="50" width="249" height="34" rx="17" fill="#e9ecff"/><text x="414" y="73" font-size="17" font-weight="700" fill="#4152d9">② 빅테크 AI 속 비서</text>
+<text x="400" y="132" font-size="38" font-weight="800" fill="#1b1f3b">제미나이 에이전트</text>
+<text x="400" y="170" font-size="20" fill="#4152d9" font-weight="700">먼저 챙기는 아침 브리핑</text>
+<line x1="400" y1="194" x2="786" y2="194" stroke="#e4ded0"/>
+<text x="400" y="236" font-size="16" fill="#4a5068">어디서</text><text x="500" y="236" font-size="21" font-weight="700" fill="#1b1f3b">제미나이 앱 · 웹</text><text x="400" y="288" font-size="16" fill="#4a5068">요금</text><text x="500" y="288" font-size="21" font-weight="700" fill="#1b1f3b">무료</text><text x="400" y="340" font-size="16" fill="#4a5068">연령</text><text x="500" y="340" font-size="21" font-weight="700" fill="#1b1f3b">만 18세 · 개인 계정만</text>
+<text x="786" y="398" text-anchor="end" font-size="15" fill="#4a5068">예시 장면 · 2026년 12월 기준</text>
+</svg>

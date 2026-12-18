@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="Pretendard, 'Malgun Gothic', sans-serif">
+  <rect width="800" height="470" rx="18" fill="#fbf8f1"/>
+  <text x="400" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">AI 비서 4가지 유형 (2026년 12월)</text>
+  <g font-size="16.5" fill="#1b1f3b">
+    <rect x="30" y="66" width="360" height="180" rx="16" fill="#fff" stroke="#c2412d" stroke-width="2"/>
+    <text x="52" y="102" font-size="21" font-weight="800" fill="#c2412d">① 생활 심부름형</text>
+    <text x="52" y="132">휴대폰에 말하면 회사 클라우드의</text>
+    <text x="52" y="154">가상 PC가 예약 · 주문 · 대신 전화</text>
+    <text x="52" y="196" font-weight="700">피클 · 뮤즈</text>
+    <text x="52" y="220" fill="#4a5068" font-size="15">(국내 스타트업: 키링 · 부이)</text>
+
+    <rect x="410" y="66" width="360" height="180" rx="16" fill="#fff" stroke="#4152d9" stroke-width="2"/>
+    <text x="432" y="102" font-size="21" font-weight="800" fill="#4152d9">② 빅테크 AI 속 비서</text>
+    <text x="432" y="132">이미 쓰는 챗GPT · 제미나이 · 클로드</text>
+    <text x="432" y="154">안에서 먼저 챙기고 대신 처리</text>
+    <text x="432" y="196" font-weight="700">챗GPT 닷츠 · 제미나이 에이전트</text>
+    <text x="432" y="220" font-weight="700">· 클로드 듀엣</text>
+
+    <rect x="30" y="264" width="360" height="180" rx="16" fill="#fff" stroke="#12896a" stroke-width="2"/>
+    <text x="52" y="300" font-size="21" font-weight="800" fill="#12896a">③ 국내 플랫폼 · 공공형</text>
+    <text x="52" y="330">네이버 · 정부가 자기 서비스 안에서</text>
+    <text x="52" y="352">쇼핑 · 예약 · 민원을 한 번에</text>
+    <text x="52" y="394" font-weight="700">네이버 버드(보도) · 모두의 AI</text>
+    <text x="52" y="418" fill="#4a5068" font-size="15">(카카오 카나나 — 일부 베타)</text>
+
+    <rect x="410" y="264" width="360" height="180" rx="16" fill="#fff" stroke="#8a5a00" stroke-width="2"/>
+    <text x="432" y="300" font-size="21" font-weight="800" fill="#8a5a00">④ 업무 · 고급형</text>
+    <text x="432" y="330">팀 메신저 봇, 내 PC에 설치하는</text>
+    <text x="432" y="352">오픈소스 — 강력하지만 설정이 어려움</text>
+    <text x="432" y="394" font-weight="700">그록봇 · OpenClaw</text>
+    <text x="432" y="418" fill="#4a5068" font-size="15">(브라우저형: Aside · 클로드 인 크롬 · Comet)</text>
+  </g>
+</svg>

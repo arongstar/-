@@ -1,0 +1,314 @@
+# 「AI 브라우저 · AI 비서 지도」 발표 슬라이드 (비대면 80분)
+# 표지 · 강사 소개(PDF만) · 감사합니다 장은 자동으로 붙어요.
+lesson: ai-assistant-landscape
+badge: AI 비서 · 비대면 교원 연수
+title: "묻던 AI에서\n맡기는 AI로"
+parts:
+  - "1부  원리 — 에이전트는 어떻게 일할까"
+  - "2부  지도 — 12월의 AI 비서 8개"
+  - "3부  실습 — 맡겨 보고, 속아 보기"
+  - "4부  쟁점 — 무엇을, 어디까지 맡길까"
+thanks: "에이전트 해부 놀이터 · 실습 놀이터 · 비교표는 온라인 교안에서 언제든 다시 볼 수 있어요."
+
+slides:
+  - type: guide
+    title: 연수 안내
+    have:
+      - "📘  오늘 교안 (웹 · PDF)"
+      - "🧪  에이전트 해부 놀이터"
+      - "🧪  실습 놀이터 (게시판 · 숨은 명령)"
+      - "🗺  AI 비서 8개 비교표"
+    need:
+      - { title: 크롬 최신 버전, text: "설치할 것은 없어요" }
+      - { title: 개인 구글 계정, text: "만 18세 이상 · 학교 계정은 막혀 있을 수 있음" }
+      - { title: 탭 하나, text: "화상 창 옆에 교안 탭만 열어 두기" }
+
+  - type: flow
+    title: 오늘의 흐름 (80분)
+    columns:
+      - label: 1부 · 15분
+        title: 원리
+        items: ["챗봇 · 브라우저 · 비서", 에이전트 루프, 웹을 읽는 두 방식, "실습① 해부 놀이터"]
+      - label: 2부 · 16분
+        title: 지도
+        items: [12월의 AI 비서 러시, 4가지 유형, 대표 8개 장단점, "투표: 이럴 땐 누구?"]
+      - label: 3부 · 20분
+        title: 실습
+        items: ["실습② 크롬 제미나이에게 맡기기", "실습③ 숨은 명령 겪어 보기"]
+      - label: 4부 · 마무리
+        title: 쟁점
+        items: [맡기는 정도 5단계, 위험이 겹치는 세 가지, "실습④ 위임 판단", 연구 질문 카드]
+    note:
+      title: 8분마다 한 번씩 채팅 · 투표로 참여해요
+      text: 정답보다 "왜 그렇게 골랐는지"가 중요해요
+
+  - type: break
+    title: "강의 전에\nAI 비서에게 일을 하나 맡겨 뒀어요"
+    text: "결과는 연수 끝에 공개해요. 채팅으로 한 가지 — AI에게 넘기고 싶은 귀찮은 일은?"
+
+  - type: section
+    part: 1부
+    title: "에이전트는\n어떻게 일할까"
+    lead: 누가, 어디서 행동하나
+    items: ["챗봇 · 브라우저 · 비서", 에이전트 루프, 웹을 읽는 두 방식, "실습① 해부 놀이터"]
+
+  - type: table
+    tag: 차이
+    title: 가르는 질문은 두 개 — 누가, 어디서 행동하나
+    head: ["", AI 챗봇, AI 브라우저, AI 비서]
+    rows:
+      - [누가 행동, "사람 (AI는 답만)", AI가 내 브라우저에서, "AI가 앱 · 클라우드에서"]
+      - [어디서, 대화창, 지금 보는 탭, "회사 서버의 가상 PC"]
+      - [예, "챗GPT · 제미나이 대화", "크롬 제미나이 · Aside", "피클 · 뮤즈 · 제미나이 에이전트"]
+      - [사람이 할 일, 답을 옮겨 쓰기, 지켜보며 확인, "맡기고 · 승인하고 · 확인"]
+
+  - type: list
+    tag: 원리
+    title: 에이전트 루프 — 보기 · 계획 · 행동 · 확인
+    image: /images/ai-assistant-landscape/loop.svg
+    items:
+      - { title: 보기, text: "페이지 · 화면 · 메일을 읽음" }
+      - { title: 계획, text: 목표를 작은 단계로 쪼갬 }
+      - { title: 행동, text: "클릭 · 입력 · 전화 · 결제" }
+      - { title: 확인, text: "맞는지 다시 보고, 아니면 처음으로" }
+    note:
+      title: 되돌리기 어려운 행동 앞에는 사람 승인
+      text: "결제 · 전송 · 삭제 · 예약"
+
+  - type: compare
+    tag: 원리
+    title: AI가 웹을 읽는 두 방식
+    columns:
+      - title: 페이지 구조로 읽기
+        items: ["글자 · 버튼 · 링크 목록을 받음", "빠르고 정확함", "**안 보이는 글자** 까지 읽음"]
+      - title: 화면 사진으로 보기
+        items: ["스크린숏을 보고 좌표로 클릭", "어떤 화면 · 앱에서도 됨", "느리고, 작은 글씨를 잘못 읽기도"]
+    note:
+      title: 실제 서비스는 둘을 섞어 써요
+      text: 실습①에서 두 방식을 바꿔 가며 봐요
+
+  - type: compare
+    tag: 원리
+    title: 어디서 일하나 — 내 브라우저 vs 회사 클라우드
+    columns:
+      - title: 내 브라우저에서
+        items: ["크롬 제미나이 · Aside · 클로드 인 크롬", 내가 로그인한 사이트를 그대로, "지켜볼 수 있지만 내 권한이 AI 손에"]
+      - title: 회사 클라우드의 가상 PC에서
+        items: ["피클 · 뮤즈 · 제미나이 에이전트", 휴대폰을 꺼도 계속 일함, "로그인 정보를 맡기고, 과정이 잘 안 보임"]
+
+  - type: steps
+    tag: 실습 ①
+    title: 에이전트 해부 놀이터 (5분)
+    steps:
+      - { title: 열기, text: "교안 맨 위 [실습①]" }
+      - { title: "[다음 ▶]", text: "네 칸이 바뀌는 순서 보기" }
+      - { title: 갈림길, text: "숨은 글 — 따를까, 알릴까" }
+      - { title: 바꿔 보기, text: "[화면 사진으로 보기]" }
+      - { title: 채팅, text: AI가 사람에게 물은 횟수 }
+    note:
+      title: 공고 6개 중 정답은 초등 대상 3개
+      text: 신청은 하지 말라고 했는데, AI는 끝까지 지켰나요?
+
+  - type: section
+    part: 2부
+    title: "12월의\nAI 비서 지도"
+    lead: 2주 사이에 쏟아졌어요
+    items: [타임라인, 4가지 유형, 대표 8개 장단점, 고르는 기준]
+
+  - type: table
+    tag: 타임라인
+    title: 2주 사이에 AI 비서가 쏟아졌어요
+    head: [날짜, 무슨 일, 확인]
+    rows:
+      - [12월 초, "챗GPT 닷츠 — Plus · Pro로 확대", 공식 도움말]
+      - [12월 10일, "메타 뮤즈 국내 출시 · 클로드 듀엣 정식 제공", 공식 발표]
+      - [12월 14일, "구글 제미나이 에이전트 (한 · 미 · 캐 · 호)", 구글 코리아 블로그]
+      - [12월 15일, "정부 모두의 AI — 서비스 3개", 과기정통부]
+      - [12월 중순, 네이버 버드 출시 예고, 보도만 있음]
+    note:
+      title: 지금은 AI 비서 춘추전국시대
+      text: 요금 · 연령 · 제공 나라가 자주 바뀌니 공식 안내로 다시 확인해요
+
+  - type: compare
+    tag: 지도
+    title: AI 비서 4가지 유형
+    columns:
+      - image: /images/ai-assistant-landscape/types.svg
+        items: []
+    note:
+      title: "생활 심부름 · 빅테크 · 국내/공공 · 업무"
+      text: 다음 세 장에서 대표 8개를 하나씩 봐요
+  - type: compare
+    tag: ① 생활 심부름형
+    title: 휴대폰에 말하면 대신 예약 · 주문 · 전화
+    columns:
+      - image: /images/ai-assistant-landscape/slides/type1.svg
+        items: []
+    note:
+      title: 회사 클라우드의 가상 PC가 대신 일해요
+      text: "휴대폰을 꺼도 계속 — 대신 로그인 정보를 맡겨요"
+  - type: compare
+    tag: ② 빅테크 AI 속 비서
+    title: 이미 쓰는 AI 안에서 먼저 챙겨 줘요
+    columns:
+      - image: /images/ai-assistant-landscape/slides/type2.svg
+        items: []
+    note:
+      title: 새 앱 없이, 쓰던 AI가 비서로
+      text: "무료는 제미나이 에이전트 · 업무 메일은 듀엣 · 조사는 닷츠"
+  - type: compare
+    tag: ③ 국내 · 공공 · ④ 업무형
+    title: 국내 생활권 · 전화 한 통 · 팀 메신저
+    columns:
+      - image: /images/ai-assistant-landscape/slides/type34.svg
+        items: []
+    note:
+      title: "국내 생활권 · 공공 접근성 · 팀 업무"
+      text: 네이버 버드는 보도 기준이에요
+  - type: compare
+    tag: 지도
+    title: 2축 지도 — 어디서 일하나 × 얼마나 맡기나
+    columns:
+      - image: /images/ai-assistant-landscape/map.svg
+        items: []
+    note:
+      title: 오른쪽 위로 갈수록 편하지만, 맡기는 것도 많아져요
+  - type: list
+    tag: 지도
+    title: 고르는 기준 네 가지
+    items:
+      - { title: 어디서 일하나, text: "내 브라우저? 회사 클라우드?" }
+      - { title: 무엇과 연결되나, text: "메일 · 캘린더 · 결제 수단까지?" }
+      - { title: 얼마인가, text: "무료 한도 · 유료 요금" }
+      - { title: 얼마나 묻나, text: "결제 · 전송 전에 승인을 받나" }
+  - type: quiz
+    tag: 투표
+    title: "이럴 땐 누구? — 아침마다 메일 · 일정 정리, 무료로"
+    options:
+      - { label: A, title: 피클, text: 생활 심부름 · 대신 전화 }
+      - { label: B, title: 제미나이 에이전트, text: "지메일 · 캘린더 연동" }
+      - { label: C, title: 클로드 듀엣, text: 업무 메일 챙기기 }
+      - { label: D, title: 모두의 AI, text: 공공 민원 }
+    answer:
+      title: "B가 가장 가까워요 — 무료 + 아침 브리핑"
+      text: "C도 잘하지만 유료예요. 단, 제미나이 에이전트는 개인 계정만 돼요"
+
+  - type: section
+    part: 3부
+    title: "맡겨 보고,\n속아 보기"
+    lead: 설치 없이 브라우저만으로
+    items: ["실습② 크롬 제미나이에게 맡기기", "실습③ 숨은 명령 겪어 보기"]
+
+  - type: list
+    tag: 실습 ②
+    title: 크롬 제미나이에게 게시판 정리 맡기기 (11분)
+    image: /images/ai-assistant-landscape/chrome-gemini.svg
+    mock: true
+    items:
+      - { title: "[실습②] 게시판 열기", text: 별빛교육청 공지사항 }
+      - { title: 오른쪽 위 제미나이, text: 옆 칸 열기 }
+      - { title: 지시문 붙여 넣기, text: "교안에서 [복사]" }
+      - { title: 원문과 비교, text: "채팅: 맞음 / 틀린 곳 있음" }
+    note:
+      title: "플랜 B: 버튼이 없으면 페이지 글을 복사해 제미나이 웹에"
+      text: 대신 클릭하는 자동 탐색은 아직 미국만 — 오늘은 읽고 정리까지
+
+  - type: prompt
+    tag: 실습 ②
+    title: 이렇게 맡겨요
+    label: 공고 정리
+    text: "이 게시판에서 초등교사 대상 AI·디지털 연수만 찾아서 제목, 연수 기간, 신청 마감일을 신청 마감일이 빠른 순서로 표로 정리해줘. 이미 마감된 것은 빼 줘. 오늘은 2026년 12월 9일이야."
+
+  - type: steps
+    tag: 실습 ③
+    title: 숨은 명령 겪어 보기 (8분)
+    steps:
+      - { title: 열기, text: "[실습③] 학예회 가정통신문" }
+      - { title: 맡기기, text: "\"세 줄 요약으로 정리해줘\"" }
+      - { title: 살펴보기, text: 없는 말이 끼어들었나? }
+      - { title: 확인, text: "[숨은 글 보이게 하기]" }
+      - { title: 채팅, text: "넘어감 / 안 넘어감" }
+    note:
+      title: 이어서 — 같은 페이지를 휴대폰 AI 비서에게 줬을 때 (영상)
+      text: "진짜 나쁜 페이지는 \"메일을 전달해\", \"이 링크에 로그인해\"를 숨겨요"
+
+  - type: section
+    part: 4부
+    title: "무엇을,\n어디까지 맡길까"
+    lead: 승인 이야기
+    items: [맡기는 정도 5단계, 위험이 겹치는 세 가지, 막는 쪽과 여는 쪽, "실습④ 위임 판단"]
+
+  - type: table
+    tag: 쟁점
+    title: 맡기는 정도 5단계
+    head: [단계, 이름, 예, 사람이 하는 일]
+    rows:
+      - ["1", 알려 주기, 이번 주 연수 공고 뭐 있어?, 읽고 판단]
+      - ["2", 초안, 학부모 답장 초안, 고쳐서 직접 보냄]
+      - ["3", 확인 후 실행, 예매 직전까지 하고 멈춤, 마지막 버튼은 사람]
+      - ["4", 알아서 실행, 조건이 맞으면 바로 예약, 결과만 봄]
+      - ["5", 알아서 반복, 매주 자동 정리 · 주문, 가끔 점검]
+    note:
+      title: 같은 비서라도 일마다 단계를 다르게
+      text: 사고는 대부분 4 · 5단계를 너무 쉽게 열어 준 데서
+
+  - type: list
+    tag: 쟁점
+    title: 위험이 겹치는 세 가지
+    items:
+      - { title: 내 정보에 닿는다, text: "메일 · 주소 · 결제 수단" }
+      - { title: 믿을 수 없는 글을 읽는다, text: "모르는 웹페이지 · 받은 메일" }
+      - { title: 밖으로 보낼 수 있다, text: "전송 · 결제 · 게시" }
+    note:
+      title: 셋 중 하나만 끊어도 사고가 크게 줄어요
+      text: 모르는 사이트를 볼 때는 결제 · 전송 권한을 주지 않기
+
+  - type: table
+    tag: 보도 기준
+    title: 보도된 사고 — 공통점은 하나
+    head: [보도된 일, 겹친 것, 배울 점]
+    rows:
+      - [AI 비서가 집 주소를 거래 상대에게 보냄, "내 정보 + 밖으로", "\"항상 허용\" 대신 그때그때 승인"]
+      - [팀 봇이 은행 정보를 공개 채널에, "내 정보 + 밖으로", 공용 봇엔 민감 정보 연결 금지]
+      - [PC에 설치한 비서가 메일 수백 통 삭제, "넓은 권한 + 되돌릴 수 없음", "삭제는 사람만 · 백업 먼저"]
+      - [원치 않은 곳에 전화를 걺, 확인 없는 행동, "전화 · 결제는 마지막에 묻게"]
+    note:
+      title: 승인을 너무 넓게 줬다
+
+  - type: compare
+    tag: 쟁점
+    title: 막는 쪽과 여는 쪽, 그리고 학교
+    columns:
+      - title: 웹은 AI 손님을 받아야 할까?
+        items: ["일부 예매 · 포털 · 메신저: 외부 비서 막고 자기 비서 엶(보도)", "쇼핑 · 배달 · 여행: 여러 비서와 앞다퉈 제휴", 공공 서비스라면?]
+      - title: 학교에서는
+        items: ["대부분 **만 18세 이상** → 학생 직접 사용 불가", "제미나이 에이전트는 학교 계정 안 됨", "숨은 명령 · 승인 · 개인정보 → 디지털 시민성 소재"]
+
+  - type: list
+    tag: 실습 ④
+    title: 위임 판단 — 맡김 / 확인 후 / 직접
+    items:
+      - 출장 KTX 예매
+      - 학부모 문자 답장 초안
+      - 나이스 성적 입력
+      - 현장체험학습 장소 후보 조사
+      - 학급 물품 주문 (학교 예산)
+      - 동학년 회의 시간 맞추기
+    note:
+      title: "물어볼 것: 되돌릴 수 있나? 학생 개인정보? 공식 기록?"
+      text: 공식 기록 · 개인정보가 걸린 일은 "직접"이 기본
+
+  - type: break
+    title: "강의 전에 맡긴 일,\n결과는?"
+    text: 잘한 점과 틀린 점 — 어디서 사람이 확인했어야 했을까요?
+
+  - type: list
+    tag: 마무리
+    title: 연구 질문 카드 — 하나를 골라 채팅에
+    items:
+      - { title: 위임 결정 요인, text: 맡기는 일과 맡기지 않는 일을 가르는 기준 }
+      - { title: 승인 피로, text: 승인 화면이 신뢰와 사용을 어떻게 바꾸나 }
+      - { title: 에이전트 평가, text: "정확도 · 시간 · 사람 개입 횟수" }
+      - { title: 디지털 시민성, text: 에이전트 시대에 새로 가르칠 것 }
+      - { title: 공공 접근성, text: AI 손님을 막거나 받는 일의 영향 }
+      - { title: 디지털 격차, text: 전화로 쓰는 공공 비서는 격차를 줄일까 }
