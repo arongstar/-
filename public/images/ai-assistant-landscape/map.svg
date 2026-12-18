@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Pretendard, 'Malgun Gothic', sans-serif">
+  <rect width="800" height="520" rx="18" fill="#fbf8f1"/>
+  <text x="400" y="40" text-anchor="middle" font-size="23" font-weight="800" fill="#1b1f3b">AI 도우미 2축 지도 — 어디서 일하나 × 얼마나 맡기나</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1f3b"/></marker></defs>
+  <rect x="90" y="66" width="340" height="380" fill="#eef1ff"/>
+  <rect x="430" y="66" width="340" height="380" fill="#fff4ee"/>
+  <text x="260" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#4152d9">내 PC · 내 브라우저에서</text>
+  <text x="600" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#c2412d">회사 클라우드 · 앱 안에서</text>
+  <line x1="90" y1="446" x2="780" y2="446" stroke="#1b1f3b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="90" y1="446" x2="90" y2="62" stroke="#1b1f3b" stroke-width="2" marker-end="url(#a)"/>
+  <text x="435" y="476" text-anchor="middle" font-size="17" fill="#1b1f3b">일하는 곳 →</text>
+  <text x="40" y="256" text-anchor="middle" font-size="17" fill="#1b1f3b" transform="rotate(-90 40 256)">맡기는 정도 →</text>
+  <g font-size="17" font-weight="700">
+    <!-- browser -->
+    <circle cx="160" cy="390" r="9" fill="#4a5068"/><text x="174" y="395" fill="#1b1f3b">크롬 제미나이(국내: 읽기·요약)</text>
+    <circle cx="200" cy="300" r="9" fill="#4a5068"/><text x="214" y="305" fill="#1b1f3b">Aside · 클로드 인 크롬</text>
+    <circle cx="300" cy="250" r="9" fill="#4a5068"/><text x="314" y="255" fill="#1b1f3b">Comet</text>
+    <circle cx="150" cy="140" r="9" fill="#8a5a00"/><text x="164" y="145" fill="#8a5a00">OpenClaw (내 PC 설치)</text>
+    <!-- cloud -->
+    <circle cx="470" cy="330" r="9" fill="#4152d9"/><text x="484" y="335" fill="#4152d9">클로드 듀엣</text>
+    <circle cx="500" cy="280" r="9" fill="#4152d9"/><text x="514" y="285" fill="#4152d9">챗GPT 닷츠</text>
+    <circle cx="560" cy="230" r="9" fill="#4152d9"/><text x="574" y="235" fill="#4152d9">제미나이 에이전트</text>
+    <circle cx="480" cy="390" r="9" fill="#12896a"/><text x="494" y="395" fill="#12896a">모두의 AI · 네이버 버드(보도)</text>
+    <circle cx="620" cy="160" r="9" fill="#c2412d"/><text x="634" y="165" fill="#c2412d">뮤즈</text>
+    <circle cx="660" cy="120" r="9" fill="#c2412d"/><text x="674" y="125" fill="#c2412d">피클</text>
+    <circle cx="520" cy="180" r="9" fill="#8a5a00"/><text x="534" y="185" fill="#8a5a00">그록봇</text>
+  </g>
+  <text x="770" y="506" text-anchor="end" font-size="15" fill="#8a8fa6">위치는 기능 설명을 바탕으로 한 강사의 대략적인 배치예요 (2026-12)</text>
+</svg>
