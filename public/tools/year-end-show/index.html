@@ -1578,6 +1578,7 @@ const panels = {
     const c = S.cls, dup = duplicateNames(S.students);
     return `<h2>우리 반을 알려 주세요</h2><p class="lead"><b>명단을 넣고, 상을 정하고, 발표 시작.</b> 이 세 가지면 돼요. 나머지는 하고 싶은 것만 채우세요.</p>
     ${isBlank() ? '<p class="note">처음이라면 완성된 모습을 먼저 보세요.<br><span class="row" style="margin-top:10px"><button data-act="sample">예시 학급으로 둘러보기</button><button data-act="load">저장한 파일 불러오기</button></span></p><p class="lead">가입 없이 써요. 입력한 이름과 사진은 인터넷으로 보내지 않고 이 컴퓨터의 브라우저에만 저장해요. 여럿이 쓰는 컴퓨터라면 끝난 뒤 ‘발표·인쇄’에서 모두 지워 주세요.</p>' : ''}
+    ${!isBlank() && !isSample() ? '<p class="note">완성된 모습이 궁금하면 예시를 보세요. 지금 만들던 내용은 그대로 있어요.<br><button data-act="demo" style="margin-top:10px">예시 발표 보기</button></p>' : ''}
     <label class="f" for="roster">학생 명단${S.students.length ? ` (${S.students.length}명)` : ''}</label>
     <textarea id="roster" rows="9" placeholder="엑셀에서 번호·이름 칸을 복사해 붙여넣거나, 한 줄에 한 명씩 쓰세요.&#10;예) 1  김하늘">${esc(S.students.map((s) => s.name).join('\n'))}</textarea>
     ${dup.length ? `<p class="note">이름이 같은 학생이 있어요: <b>${esc(dup.join(', '))}</b>. 명단에서 ‘${esc(dup[0])}A’처럼 구분해 주면 발표 때 헷갈리지 않아요.</p>` : ''}
@@ -1874,7 +1875,8 @@ async function printOut(html) {
 const rosterAwards = () => orderedAwards({ ...S, opts: { ...S.opts, order: 'roster' } });
 
 /* ── 누르기 ── */
-const show = createShow($('#show'), { onClose(i) { pv = { i, step: 2 }; drawPreview(); }, onSound() { save(); if (tab === 'finish') draw(); } });
+let demo = false; // 예시 발표를 보는 중인지. 만들던 내용(S)은 건드리지 않는다
+const show = createShow($('#show'), { onClose(i) { if (!demo) pv = { i, step: 2 }; demo = false; drawPreview(); }, onSound() { save(); if (tab === 'finish') draw(); } });
 const itemOf = (el) => {
   const box = el.closest('[data-item]');
   if (!box) return null;
@@ -1915,6 +1917,7 @@ async function wipedElsewhere() {
 const acts = {
   pv(b) { const d = buildDeck(S), by = Number(b.dataset.by), cur = d[pv.i]; if (by > 0 && pv.step < cur.steps) pv.step = 2; else { pv.i = Math.max(0, Math.min(d.length - 1, pv.i + by)); pv.step = by > 0 ? 1 : 2; } drawPreview(); },
   present() { present(0); },
+  demo() { demo = true; show.start(sampleState()); },
   'present-here'() { present(pv.i); },
   sample() { replaceAll('예시 학급을 불러왔어요.', sampleState(), 'class'); },
   'wipe-sample'() { replaceAll('예시를 비웠어요.', emptyState(), 'class'); },
