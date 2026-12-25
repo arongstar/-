@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteCard from '../components/SiteCard.astro';
 import { getCollection } from 'astro:content';
-import { CATEGORY_ORDER } from '../site.config';
+import { CATEGORY_ORDER, SUBJECT_ORDER, GRADE_BANDS, gradeLabel } from '../site.config';
 
 const sites = (await getCollection('sites')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'ko'));
 const lessons = await getCollection('lessons', ({ data }) => !data.draft);
@@ -10,16 +10,24 @@ const lessonsFor = (siteId: string) =>
   lessons.filter((l) => l.data.sites.some((s) => s.id === siteId)).map((l) => ({ id: l.id, title: l.data.title }));
 const rank = (c: string) => (CATEGORY_ORDER.includes(c) ? CATEGORY_ORDER.indexOf(c) : 999);
 const categories = [...new Set(sites.map((s) => s.data.category))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'ko'));
+const apps = sites.filter((s) => s.data.subject);
+const subjects = SUBJECT_ORDER.filter((x) => apps.some((s) => s.data.subject === x));
+// 수업 앱은 교과마다, 나머지는 분류마다 한 묶음
+const groups = categories.flatMap((c) => {
+  const list = sites.filter((s) => s.data.category === c);
+  if (!list.some((s) => s.data.subject)) return [{ title: c, list }];
+  return subjects.map((x) => ({ title: x === '학급 운영' ? '학급 운영 앱' : `${x} 수업 앱`, list: list.filter((s) => s.data.subject === x).sort((a, b) => a.data.grades.join().localeCompare(b.data.grades.join())) }));
+});
 ---
 <Base title="사이트 모음" description="연수에서 소개한 AI·디지털 도구 사이트 모음">
   <section class="page-head">
     <h1>사이트 모음</h1>
-    <p>연수에서 소개한 AI·디지털 도구를 한곳에 모았어요. 이름을 누르면 새 창으로 열립니다.</p>
+    <p>직접 만든 수업 앱과 연수에서 소개한 AI·디지털 도구를 한곳에 모았어요. 이름을 누르면 새 창으로 열려요.</p>
   </section>
 
   <div class="filter-bar sticky-filter" id="site-filter">
     <div class="filter-row">
-      <input type="search" id="site-search" placeholder="사이트 검색 (예: 이미지, 퀴즈, 발표)" aria-label="사이트 검색" />
+      <input type="search" id="site-search" placeholder="검색 (예: 분수, 3~4학년 과학, 이미지, 발표)" aria-label="사이트 검색" />
       <label class="check"><input type="checkbox" id="student-only" /> 학생 활동 가능한 것만</label>
     </div>
     <div class="chips" role="group" aria-label="분류로 거르기">
@@ -30,13 +38,23 @@ const categories = [...new Set(sites.map((s) => s.data.category))].sort((a, b) =
         </button>
       ))}
     </div>
+    <div class="app-filter" id="app-filter" hidden>
+      <div class="chips" role="group" aria-label="교과 고르기">
+        <button type="button" class="chip-btn active" data-subject="" aria-pressed="true">모든 교과</button>
+        {subjects.map((x) => <button type="button" class="chip-btn" data-subject={x} aria-pressed="false">{x}</button>)}
+      </div>
+      <div class="chips" role="group" aria-label="학년 고르기">
+        <button type="button" class="chip-btn active" data-grade="" aria-pressed="true">모든 학년</button>
+        {GRADE_BANDS.map((g) => <button type="button" class="chip-btn" data-grade={g} aria-pressed="false">{gradeLabel(g)}</button>)}
+      </div>
+    </div>
   </div>
 
-  {categories.map((c) => (
-    <section class="site-section" data-section={c}>
-      <h2>{c}</h2>
+  {groups.map((g) => (
+    <section class="site-section" data-section={g.title}>
+      <h2>{g.title}</h2>
       <div class="site-grid">
-        {sites.filter((s) => s.data.category === c).map((s) => <SiteCard site={s.data} lessons={lessonsFor(s.id)} />)}
+        {g.list.map((s) => <SiteCard site={s.data} lessons={lessonsFor(s.id)} />)}
       </div>
     </section>
   ))}
@@ -49,12 +67,14 @@ const categories = [...new Set(sites.map((s) => s.data.category))].sort((a, b) =
     const cards = [...document.querySelectorAll<HTMLElement>('.site-card')];
     const sections = [...document.querySelectorAll<HTMLElement>('.site-section')];
     const empty = document.getElementById('site-empty')!;
-    let cat = '';
+    const appFilter = document.getElementById('app-filter')!;
+    let cat = '', subject = '', grade = '';
     function apply() {
       const q = search.value.trim().toLowerCase();
       cards.forEach((c) => {
         c.hidden = !(
           (!cat || c.dataset.category === cat) &&
+          (cat !== '수업 앱' || ((!subject || c.dataset.subject === subject) && (!grade || c.dataset.grades!.split(' ').includes(grade)))) &&
           (!q || c.dataset.search!.includes(q)) &&
           (!studentOnly.checked || !!c.querySelector('.use-student'))
         );
@@ -71,9 +91,11 @@ const categories = [...new Set(sites.map((s) => s.data.category))].sort((a, b) =
     studentOnly.addEventListener('change', apply);
     document.querySelectorAll<HTMLButtonElement>('.chip-btn').forEach((b) =>
       b.addEventListener('click', () => {
-        document.querySelectorAll('.chip-btn').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        cat = b.dataset.cat || '';
+        b.parentElement!.querySelectorAll('.chip-btn').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        if (b.dataset.cat !== undefined) cat = b.dataset.cat;
+        if (b.dataset.subject !== undefined) subject = b.dataset.subject;
+        if (b.dataset.grade !== undefined) grade = b.dataset.grade;
+        appFilter.hidden = cat !== '수업 앱';
         apply();
         // 분류를 고르면 목록 맨 위로
         const top = document.getElementById('site-filter')!.offsetTop - 70;

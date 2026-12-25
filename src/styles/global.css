@@ -302,6 +302,10 @@ button { font: inherit; cursor: pointer; }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px 18px; font-size: 15px; box-shadow: var(--shadow);
 }
+.site-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.site-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.app-filter { display: flex; flex-direction: column; gap: 8px; }
+.app-filter[hidden] { display: none; }
 .site-card-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .site-card h3 { font-size: 18px; margin: 8px 0 0; }
 .site-card h3 a { color: var(--text); text-decoration: none; }

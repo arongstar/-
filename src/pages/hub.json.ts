@@ -6,9 +6,11 @@
  *
  * 교안(src/content/lessons)과 사이트 모음(src/data/sites.yaml)을 그대로 읽으므로,
  * 교안을 새로 올리면 이 파일은 손대지 않아도 허브에 자동으로 들어갑니다.
+ * 사이트 가운데 subject(교과)를 적은 것은 직접 만든 수업 앱(type: app)으로 내보냅니다.
  * 제목·요약·날짜·태그·주소만 내보내고 개인정보는 넣지 않습니다.
  */
 import type { APIRoute } from 'astro';
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import { SITE } from '../site.config';
 import { url } from '../lib/url';
@@ -48,7 +50,24 @@ export const GET: APIRoute = async ({ site }) => {
       };
     });
 
-  const sites = (await getCollection('sites')).map((s) => ({
+  const all = await getCollection('sites');
+  // 직접 만든 수업 앱: 교과 · 학년군 · 영역과 대표 그림까지 내보낸다 (허브의 「교과 수업 앱」)
+  const apps = all
+    .filter((s) => s.data.subject)
+    .map((s) => ({
+      id: `app-${s.id}`,
+      type: 'app' as const,
+      title: s.data.name,
+      description: s.data.description,
+      url: s.data.url,
+      tags: [s.data.use],
+      emoji: s.data.emoji ?? '🧩',
+      subject: s.data.subject,
+      grades: s.data.grades,
+      area: s.data.area,
+      thumbnail: existsSync(`public/tools/${s.id}/cover.jpg`) ? abs(`/tools/${s.id}/cover.jpg`) : undefined,
+    }));
+  const sites = all.filter((s) => !s.data.subject).map((s) => ({
     id: `site-${s.id}`,
     type: 'site' as const,
     title: s.data.name,
@@ -66,7 +85,7 @@ export const GET: APIRoute = async ({ site }) => {
       url: abs('/'),
       updatedAt: lessons[0]?.date ?? ymd(new Date()),
     },
-    items: [...lessons, ...sites],
+    items: [...lessons, ...apps, ...sites],
   };
 
   return new Response(JSON.stringify(feed, null, 2), {
