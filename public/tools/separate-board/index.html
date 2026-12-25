@@ -169,7 +169,7 @@ const G = (x, y, s, z = 1, a = 0) => `<g transform="translate(${x} ${y})${a ? ` 
 const face = (x, y, hair = '#4a3728', o = '') => C(x, y, 15, SK) + P(`M${x - 15} ${y - 1}Q${x - 14} ${y - 18} ${x} ${y - 17}Q${x + 14} ${y - 18} ${x + 15} ${y - 1}Q${x + 8} ${y - 9} ${x - 15} ${y - 1}Z`, hair, 1) + `<circle cx="${x - 5}" cy="${y + 1}" r="1.500"/><circle cx="${x + 5}" cy="${y + 1}" r="1.500"/>` + (o === 'o' ? E(x, y + 8, 3, 3.6, '#8a2f22', 1) : L(`M${x - 4} ${y + 7}Q${x} ${y + 10} ${x + 4} ${y + 7}`, 1.2));
 const kid = (x, y, f, o, hair) => P(`M${x - 13} ${y + 48}Q${x - 14} ${y + 17} ${x} ${y + 16}Q${x + 14} ${y + 17} ${x + 13} ${y + 48}Z`, f) + face(x, y, hair, o);
 const HAND = '#f4cfae', AIR = '#e4f3fa';
-const hand = (x, y, a = 0, z = 1) => G(x, y, P('M-26 -8H-8V8H-26Z', '#5b9bd5') + P('M-9 -6Q0 -10 9 -6Q13 -4 12 0Q13 5 8 6Q-1 9 -9 6Z', HAND) + L('M2 -3H11M2 1H11', 0.9), z, a);
+const hand = (x, y, a = 0, z = 1) => G(x, y, P('M-28 -8H-10V8H-28Z', '#5b9bd5') + L('M-13 -8V8', 0.9) + P('M-10 -6Q-6 -6 -4 -7Q0 -12 5 -11Q8 -9.500 5 -6H11Q14.500 -5.500 14 -2.500Q15.500 -.5 14 1.700Q14.500 4.500 12 5.300Q11.500 8.500 7 8.500H-4Q-7 8 -10 6Z', '#ffdcc0') + L('M6 -2.300H14M6 1.700H14M6 5.300H12M-4 -7Q-1 -5 3 -6', 0.9), z, a);
 const arr = (x1, y1, x2, y2, w = 4) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (t, r) => `${(x2 + Math.cos(t) * r).toFixed(1)} ${(y2 + Math.sin(t) * r).toFixed(1)}`; return L(`M${x1} ${y1}L${p(a + Math.PI, 3)}`, w, '#a33a12') + `<path d="M${x2} ${y2}L${p(a + 2.6, 5 + w * 1.4)}L${p(a - 2.6, 5 + w * 1.4)}Z" fill="#a33a12"/>`; };
 const floor = (y = 112) => L(`M6 ${y}H194`, 2);
 const soft = (s, o = 0.6) => s.replace('<path', `<path opacity="${o}"`);
