@@ -226,7 +226,7 @@ function view() {
 }
 const fresh = () => { pick = null; k = 0; };
 const DO = {
-  shut() { D.shut = !D.shut; k = 0; }, go(i) { D.at.mine = within(Number(i), size()); k = 0; },
+  shut() { D.shut = !D.shut; k = 0; if (D.shut) D.at.mine = 0; }, go(i) { D.at.mine = within(Number(i), size()); k = 0; },
   flip(i) { D.flip = i === '1'; fresh(); },
   tab(i) { if (D.tab !== i) { D.tab = i; fresh(); } }, turn(i) { const n = size(); D.at[D.tab] = (D.at[D.tab] + Number(i) + n) % n; fresh(); }, print() { paper(); window.print(); }, redo() { fresh(); }, pick(i) { pick = i; if (solved()) k = Math.max(k, Q().k ?? 0); },
   step() { if (!solved()) pick = null; k = k ? 0 : 1; },

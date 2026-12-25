@@ -277,7 +277,7 @@ function view() {
 }
 const fresh = () => { on = []; said = null; k = 0; };
 const DO = {
-  shut() { D.shut = !D.shut; fresh(); }, go(i) { D.at.mine = within(Number(i), size()); fresh(); },
+  shut() { D.shut = !D.shut; if (D.shut) D.at.mine = 0; fresh(); }, go(i) { D.at.mine = within(Number(i), size()); fresh(); },
   tab(i) { if (D.tab !== i) { D.tab = i; fresh(); } }, turn(i) { const n = size(); D.at[D.tab] = (D.at[D.tab] + Number(i) + n) % n; fresh(); }, print() { paper(); window.print(); }, redo() { fresh(); },
   gap(i) { const n = Number(i); on = on.includes(n) ? on.filter((x) => x !== n) : [...on, n]; said = null; k = 0; }, check() { said = check(Q(), on); k = 0; }, step() { k = k ? 0 : 1; },
 };
