@@ -312,7 +312,11 @@
 - id: year-end-show
   name: 우리 반 연말결산
   url: https://arongstar.kr/-/tools/year-end-show/
-  category: 디자인·발표
+  category: 수업 앱
+  subject: 학급 운영
+  grades: ['1-2', '3-4', '5-6']
+  area: 한 해 마무리
+  emoji: 🏆
   description: 학급 마지막 날 교실 TV로 띄우는 연말 시상식 도구. 명단을 붙여넣으면 시상식 · 추억 퀴즈 · 선생님 편지 발표 화면과 상장 · 롤링페이퍼 인쇄물이 만들어져요. 파일 하나로 교실에 옮기거나 피피티로 저장할 수도 있어요. 초 · 중 · 고 어디서나 가입 없이 무료.
   use: 교사용
   note: 학생 이름과 사진은 쓰는 컴퓨터의 브라우저에만 저장돼요. 여럿이 쓰는 컴퓨터라면 끝난 뒤 '모두 지우기'를 누르세요.
@@ -320,7 +324,11 @@
 - id: new-term-print
   name: 새 학기 출력소
   url: https://arongstar.kr/-/tools/new-term-print/
-  category: 디자인·발표
+  category: 수업 앱
+  subject: 학급 운영
+  grades: ['1-2', '3-4', '5-6']
+  area: 새 학기
+  emoji: 🖨️
   description: 학급 명단을 한 번 붙여넣으면 교실 문패, 세우는 책상 이름표, 사물함 · 신발장 라벨, 물건 이름표, 확인표, 자리표, 시간표가 A4로 나와요. 라벨지에도 맞출 수 있고, 여러 출력물을 한 번에 인쇄할 수도 있어요. 가입 없이 무료.
   use: 교사용
   note: 명단은 쓰는 컴퓨터의 브라우저에만 저장돼요. 여럿이 쓰는 컴퓨터라면 끝난 뒤 '모두 지우기'를 누르세요.
@@ -328,551 +336,851 @@
 - id: word-magnet
   name: 낱말 자석
   url: https://arongstar.kr/-/tools/word-magnet/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2', '3-4', '5-6']
+  area: 읽기와 말하기
+  emoji: 🧲
   description: 단원 낱말과 뜻을 넣으면 전자칠판에서 반 전체가 하는 낱말 놀이가 돼요. 초성 열기, 뜻 열기, 짝 찾기, 뜻 고르기, 빙고, 가로세로 퍼즐과 모둠 점수판이 있고, 가로세로 퍼즐 · 낱말 찾기 · 낱말 카드 · 빙고판을 바로 인쇄할 수 있어요. 학생 기기와 가입 없이 무료.
   use: 학생 활동 가능
   note: 넣은 낱말은 쓰는 컴퓨터의 브라우저에만 저장돼요. 준비된 낱말의 뜻은 우리 반 교과서와 맞는지 한 번 읽어 보고 쓰세요.
 
 - id: fraction-board
-  name: 분수 판
+  name: 분수 한 조각
   url: https://arongstar.kr/-/tools/fraction-board/
-  category: 퀴즈·평가
-  description: 분수 수업을 전자칠판에서 하는 도구예요. 막대 · 원 · 수직선에 칸을 눌러 분수를 놓고, 자주 틀리는 생각 20가지를 그림으로 함께 따져 보고, 덧셈과 뺄셈을 네 걸음으로 보여 줘요. 모둠 놀이와 그림이 든 문제지 9가지(정답지, 한 장에 네 명)도 있어요. 3~6학년, 학생 기기와 가입 없이 무료.
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4', '5-6']
+  area: 수와 연산
+  emoji: 🍕
+  description: 분수 수업을 전자칠판에서 하는 앱이에요. 막대 · 원 · 수직선에 칸을 눌러 분수를 놓고, 자주 틀리는 생각 20가지를 그림으로 함께 따져 보고, 덧셈과 뺄셈을 네 걸음으로 보여 줘요. 모둠 놀이와 그림이 든 문제지 9가지(정답지, 한 장에 네 명)도 있어요. 3~6학년, 학생 기기와 가입 없이 무료.
   use: 학생 활동 가능
   note: 직접 쓴 문장은 쓰는 컴퓨터의 브라우저에만 저장돼요. 4학년은 분모 같게, 5학년은 약분도 하기를 켜고 쓰세요.
 
 - id: clock-board
-  name: 시계 판
+  name: 돌려 보는 시계
   url: https://arongstar.kr/-/tools/clock-board/
-  category: 퀴즈·평가
-  description: 시각과 시간 수업을 전자칠판에서 하는 도구예요. 바늘을 끌면 시계가 돌고 그만큼 시간띠가 자라요. 3시 10분 전, 오전에서 오후로 넘어가는 시간처럼 자주 틀리는 생각을 그림으로 따져 보고, 우리 반 시간표로 문제를 만들어요. 배울 내용을 고르면 활동과 수준이 맞춰지고, 문제지 9가지(정답지, 한 장에 네 명)도 바로 인쇄해요. 1~3학년, 학생 기기와 가입 없이 무료.
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2', '3-4']
+  area: 도형과 측정
+  emoji: 🕒
+  description: 시각과 시간 수업을 전자칠판에서 하는 앱이에요. 바늘을 끌면 시계가 돌고 그만큼 시간띠가 자라요. 3시 10분 전, 오전에서 오후로 넘어가는 시간처럼 자주 틀리는 생각을 그림으로 따져 보고, 우리 반 시간표로 문제를 만들어요. 배울 내용을 고르면 활동과 수준이 맞춰지고, 문제지 9가지(정답지, 한 장에 네 명)도 바로 인쇄해요. 1~3학년, 학생 기기와 가입 없이 무료.
   use: 학생 활동 가능
   note: 적은 시간표는 쓰는 컴퓨터의 브라우저에만 저장돼요. 학기 표시는 교과서마다 조금 다를 수 있어요.
 
 - id: dictation-board
-  name: 받아쓰기 판
+  name: 또박또박 받아쓰기
   url: https://arongstar.kr/-/tools/dictation-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2', '3-4']
+  area: 쓰기와 문법
+  emoji: ✏️
   description: 받아쓰기 문장을 붙여넣으면 소리와 글자가 다른 자리를 찾아, 왜 그렇게 쓰는지 전자칠판에서 함께 살펴보는 도구예요. 어느 쪽이 맞을까, 받침 찾기, 띄어쓰기, 불러 주기를 하고, 급수표와 시험지, 짝 받아쓰기 같은 학습지를 바로 인쇄해요. 주소를 보내면 아이가 듣고 써 본 뒤 스스로 맞혀 볼 수 있어요. 1~3학년, 가입 없이 무료.
   use: 학생 활동 가능
   note: 적은 문장은 브라우저에만 저장돼요. 주소를 보낼 때는 문장이 주소에 담기니 아이 이름을 적지 마세요. 소리는 규칙으로 찾아 틀릴 수 있고, 직접 고칠 수 있어요.
 
 - id: graph-board
-  name: 그래프 판
+  name: 우리 반 그래프
   url: https://arongstar.kr/-/tools/graph-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4', '5-6']
+  area: 자료와 가능성
+  emoji: 📊
   description: 우리 반이 손을 들면 바로 표와 그래프가 되는 전자칠판 도구예요. 그림그래프, 막대, 꺾은선, 띠, 원그래프로 바꿔 보고, 막대를 끌어 직접 그려 보고, 눈을 속이는 이상한 그래프를 찾아봐요. 그래프 그리기, 맞는 말일까, 통계 포스터 같은 학습지와 정답을 바로 인쇄해요. 3~6학년, 가입 없이 무료.
   use: 학생 활동 가능
   note: 조사한 수는 브라우저에만 저장돼요. 아이 이름은 받지 않고 수만 세요. 백분율은 반올림해서 합을 100%로 맞춰요.
 
 - id: meeting-board
-  name: 회의 판
+  name: 우리 반 학급회의
   url: https://arongstar.kr/-/tools/meeting-board/
-  category: 협업·소통
+  category: 수업 앱
+  subject: 학급 운영
+  grades: ['3-4', '5-6']
+  area: 학급회의
+  emoji: 🙋
   description: 학급회의를 아이들이 이끌 수 있게 차례, 사회자가 읽을 말, 남은 시간을 전자칠판에 보여 줘요. 의견을 모으고, 좋은 점과 걱정되는 점을 살피고, 손을 들어 정한 뒤 약속으로 남겨 다시 돌아봐요. 회의록, 사회자 대본, 쪽지, 약속 게시물도 인쇄해요. 10~40분, 3~6학년, 가입 없이 무료.
   use: 학생 활동 가능
   note: 기록은 브라우저에만 저장돼요. 오래 두려면 파일로 보관하세요. 아이 이름은 적지 않고 ‘1모둠’처럼 적어요.
 
 - id: jangdan-board
-  name: 장단 판
+  name: 함께 치는 장단
   url: https://arongstar.kr/-/tools/jangdan-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 음악
+  grades: ['3-4', '5-6']
+  area: 국악
+  emoji: 🥁
   description: 세마치·굿거리·자진모리 같은 국악 장단을 전자칠판에서 보고 듣고 함께 쳐요. 장구를 못 쳐도 돼요. 듣기, 입으로, 무릎으로, 주고받기 순서로 배우고, 어려운 박만 되풀이하고, 노래에 맞춰 빠르기를 맞춰요. 모둠 장단을 만들어 주소로 모으고, 소리만 듣고 맞히고, 활동지도 인쇄해요. 3~6학년, 가입 없이 무료.
   use: 학생 활동 가능
   note: 장구 소리는 녹음이 아니라 만들어 낸 소리예요. 가락은 국립국악원 교과서표준악보집을 따랐고, 지역과 교과서에 따라 조금씩 달라요. 만든 장단은 브라우저에만 저장돼요.
 
 - id: reading-board
-  name: 읽기 판
+  name: 소리 내어 읽기
   url: https://arongstar.kr/-/tools/reading-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2', '3-4']
+  area: 읽기와 말하기
+  emoji: 📖
   description: 읽을 글을 붙여넣으면 어디서 쉬어 읽을지 전자칠판에서 함께 정하고, 한 문장씩 크게 보며 소리 내어 읽어요. 끊어서, 한 문단씩, 모둠 차례로 읽고, 다시 볼 문장만 모아 읽어요. 띄어 읽기 글과 살펴보기 표도 인쇄해요. 1~4학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 띄어 읽을 곳 추천은 정해진 규칙으로 찾은 것이라 틀릴 수 있어요. 읽는 소리를 녹음하거나 점수를 매기지 않아요. 글은 브라우저에만 저장돼요.
 
 - id: angle-board
-  name: 각도 판
+  name: 각도기 바로 읽기
   url: https://arongstar.kr/-/tools/angle-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  emoji: 📐
   description: 각을 벌려 보고, 각도기의 중심과 밑금을 맞추고, 어느 눈금을 읽을지 전자칠판에서 함께 정해요. 잘못 놓은 보기의 까닭을 찾고, 각을 그리고, 삼각형과 사각형의 각을 한곳에 모아 봐요. 각도 재기, 각 그리기, 오려 붙이기 학습지도 인쇄해요. 4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 종이에 그린 각은 진짜 각도기로 재요. 학습지는 인쇄 창에서 ‘실제 크기(100%)’를 골라 주세요. 우리 반이 잰 값은 브라우저에만 저장돼요.
 
 - id: timeline-board
-  name: 연표 판
+  name: 시간을 잇는 연표
   url: https://arongstar.kr/-/tools/timeline-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4', '5-6']
+  area: 역사와 지리
+  emoji: 📜
   description: 일어난 일을 한 줄에 하나씩 적으면 연표가 돼요. 차례대로 놓았다가 시간의 길이대로 바꿔 보고, 두 일 사이가 내가 살아온 시간의 몇 배인지 견줘요. 이 일이 줄의 어디쯤일지 함께 짚어 보고, 빈칸 연표와 교실 벽에 이어 붙이는 긴 연표도 인쇄해요. 조선 시대·근현대·나의 연표 같은 예시가 있어요. 3~6학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
   note: 수업에 쓰기 전에 예시의 해를 교과서와 한 번 맞춰 보세요. 적은 글은 브라우저에만 저장돼요.
 
 - id: fairtest-board
-  name: 실험 판
+  name: 공정한 실험실
   url: https://arongstar.kr/-/tools/fairtest-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4', '5-6']
+  area: 과학 탐구
+  emoji: 🧪
   description: 왜 하나만 다르게 하고 나머지는 같게 맞춰야 할까요? 흔들리는 추, 강낭콩 싹, 설탕 녹이기를 두 쪽에서 나란히 해 보고, 기록에서 답이 되는 두 줄을 찾아요. 우리 반 실험도 계획해서 모둠 결과를 표와 점그림으로 모으고, 기록지를 A4 한 장으로 인쇄해요. 4~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 그림 실험의 값은 연습용으로 만든 값이에요. 적은 글은 브라우저에만 저장돼요.
 
 - id: round-board
-  name: 어림 판
+  name: 올림 버림 반올림
   url: https://arongstar.kr/-/tools/round-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 수와 연산
+  emoji: ⛰️
   description: 이상·이하·초과·미만부터 올림·버림·반올림까지. 같은 수에 다른 물음을 나란히 놓고 올림·버림·반올림을 상황에 맞게 골라 봐요. 수직선에서 점을 끌어 어느 쪽으로 가는지 보고, 거꾸로 처음 수의 범위도 찾아요. 활동지는 A4 한 장. 5학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 고른 수는 브라우저에만 저장돼요.
 
 - id: map-board
-  name: 지도 판
+  name: 등고선 지도 읽기
   url: https://arongstar.kr/-/tools/map-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 역사와 지리
+  emoji: 🗺️
   description: 산에 물을 20m씩 채우고 물가에 선을 그리면 등고선이 돼요. 앞에서 본 모습과 하늘에서 본 지도를 나란히 보며 높이와 비탈을 읽고, 마을 지도로 방위·기호와 범례·거리를 살펴봐요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
   note: 땅과 마을은 지어낸 것이에요. 고른 것은 브라우저에만 저장돼요.
 
 - id: circuit-board
-  name: 회로 판
+  name: 불 켜는 전기 회로
   url: https://arongstar.kr/-/tools/circuit-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 운동과 에너지
+  emoji: 💡
   description: 전지와 전구를 이어 불이 켜질지 예상하고, 전구의 직렬연결과 병렬연결 밝기를 나란히 견줘요. 점판에서 스위치까지 놓아 회로를 직접 만들 수 있어요. 활동지는 A4 한 장. 초등 과학 전기 단원, 가입 없이 무료.
   use: 학생 활동 가능
   note: 화면 속 실험이에요. 전지의 두 극을 전선만으로 잇는 것은 실제로 하지 않아요. 만든 회로는 브라우저에만 저장돼요.
 
 - id: move-board
-  name: 이동 판
+  name: 밀고 뒤집고 돌리고
   url: https://arongstar.kr/-/tools/move-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  emoji: 🔄
   description: 점을 방향과 거리로 말하며 옮기고, 도형을 밀고 뒤집고 돌린 모습을 먼저 예상한 뒤 확인해요. 조각 하나로 무늬도 꾸며요. 활동지는 A4 한 장. 초등 4학년 수학 평면도형의 이동, 가입 없이 무료.
   use: 학생 활동 가능
   note: 만든 도형과 설정은 브라우저에만 저장돼요. 직접 본뜨고 뒤집어 보는 활동과 함께 쓰면 좋아요.
 
 - id: moon-board
-  name: 달 판
+  name: 달 모양 달력
   url: https://arongstar.kr/-/tools/moon-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: 🌙
   description: 달의 모양이 어떻게 바뀔지 예상하며 날짜를 넘기고, 구름 낀 날의 달을 앞뒤 날로 짐작해요. 날짜와 시각을 고르면 달을 찾을 방향도 나와요. 활동지와 한 달 관찰 기록장은 A4 한 장. 초등 4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 달의 자리와 시각은 서울 근처 어림이에요. 밤에 볼 때는 어른과 함께 나가고, 해를 맨눈으로 보지 않아요.
 
 - id: sentence-board
-  name: 문장 판
+  name: 문장 다듬기
   url: https://arongstar.kr/-/tools/sentence-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['5-6']
+  area: 쓰기와 문법
+  emoji: 📝
   description: 문장에서 주어, 목적어, 서술어를 찾고, 서로 어울리지 않는 두 곳을 눌러 고쳐요. ‘결코’, ‘만약’의 짝을 찾고, 내가 쓴 문장도 뼈대만 남겨 살펴봐요. 활동지는 A4 한 장. 초등 5~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 내 문장이 맞고 틀린지 채점하지는 않아요. 쓴 문장은 저장되거나 밖으로 나가지 않아요.
 
 - id: area-board
-  name: 넓이 판
+  name: 모눈으로 보는 넓이
   url: https://arongstar.kr/-/tools/area-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 도형과 측정
+  emoji: 🟦
   description: 모눈을 칠해 넓이와 둘레를 견주고, 도형을 자르고 옮기며 공식이 왜 그런지 알아봐요. 쓰지 않는 길이가 섞인 그림에서 필요한 길이도 골라요. 활동지는 A4 한 장. 초등 5학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 모눈 한 칸을 1cm라고 약속한 그림이에요. 화면에서 잰 실제 길이는 아니에요.
 
 - id: ratio-board
-  name: 비율 판
+  name: 막대로 보는 비율
   url: https://arongstar.kr/-/tools/ratio-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 변화와 관계
+  emoji: 🧃
   description: 진하기를 비교하고, 기준량을 찾아 비로 나타내고, 막대를 나누어 백분율을 구해요. 20% 할인한 뒤 10% 더 할인하면 몇 %인지도 막대로 알아봐요. 활동지는 A4 한 장. 초등 6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 문제에 나오는 값과 상황은 연습용으로 지어낸 것이에요.
 
 - id: dissolve-board
-  name: 용해 판
+  name: 사르르 용해
   url: https://arongstar.kr/-/tools/dissolve-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 물질
+  emoji: 🍬
   description: 설탕이 녹으면 무게는 어떻게 될까요? 예상한 뒤 저울로 확인하고, 물의 양과 온도를 바꾸며 얼마나 녹는지, 어느 용액이 더 진한지 알아봐요. 활동지와 실험 기록장은 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 녹는 양은 알려진 값으로 셈한 어림이라 교실 실험과 조금 다를 수 있어요. 실험을 대신하지 않아요.
 
 - id: factor-board
-  name: 약수 배수 판
+  name: 약수와 배수 찾기
   url: https://arongstar.kr/-/tools/factor-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 수와 연산
+  emoji: 🧱
   description: 타일로 직사각형을 만들며 약수를 찾고, 수 표를 칠해 두 수의 배수가 처음 만나는 곳을 찾아요. 가장 큰 정사각형 타일로 최대공약수를 알아보고, 이야기 문제에서 무엇을 구할지 가려내요. 활동지는 A4 한 장. 초등 5학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 공약수로 나누어 구하는 세로셈은 넣지 않았어요. 뜻을 이해하는 데 쓰는 도구예요.
 
 - id: cube-board
-  name: 쌓기나무 판
+  name: 쌓기나무 돌려 보기
   url: https://arongstar.kr/-/tools/cube-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2', '5-6']
+  area: 도형과 측정
+  emoji: 🧊
   description: 칸을 눌러 쌓기나무를 쌓고 돌려 봐요. 보이지 않는 나무까지 세고, 위·앞·오른쪽 옆에서 본 모양을 칠하고, 세 방향의 모양을 보고 거꾸로 쌓아요. 활동지는 A4 한 장. 초등 2학년과 6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 가로 3칸, 세로 3칸, 3층까지 쌓을 수 있어요. 진짜 쌓기나무로 쌓는 활동과 함께 쓰는 것을 권해요.
 
 - id: season-board
-  name: 계절 판
+  name: 계절이 바뀌는 까닭
   url: https://arongstar.kr/-/tools/season-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 지구와 우주
+  emoji: 🍁
   description: 태양 고도와 그림자, 기온을 재고, 계절마다 태양이 지나는 길을 비교해요. “지구가 태양에 가까워지면 여름” 같은 생각대로 지구를 움직여 보고 이상한 점을 찾아요. 활동지는 A4 한 장. 초등 6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 기온은 지어낸 예이고, 태양 고도와 낮의 길이는 서울 기준으로 계산한 값이에요. 실제로 재는 활동과 함께 쓰는 것을 권해요.
 
 - id: speed-board
-  name: 속력 판
+  name: 누가 더 빠를까
   url: https://arongstar.kr/-/tools/speed-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 운동과 에너지
+  emoji: 🏎️
   description: 거리와 시간이 모두 다른 두 자동차를 막대로 이어 붙여 비교하고, 속력의 뜻을 그림으로 알아봐요. 움직임 그래프를 읽고, 자동차가 멈출 때까지 가는 거리도 살펴봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 멈추는 거리는 마른 길에서 어림해 계산한 값이에요. 비가 오거나 길이 얼면 훨씬 길어져요.
 
 - id: decimal-board
-  name: 소수 판
+  name: 소수점의 자리
   url: https://arongstar.kr/-/tools/decimal-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4', '5-6']
+  area: 수와 연산
+  emoji: 🔟
   description: 0.4와 0.35 가운데 어느 쪽이 큰지 칸 그림으로 비교하고, 자릿수가 다른 소수를 줄 맞춰 더하고 빼요. 어림해서 소수점 자리를 찾는 문제도 있어요. 활동지는 A4 한 장. 초등 3~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 소수의 크기 비교와 덧셈·뺄셈은 3~4학년, 소수점 자리 찾기는 5~6학년에게 맞아요.
 
 - id: choice-board
-  name: 선택 판
+  name: 현명한 선택
   url: https://arongstar.kr/-/tools/choice-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 경제와 시민
+  emoji: 🪙
   description: 원하는 만큼 없으면 왜 골라야 하는지 그림으로 알아보고, 정해진 돈으로 물건을 골라 봐요. 우리 반이 정할 일은 기준과 점수를 매겨 함께 고를 수 있어요. 활동지는 A4 한 장. 초등 4학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
   note: 값과 장면은 지어낸 예예요. 선택표에 적은 내용은 이 브라우저에만 저장돼요. 학생 이름은 적지 마세요.
 
 - id: foodweb-board
-  name: 먹이그물 판
+  name: 먹이그물 잇기
   url: https://arongstar.kr/-/tools/foodweb-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 생명
+  emoji: 🌾
   description: 먹히는 생물과 먹는 생물을 차례로 눌러 들, 연못, 바다의 먹이그물을 만들어요. 한 생물이 사라지면 다른 생물이 어떻게 될지도 생각해 봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 먹고 먹히는 관계는 대표적인 것만 나타냈어요. 실제로는 더 많은 생물이 얽혀 있어요.
 
 - id: fracdiv-board
-  name: 분수 나눗셈 판
+  name: 분수로 나누기
   url: https://arongstar.kr/-/tools/fracdiv-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 수와 연산
+  emoji: ✂️
   description: 분수의 나눗셈을 네모와 막대 그림으로 풀어요. 똑같이 나누기, 몇 번 들어가는지 세기, 1만큼 구하기, 틀린 풀이 찾기를 차례로 해 볼 수 있어요. 활동지는 A4 한 장. 초등 6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 문제 속 상황과 수는 지어낸 예예요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: claim-board
-  name: 주장과 근거 판
+  name: 근거 있는 주장
   url: https://arongstar.kr/-/tools/claim-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4', '5-6']
+  area: 읽기와 말하기
+  emoji: 📣
   description: 사실과 의견을 나누고, 주장을 받쳐 주는 근거를 고르고, 자료가 믿을 만한지 따져 봐요. 마지막에는 다른 의견까지 넣어 우리 반 주장을 써요. 활동지는 A4 한 장. 초등 3~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 글과 조사한 수는 지어낸 예예요. 적은 글은 그 컴퓨터의 브라우저에만 저장돼요. 친구 이름이나 전화번호는 적지 않아요.
 
 - id: order-board
-  name: 계산 순서 판
+  name: 무엇부터 계산할까
   url: https://arongstar.kr/-/tools/order-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 수와 연산
+  emoji: 🍬
   description: 이야기와 사탕 그림을 보고 먼저 할 셈을 골라요. 기호를 눌러 한 줄씩 계산하고, 이야기에 맞는 식을 고르고, 괄호를 넣어 값을 맞춰요. 활동지는 A4 한 장. 초등 5학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 이야기와 값은 지어낸 예예요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: heat-board
-  name: 온도와 열 판
+  name: 온도와 열의 이동
   url: https://arongstar.kr/-/tools/heat-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 운동과 에너지
+  emoji: 🌡️
   description: 만진 느낌과 온도계의 눈금을 비교하고, 열이 어느 쪽으로 이동하는지 시간을 보내며 살펴봐요. 전도, 대류, 복사와 단열도 그림으로 알아봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 온도와 값은 지어낸 예예요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: circle-board
-  name: 원주와 넓이 판
+  name: 원을 펼치면
   url: https://arongstar.kr/-/tools/circle-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 도형과 측정
+  emoji: ⭕
   description: 바퀴를 굴려 원의 둘레가 지름의 몇 배인지 재고, 원을 32조각까지 잘라 붙이며 넓이 구하는 방법을 찾아요. 이야기에서 지름, 원주, 넓이 가운데 무엇이 필요한지도 가려요. 활동지는 A4 한 장. 초등 6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 원주율은 3.14로 계산해요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: mean-board
-  name: 평균과 가능성 판
+  name: 평균과 가능성
   url: https://arongstar.kr/-/tools/mean-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 자료와 가능성
+  emoji: 📏
   description: 막대의 칸을 옮겨 고르게 만들며 평균의 뜻을 알아보고, 회전판과 주머니로 가능성을 말과 수로 나타내요. 동전 던지기를 200번까지 해 보며 결과가 할 때마다 다른 것도 살펴봐요. 활동지는 A4 한 장. 초등 5~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 나오는 자료는 모두 지어낸 예예요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: spell-board
-  name: 맞춤법 판
+  name: 헷갈리는 맞춤법
   url: https://arongstar.kr/-/tools/spell-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['5-6']
+  area: 쓰기와 문법
+  emoji: 🔤
   description: 되와 돼, 안과 않, 할게와 가려고처럼 자주 헷갈리는 말을 풀어 쓴 말로 바꾸어 읽으며 골라요. 붙여 쓴 문장에서 띄어 쓸 곳을 눌러 보는 활동도 있어요. 활동지는 A4 한 장. 초등 5~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 띄어도 되고 붙여도 되는 말은 넣지 않았어요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: column-board
-  name: 세로셈 판
+  name: 차근차근 세로셈
   url: https://arongstar.kr/-/tools/column-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  emoji: 🧮
   description: 수 모형을 바꾸는 모습과 세로셈에 적는 수를 나란히 보며 받아올림과 받아내림을 익혀요. 402 − 157처럼 0이 있는 뺄셈도 한 단계씩 보고, 다른 친구가 한 계산에서 틀린 곳도 찾아요. 활동지는 A4 한 장. 초등 3학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: body-board
-  name: 우리 몸 판
+  name: 우리 몸 여행
   url: https://arongstar.kr/-/tools/body-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 생명
+  emoji: 🫀
   description: 심장과 폐, 위의 자리를 몸 그림에서 찾고, 음식물과 공기와 피가 지나는 길을 노란 점으로 따라가요. 팔을 굽힐 때 근육이 하는 일, 달릴 때 여러 기관이 함께 하는 일도 알아봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 기관의 크기와 모양은 알아보기 쉽게 간단히 그렸어요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: acid-board
-  name: 산과 염기 판
+  name: 색으로 보는 산과 염기
   url: https://arongstar.kr/-/tools/acid-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 물질
+  emoji: 🍋
   description: 지시약의 색이 어떻게 변할지 예상하고, 산성 용액과 염기성 용액을 조금씩 섞으며 색을 살펴봐요. 레몬즙과 제산제를 쓰는 까닭, 산성비의 원인과 줄이는 방법도 알아봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 지시약의 색은 어림한 것이고 실제 실험을 대신하지 않아요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: proverb-board
-  name: 속담 판
+  name: 속담 한 장면
   url: https://arongstar.kr/-/tools/proverb-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['5-6']
+  area: 읽기와 말하기
+  emoji: 🐮
   description: 장면 그림으로 속담의 뜻을 짐작하고, 친구와 나누는 말에 알맞은 속담을 넣어 봐요. ‘발이 넓다’ 같은 관용 표현의 뜻을 찾고, 잘못 쓴 속담을 고치는 활동도 있어요. 활동지는 A4 한 장. 초등 5~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 뜻은 쉬운 말로 풀었어요. 수업에서는 국어사전으로 함께 확인해 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: plant-board
-  name: 식물 판
+  name: 뿌리부터 열매까지
   url: https://arongstar.kr/-/tools/plant-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 생명
+  emoji: 🌱
   description: 뿌리, 줄기, 잎, 꽃과 열매가 하는 일을 예상하고 단추를 눌러 며칠 뒤의 모습을 확인해요. 감자와 고구마의 차이, 광합성과 증산 작용, 실험 결과 읽기도 다뤄요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 그림은 단순하게 그린 것이고 실제 관찰을 대신하지 않아요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: div-board
-  name: 나눗셈 판
+  name: 차근차근 나눗셈
   url: https://arongstar.kr/-/tools/div-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  emoji: 🍪
   description: 수 모형을 똑같이 나누며 세로 나눗셈을 한 단계씩 익혀요. 몫에 0을 써야 하는 나눗셈과, 남은 것을 하나 더 셀지 뺄지 생각하는 나머지 문제, 친구의 계산에서 틀린 곳 찾기도 있어요. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 나누는 수가 한 자리 수인 나눗셈을 다뤄요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: magnet-board
-  name: 자석 판
+  name: 끌고 미는 자석
   url: https://arongstar.kr/-/tools/magnet-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 운동과 에너지
+  emoji: 🧲
   description: 자석에 붙는 물체를 예상하고, 같은 극과 다른 극을 가까이하면 어떻게 되는지 확인해요. 막대자석을 반으로 자른 모습, 나침반 바늘이 움직이는 까닭, 생활에서 자석을 쓰는 까닭도 다뤄요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 실제 자석 실험을 대신하지 않아요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: strata-board
-  name: 지층과 화석 판
+  name: 지층과 화석 이야기
   url: https://arongstar.kr/-/tools/strata-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 지구와 우주
+  emoji: 🪨
   description: 지층이 쌓이고 휘어지고 솟아오르는 모습, 모래가 사암이 되는 과정, 조개가 화석이 되는 과정을 예상하고 확인해요. 화석을 보고 옛날 환경도 짐작해요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 이해를 돕는 단순한 그림이에요. 암석과 화석 표본 관찰을 대신하지 않아요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: animal-board
-  name: 동물 판
+  name: 동물 관찰 노트
   url: https://arongstar.kr/-/tools/animal-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 생명
+  emoji: 🐸
   description: 곤충인지 몸의 부분과 다리를 살펴 가려내고, 기준을 정해 동물을 나눠요. 나비, 잠자리, 개구리가 자라는 차례와 사는 곳에 알맞은 생김새도 알아봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 이해를 돕는 단순한 그림이에요. 실제 관찰이나 사진, 도감과 함께 써 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: fire-board
-  name: 연소 판
+  name: 불꽃과 연소
   url: https://arongstar.kr/-/tools/fire-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 물질
+  emoji: 🔥
   description: 녹는 것과 타는 것은 어떻게 다를까요? 연소의 조건, 초가 탈 때 생기는 물과 이산화 탄소, 불이 꺼지는 까닭을 예상하고 확인해요. 불이 났을 때 할 일도 골라 봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 이해를 돕는 단순한 그림이에요. 불을 쓰는 실험은 선생님과 함께 해 주세요. 실제 실험과 소방 훈련을 대신하지 않아요.
 
 - id: volcano-board
-  name: 화산과 지진 판
+  name: 화산과 지진 탐사
   url: https://arongstar.kr/-/tools/volcano-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: 🌋
   description: 화산은 모두 뾰족할까요? 화산에서 나오는 물질, 현무암과 화강암, 지진이 일어나는 까닭을 예상하고 확인해요. 지진이 났을 때 할 일도 골라 봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 이해를 돕는 단순한 그림이에요. 실제 대피는 학교와 소방·재난 기관의 안내를 따라 주세요.
 
 - id: times-board
-  name: 곱셈 판
+  name: 칸으로 보는 곱셈
   url: https://arongstar.kr/-/tools/times-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  emoji: ✖️
   description: 두 자리 수를 곱할 때 한 단계씩 칸 그림과 세로셈으로 살펴봐요. 몇십을 곱하기, 나누어 곱하기, 어림하기, 틀린 곳 찾기 네 가지예요. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 그림은 두 자리 수끼리의 곱셈까지 보여 줘요. 점수나 시간 재기는 없어요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: measure-board
-  name: 들이와 무게 판
+  name: 들이와 무게 재기
   url: https://arongstar.kr/-/tools/measure-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  emoji: ⚖️
   description: 비커와 저울의 눈금을 읽고, 알맞은 단위를 골라 어림해요. L와 mL, kg과 g을 바꾸고 더하고 빼는 과정도 한 단계씩 살펴봐요. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 물건의 들이와 무게는 어림한 값이에요. 진짜 비커나 저울로 재는 활동과 함께 써 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: weather-board
-  name: 날씨 판
+  name: 날씨 읽기
   url: https://arongstar.kr/-/tools/weather-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 지구와 우주
+  emoji: ⛅
   description: 기온, 습도, 바람, 강수량을 읽고 컵 겉면의 물방울에서 이슬, 안개, 구름을 이어 생각해요. 고기압과 저기압, 바닷가의 바람, 날씨에 맞는 행동도 알아봐요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 온도와 습도는 예를 들어 정한 수예요. 실제 날씨 예보와 관찰을 함께 써 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: light-board
-  name: 빛 판
+  name: 빛이 가는 길
   url: https://arongstar.kr/-/tools/light-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 운동과 에너지
+  emoji: 🔦
   description: 물체가 보이는 까닭, 그림자가 생기고 커지는 까닭, 거울의 반사, 물과 볼록 렌즈의 굴절을 예상하고 확인해요. 빛이 나아가는 길은 맞힌 뒤에 보여 줘요. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 그림은 알아보기 쉽게 줄여 그린 것이에요. 렌즈로 태양을 보거나 빛을 눈에 비추지 않아요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: sound-board
-  name: 소리 판
+  name: 떨림이 만든 소리
   url: https://arongstar.kr/-/tools/sound-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 운동과 에너지
+  emoji: 🥁
   description: 소리가 나는 물체의 떨림을 예상하고, 듣기 단추로 소리의 세기와 높낮이를 직접 비교해요. 소리가 전달되는 길과 소음을 줄이는 방법도 알아봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 듣기 단추는 기기의 소리를 켜고 써요. 처음에는 소리를 작게 맞춰 주세요. 실제 물체로 해 보는 활동과 함께 써요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: socialword-board
-  name: 사회 낱말 판
+  name: 사회 낱말 카드
   url: https://arongstar.kr/-/tools/socialword-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 사회
+  grades: ['5-6']
+  area: 경제와 시민
+  emoji: 🗳️
   description: 주권, 이윤, 기후처럼 사회 시간에 만나는 낱말 24개의 뜻을 문장과 글자 뜻으로 짐작해요. 우리 반에서 배울 낱말을 적으면 카드로 띄우고 인쇄할 수도 있어요. 활동지는 A4 한 장. 초등 5~6학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
   note: 글자 뜻은 쉬운 말로 줄인 것이고 예문은 지은 것이에요. 적은 낱말은 그 브라우저에만 저장돼요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: water-board
-  name: 물의 변화 판
+  name: 물의 세 얼굴
   url: https://arongstar.kr/-/tools/water-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 물질
+  emoji: 💧
   description: 접시의 물이 어디로 갔는지, 얼면 무게가 달라지는지, 차가운 병의 물방울이 어디서 왔는지 예상하고 확인해요. 물의 세 가지 상태, 얼고 녹기, 증발과 끓음, 응결 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 무게는 예를 들어 정한 값이에요. 끓는 물 실험은 선생님이 보여 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: force-board
-  name: 힘 판
+  name: 힘과 균형
   url: https://arongstar.kr/-/tools/force-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 운동과 에너지
+  emoji: ⚖️
   description: 나무 도막과 받침점을 옮겨 수평을 잡고, 저울과 지레, 빗면을 써 보며 힘을 배워요. 밀기와 당기기, 수평 잡기, 저울, 지레와 빗면 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 드는 힘 칸은 크기를 비교하는 그림이에요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: color-board
-  name: 색 판
+  name: 색을 섞으면
   url: https://arongstar.kr/-/tools/color-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 미술
+  grades: ['3-4', '5-6']
+  area: 색
+  emoji: 🎨
   description: 물감을 한 방울씩 떨어뜨려 색을 만들고, 색상환과 배색, 빛과 물감의 차이를 배워요. 물감 섞기, 색상환, 어울리는 색, 빛과 물감 네 가지 활동. 활동지는 A4 한 장. 초등 3~6학년 미술, 가입 없이 무료.
   use: 학생 활동 가능
   note: 화면의 물감 색은 어림이에요. 실제 물감은 제품에 따라 색이 달라요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: gas-board
-  name: 기체 판
+  name: 보이지 않는 기체
   url: https://arongstar.kr/-/tools/gas-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 물질
+  emoji: 🎈
   description: 기체의 무게, 누를 때와 따뜻할 때의 부피, 산소와 이산화 탄소의 성질을 예상하고 단추로 확인해요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 저울의 수와 부피는 예로 정한 값이에요. 불과 뜨거운 물을 쓰는 실험은 선생님이 보여 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: separate-board
-  name: 혼합물 분리 판
+  name: 혼합물 나누기
   url: https://arongstar.kr/-/tools/separate-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 물질
+  emoji: 🧺
   description: 혼합물을 찾고, 크기·자석·녹는 성질을 이용해 나누는 방법을 예상하고 단추로 확인해요. 섞인 물질을 직접 나누는 활동까지 네 가지, 24문제. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 가열하는 실험은 선생님이 해 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: rhythm-board
-  name: 리듬 판
+  name: 한 마디 리듬
   url: https://arongstar.kr/-/tools/rhythm-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 음악
+  grades: ['3-4', '5-6']
+  area: 리듬
+  emoji: 🎵
   description: 음표의 길이를 막대로 비교하고, 한 마디를 채우고, 리듬을 듣고 찾고, 네 마디 리듬을 만들어 들어요. 활동지는 A4 한 장. 초등 3~6학년 음악, 가입 없이 무료.
   use: 학생 활동 가능
   note: 소리가 나니 스피커 음량을 먼저 확인해 주세요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: spacing-board
-  name: 띄어쓰기 판
+  name: 띄어쓰기 한 칸
   url: https://arongstar.kr/-/tools/spacing-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4', '5-6']
+  area: 쓰기와 문법
+  emoji: 🧩
   description: 띄어쓰기에 따라 달라지는 뜻을 그림으로 보고, 붙여 쓰는 말과 띄어 쓰는 말, 세는 말을 연습해요. 우리 반 문장을 넣어 띄어 볼 수도 있어요. 활동지는 A4 한 장. 초등 3~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 우리 반 문장의 띄어쓰기는 선생님이 넣은 그대로 정답이 돼요. 넣은 문장은 이 기기의 브라우저에만 저장돼요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: phonics-board
-  name: 영어 소리 판
+  name: 소리로 읽는 영어
   url: https://arongstar.kr/-/tools/phonics-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 영어
+  grades: ['3-4']
+  area: 소리와 낱말
+  emoji: 🔊
   description: 알파벳 글자와 첫소리를 잇고, 소리 하나를 바꿔 새 낱말을 만들고, 소리 칸에 글자를 넣어 읽어요. 우리 반 낱말도 넣을 수 있어요. 활동지는 A4 한 장. 초등 3~4학년 영어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 들려주는 목소리는 기기에 깔린 영어 음성을 써요. 음성이 없으면 화면에 알려 드려요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: energy-board
-  name: 자원과 에너지 판
+  name: 에너지 마을
   url: https://arongstar.kr/-/tools/energy-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['5-6']
+  area: 운동과 에너지
+  emoji: 🔋
   description: 자원이 어디에서 오는지, 재생 에너지가 언제 전기를 만드는지 알아보고, 마을에 쓸 전기를 직접 설계해요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 5~6학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 마을 전기의 칸 수는 비교하려고 정한 값이에요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: talk-board
-  name: 마음 대화 판
+  name: 마음을 전하는 말
   url: https://arongstar.kr/-/tools/talk-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4', '5-6']
+  area: 마음과 관계
+  emoji: 💬
   description: 본 일과 짐작을 나누고, 친구의 말을 들어 주고, 내 마음을 전하는 말을 만들어요. 어른에게 바로 알릴 일도 구분해요. 네 가지 활동 24상황. 활동지는 A4 한 장. 초등 3~6학년 도덕·국어·학급 활동, 가입 없이 무료.
   use: 학생 활동 가능
   note: 상황은 모두 지어낸 것이에요. 실제 학교 폭력이나 상담을 다루는 도구가 아니에요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: symmetry-board
-  name: 대칭 판
+  name: 접으면 대칭
   url: https://arongstar.kr/-/tools/symmetry-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 도형과 측정
+  emoji: 🦋
   description: 도형을 접고 반 바퀴 돌려 보며 대칭축과 대칭의 중심을 찾고, 모눈을 채워 완성해요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 5~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: tinylife-board
-  name: 작은 생물 판
+  name: 현미경 속 작은 생물
   url: https://arongstar.kr/-/tools/tinylife-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 생명
+  emoji: 🔬
   description: 곰팡이와 버섯, 물속 작은 생물, 세균을 크게 살펴보고 단서로 어떤 생물인지 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: rule-board
-  name: 규칙과 대응 판
+  name: 규칙을 식으로
   url: https://arongstar.kr/-/tools/rule-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 변화와 관계
+  emoji: 🔢
   description: 두 양이 함께 변하는 모습을 표로 살피고, 규칙을 찾아 식으로 나타내요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 5~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: chance-board
-  name: 가능성 판
+  name: 가능성 실험실
   url: https://arongstar.kr/-/tools/chance-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['5-6']
+  area: 자료와 가능성
+  emoji: 🎡
   description: 일이 일어날 가능성을 말과 수로 나타내고, 공을 여러 번 뽑아 예상과 비교해요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 5~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: quad-board
-  name: 삼각형 사각형 판
+  name: 삼각형 사각형 공방
   url: https://arongstar.kr/-/tools/quad-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  emoji: 🔷
   description: 꼭짓점을 옮겨 삼각형과 사각형을 만들고, 변과 각을 살펴 이름을 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: climate-board
-  name: 기후변화 판
+  name: 기후변화와 우리
   url: https://arongstar.kr/-/tools/climate-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: 🌍
   description: 날씨와 기후, 더워지는 까닭과 생활에 주는 영향을 알아보고, 우리가 할 일을 나누어 봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 기온과 계절 길이는 기상청 발표를 다룬 자료에서 가져왔어요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: sky-board
-  name: 밤하늘 판
+  name: 밤하늘 길잡이
   url: https://arongstar.kr/-/tools/sky-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: ✨
   description: 태양계 식구와 행성의 크기, 거리를 비교하고, 북두칠성과 카시오페이아자리로 북극성을 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 행성의 크기와 거리는 NASA 자료를 어림했어요. 전자칠판이나 태블릿 브라우저에서 바로 열려요.
 
 - id: health-board
-  name: 감염병과 건강 판
+  name: 감염병 막는 습관
   url: https://arongstar.kr/-/tools/health-board/
-  category: 퀴즈·평가
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 생명
+  emoji: 🧼
   description: 감염병이 옮는 길과 막는 방법을 알아보고, 교실에서 병이 퍼지는 모습을 놀이로 살펴봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
   note: 퍼짐 놀이는 규칙을 정한 놀이예요. 실제 감염병의 수가 아니에요. 아플 때는 의사 선생님과 상담해요.
+
+- id: sea-board
+  name: 바다와 갯벌 산책
+  url: https://arongstar.kr/-/tools/sea-board/
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: 🦀
+  description: 육지와 바다, 바닷가의 모습, 갯벌이 소중한 까닭을 알아보고 시각마다 바닷물 높이를 살펴봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
+  use: 학생 활동 가능
+  note: 물때 자료는 지어낸 것이에요. 실제로 갯벌에 갈 때는 그날의 물때를 꼭 확인해요.
+
+- id: river-board
+  name: 강물이 만든 땅
+  url: https://arongstar.kr/-/tools/river-board/
+  category: 수업 앱
+  subject: 과학
+  grades: ['3-4']
+  area: 지구와 우주
+  emoji: 🏞️
+  description: 흐르는 물이 땅을 깎고 옮기고 쌓는 일을 알아보고, 모래 상자에 물을 부어 비교해요. 강의 상류와 하류, 강 주변을 지키는 방법도 살펴봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
+  use: 학생 활동 가능
+  note: 모래 상자의 값은 지어낸 것이에요. 비가 많이 올 때는 강과 계곡에 가까이 가지 않아요.

@@ -65,6 +65,7 @@ export const INSTRUCTOR = {
 
 // 사이트 모음 페이지에서 분류가 보이는 순서 (여기 없는 분류는 맨 뒤에 붙습니다)
 export const CATEGORY_ORDER = [
+  '수업 앱',
   '교육청 플랫폼',
   '교사 커뮤니티·자료',
   '대화형 AI',
@@ -78,3 +79,8 @@ export const CATEGORY_ORDER = [
   'AI 원리 체험',
   '코딩·SW',
 ];
+
+// 「수업 앱」을 묶어 보여 주는 교과 순서
+export const SUBJECT_ORDER = ['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '학급 운영'];
+export const GRADE_BANDS = ['1-2', '3-4', '5-6'] as const;
+export const gradeLabel = (g: string) => `${g.replace('-', '~')}학년`;

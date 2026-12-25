@@ -1,21 +1,27 @@
 ---
+import { existsSync } from 'node:fs';
 import { url } from '../lib/url';
 interface Props {
-  site: { id: string; name: string; url: string; category: string; description: string; use: string; note?: string };
+  site: { id: string; name: string; url: string; category: string; description: string; use: string; note?: string; subject?: string; grades?: string[]; area?: string; emoji?: string };
   lessons?: { id: string; title: string }[];
 }
 const { site, lessons = [] } = Astro.props;
+const grades = site.grades ?? [];
+const cover = site.subject && existsSync(`public/tools/${site.id}/cover.jpg`) ? url(`/tools/${site.id}/cover.jpg`) : undefined;
+const gradeText = grades.length === 3 ? '모든 학년' : `${grades[0]?.split('-')[0]}~${grades.at(-1)?.split('-')[1]}학년`;
 const host = new URL(site.url).hostname.replace(/^www\./, '');
 ---
-<article class="site-card" data-category={site.category} data-search={`${site.name} ${site.description} ${site.category} ${host}`.toLowerCase()}>
+<article class="site-card" data-category={site.category} data-subject={site.subject} data-grades={grades.join(' ')} data-search={`${site.name} ${site.description} ${site.category} ${site.subject ?? ''} ${site.area ?? ''} ${gradeText} ${host}`.toLowerCase()}>
+  {cover && <img class="site-cover" src={cover} alt="" width="960" height="540" loading="lazy" decoding="async" />}
   <div class="site-card-top">
-    <span class="chip">{site.category}</span>
-    <span class:list={['use-tag', site.use === '학생 활동 가능' ? 'use-student' : 'use-teacher']}>{site.use}</span>
+    <span class="chip">{site.subject ? `${site.subject} · ${gradeText}` : site.category}</span>
+    {!site.subject && <span class:list={['use-tag', site.use === '학생 활동 가능' ? 'use-student' : 'use-teacher']}>{site.use}</span>}
   </div>
   <h3><a href={site.url} target="_blank" rel="noopener">{site.name} <span aria-hidden="true">↗</span></a></h3>
-  <p class="site-host">{host}</p>
-  <p>{site.description}</p>
-  {site.note && <p class="site-note">⚠ {site.note}</p>}
+  <p class="site-host">{site.subject ? site.area : host}</p>
+  <p class:list={[site.subject && 'site-desc']} title={site.subject ? site.description : undefined}>{site.description}</p>
+  {site.note && !site.subject && <p class="site-note">⚠ {site.note}</p>}
+  {site.note && site.subject && <details class="site-lessons"><summary>알아 두기</summary><p>{site.note}</p></details>}
   {lessons.length > 0 && (
     <details class="site-lessons">
       <summary>관련 교안 {lessons.length}개</summary>
