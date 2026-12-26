@@ -50,6 +50,8 @@ const sites = defineCollection({
     subject: z.enum(['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '학급 운영']).optional(),
     grades: z.array(z.enum(['1-2', '3-4', '5-6'])).default([]),
     area: z.string().optional(),
+    // 맞는 단원: '교과 학년-학기-단원' (도덕 · 실과는 '교과 학년-단원', 영어는 '영어 학년')
+    units: z.array(z.string().regex(/^[가-힣]+ [1-6](-[0-9가-힣]+){0,2}$/)).default([]),
     emoji: z.string().optional(),
     use: z.enum(['교사용', '학생 활동 가능']).default('교사용'),
     note: z.string().optional(),
