@@ -153,12 +153,12 @@ function askTab({ id, name, cue, sets, art, cols = 1, after, sheetTop = '', shee
 function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '' }) {
   const col = (c, b) => `<section class="bin"><h2>${b.name}</h2>${b.sub ? `<p>${b.sub}</p>` : ''}<ul>${c.q.items.map((x, k) => (c.s.put[k] ? x : null)).filter((x) => x && x.b === b.id).map((x) => `<li>${x.t}</li>`).join('')}</ul></section>`;
   return {
-    id, name, cue, sets, look, init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
+    id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
     view(c) {
       const { q, s } = c, x = q.items[s.at], all = s.put.every(Boolean), left = s.put.filter((v) => !v).length;
       return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
-    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = x.why; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
+    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
     sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2><table class="left">${sets.flatMap((q) => q.items).slice(0, 14).map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table><h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
@@ -181,20 +181,31 @@ function orderTab({ id, name, cue, sets, q = '다음 차례는 무엇일까요?'
 function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누구인지 알 수 있는 말은 쓰지 않아요.', sheet }) {
   const load = (r) => Object.fromEntries(fields.map((f) => [f.k, typeof r?.[f.k] === 'string' ? r[f.k].slice(0, 200) : '']));
   return {
-    id, name, cue, load, noredo: true, init: () => ({ ask: false }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = false; },
+    id, name, cue, load, noredo: true, init: () => ({ ask: 0, undo: null }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = 0; c.s.undo = null; },
     view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>`).join('')}<p class="hint">${tip}</p>` }),
-    bar: (c) => (fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : ''), acts: { wipe(c) { if (c.s.ask) c.m = load({}); c.s.ask = !c.s.ask; } },
+    bar: (c) => c.s.undo ? btn('undo', '되돌리기') : fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : '',
+    acts: {
+      wipe(c) { const { s } = c, now = performance.now(); if (!s.ask) { s.ask = now + 600; return; } if (now < s.ask) return; s.undo = c.m; c.m = load({}); s.ask = 0; },
+      undo(c) { if (c.s.undo) { c.m = c.s.undo; c.s.undo = null; } },
+    },
     sheet: sheet ?? (() => `${kitHead(name)}<h2>${title}</h2>${fields.map((f) => `<p><b>${f.label}</b>${f.ph ? ` <small>${f.ph}</small>` : ''}</p>${lines(f.rows ? Math.min(3, f.rows) : 1)}`).join('')}</article>`),
   };
 }
 
 function kit({ key, tabs }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-  const raw = (() => { try { return obj(JSON.parse(localStorage.getItem(key))); } catch { return {}; } })();
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+  const read = () => {
+    const text = localStorage.getItem(key); if (text === null) return {};
+    try { const v = obj(JSON.parse(text)); if (v) return v; } catch { /* 원문을 먼저 남긴다. */ }
+    const old = key + '-old'; if (localStorage.getItem(old) === null) localStorage.setItem(old, text);
+    return {};
+  };
+  const raw = (() => { try { return read(); } catch { return {}; } })();
   const D = { tab: tabs.some((t) => t.id === raw.tab) ? raw.tab : tabs[0].id, at: {}, mine: {} };
-  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) D.mine[t.id] = t.load(obj(raw.mine)[t.id]); }
-  let full = false, run = 0, s = {};
+  let saved = {}, full = false, run = 0, s = {};
+  const load = (t, mine) => { D.mine[t.id] = t.load(mine?.[t.id]); saved[t.id] = JSON.stringify(D.mine[t.id]); };
+  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)?.[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) load(t, obj(raw.mine)); }
   const T = () => tabs.find((t) => t.id === D.tab);
   const c = {
     get s() { return s; }, get i() { return D.at[D.tab] ?? 0; }, get q() { const t = T(); return t.sets ? t.sets[D.at[t.id]] : null; }, get m() { return D.mine[D.tab]; }, set m(v) { D.mine[D.tab] = v; }, get still() { return still.matches; },
@@ -202,7 +213,14 @@ function kit({ key, tabs }) {
     // 0에서 1까지 움직인다. 움직임을 줄인 기기에서는 바로 끝 모습을 보여 준다.
     anim(ms, f, end) { const me = (run += 1); if (still.matches) { f(1); end?.(); return; } const t0 = performance.now(); const step = (t) => { if (me !== run) return; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(step); else end?.(); view(); }; requestAnimationFrame(step); },
   };
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify(D)); full = false; } catch { full = true; } };
+  // 이 창에서 고친 탭만 최신 글 위에 덧쓴다. 저장에 실패한 글은 다음에 다시 시도한다.
+  const keep = () => {
+    try {
+      const mine = obj(read().mine) ?? {}, next = {};
+      for (const [id, v] of Object.entries(D.mine)) { next[id] = JSON.stringify(v); if (next[id] !== saved[id]) mine[id] = v; }
+      localStorage.setItem(key, JSON.stringify({ ...D, mine })); saved = next; full = false; return mine;
+    } catch { full = true; }
+  };
   const fresh = () => { run += 1; const t = T(); s = t.init ? t.init(c.q, c) : {}; };
   const once = (el, h) => { if (el.h === h) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
   function bar() {
@@ -218,10 +236,16 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { if (D.tab !== i) { D.tab = i; fresh(); $('#board').scrollTop = 0; } }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
-  const act = (b) => { (DO[b.dataset.act] ?? ((i) => T().acts?.[b.dataset.act]?.(c, i)))(b.dataset.i); keep(); view(); };
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); act(b); } });
+  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const act = (b) => {
+    const prev = D.tab, { act: a, i } = b.dataset;
+    if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
+    const mine = keep();
+    if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
+    view();
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !(e.detail >= 2 && b.dataset.act === T().single)) act(b); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); if (!e.repeat) act(b); } });
   document.addEventListener('input', (e) => { const n = e.target.dataset?.in; if (!n) return; c.stop(); const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value; if (T().input) T().input(c, n, v); else s[n] = v; keep(); view(); });
   let hold = null, moved = false;
   $('#pic').addEventListener('pointerdown', (e) => { if (T().drag && !e.target.closest('input,button')) { hold = [e.clientX, e.clientY]; moved = false; } });
@@ -256,13 +280,13 @@ const sell = (q, p) => Math.max(0, Math.round(q.max - (q.step * (p - 1000)) / 10
 const BIN = [{ id: 'home', name: '가계', sub: '함께 살며 살림하는 사람들' }, { id: 'firm', name: '기업', sub: '물건이나 서비스를 만들어 파는 곳' }];
 const ROLE = [{ title: '누가 하는 일일까요?', items: [
   { t: '일한 대가로 소득을 얻어요.', b: 'home', why: '가계는 기업에서 일하고 받은 소득으로 살림해요.', hint: '월급을 받는 쪽이에요.' }, { t: '일할 사람을 뽑고 임금을 줘요.', b: 'firm', why: '기업은 물건을 만드는 데 필요한 일자리를 만들어요.', hint: '월급을 주는 쪽이에요.' },
-  { t: '값과 품질을 견주어 물건을 사요.', b: 'home', why: '가계는 소득의 범위 안에서 만족이 큰 것을 골라요.', hint: '물건을 쓰는 쪽이에요.' }, { t: '새로운 물건을 개발하고 광고해요.', b: 'firm', why: '기업은 이윤을 얻으려고 더 좋은 물건을 만들어 알려요.', hint: '이윤을 얻으려고 하는 일이에요.' },
+  { t: '번 돈으로 가족이 쓸 물건을 견주어 사요.', b: 'home', why: '가계는 소득의 범위 안에서 만족이 큰 것을 골라요.', hint: '물건을 쓰는 쪽이에요.' }, { t: '새로운 물건을 개발하고 광고해요.', b: 'firm', why: '기업은 이윤을 얻으려고 더 좋은 물건을 만들어 알려요.', hint: '이윤을 얻으려고 하는 일이에요.' },
   { t: '소득 가운데 일부를 저축해요.', b: 'home', why: '가계는 앞날을 위해 저축해요. 은행은 이 돈을 기업에 빌려주기도 해요.', hint: '살림의 한 부분이에요.' }, { t: '비용을 줄이고 이윤을 늘릴 방법을 찾아요.', b: 'firm', why: '이윤은 판 돈에서 만드는 데 든 비용을 뺀 것이에요.', hint: '이윤을 생각하는 쪽이에요.' },
 ] }];
 const RIGHT = [
-  { pic: 'pay', q: '아르바이트를 하는데 법으로 정한 가장 낮은 임금보다 적게 받았어요. 어떻게 해야 할까요?', o: ['처음 하는 일이니 그냥 참아요', '고용노동부에 알려 도움을 받아요', '가게의 물건을 대신 가져와요'], a: 1, yes: '최저 임금은 법으로 보장하는 근로자의 권리예요. 고용노동부(1350)에 도움을 요청할 수 있어요.', no: ['일한 시간이 짧거나 처음이어도 최저 임금을 받을 수 있어요.', '', '권리는 법이 정한 방법으로 지켜야 해요.'] },
+  { pic: 'pay', q: '아르바이트를 하는데 법으로 정한 가장 낮은 임금보다 적게 받았어요. 어떻게 해야 할까요?', o: ['처음 하는 일이니 그냥 참아요', '가게의 물건을 대신 가져와요', '고용노동부에 알려 도움을 받아요'], a: 2, yes: '최저 임금은 법으로 보장하는 근로자의 권리예요. 고용노동부(1350)에 도움을 요청할 수 있어요.', no: ['일한 시간이 짧거나 처음이어도 최저 임금을 받을 수 있어요.', '권리는 법이 정한 방법으로 지켜야 해요.', ''] },
   { pic: 'union', q: '위험한 기계에 안전 덮개가 없어요. 근로자들이 할 수 있는 일은 무엇일까요?', o: ['함께 모여 회사에 안전한 환경을 요구해요', '덮개 없이 조심해서 일해요', '일을 못한다고 스스로 탓해요'], a: 0, yes: '근로자는 안전하게 일할 권리가 있고, 노동조합을 만들어 회사와 의논할 권리도 있어요.', no: ['', '조심해도 사고가 날 수 있어요. 안전한 환경을 만드는 것은 기업의 책임이에요.', '안전한 환경을 만드는 것은 기업의 책임이에요.'] },
-  { pic: 'river', q: '공장이 비용을 아끼려고 더러운 물을 강에 버렸어요. 바르게 말한 것은 어느 것일까요?', o: ['기업은 자유롭게 이윤을 얻으니 괜찮아요', '물건값이 싸지니 좋은 일이에요', '기업은 환경을 지킬 책임이 있어요'], a: 2, yes: '기업은 자유롭게 경제활동을 하지만, 환경과 소비자, 근로자를 생각하는 사회적 책임도 함께 져요.', no: ['자유에는 책임이 따라요. 강물을 쓰는 사람들은 어떻게 될까요?', '깨끗하게 되돌리는 비용은 결국 모두가 내요.', ''] },
+  { pic: 'river', q: '공장이 비용을 아끼려고 더러운 물을 강에 버렸어요. 바르게 말한 것은 어느 것일까요?', o: ['기업은 자유롭게 이윤을 얻으니 괜찮아요', '기업은 환경을 지킬 책임이 있어요', '물건값이 싸지니 좋은 일이에요'], a: 1, yes: '기업은 자유롭게 경제활동을 하지만, 환경과 소비자, 근로자를 생각하는 사회적 책임도 함께 져요.', no: ['자유에는 책임이 따라요. 강물을 쓰는 사람들은 어떻게 될까요?', '', '깨끗하게 되돌리는 비용은 결국 모두가 내요.'] },
 ];
 // 두 나라가 하루에 만들 수 있는 양(일꾼 10명)
 const TRADE = [
@@ -271,8 +295,8 @@ const TRADE = [
 ];
 const made = (r, n) => [r[0] * n, r[1] * (10 - n)];
 const GROW = [
-  { pic: 'grow', q: '경제가 성장하면서 우리 생활에 생긴 좋은 변화는 어느 것일까요?', o: ['병원과 학교가 늘었어요', '공장이 늘어 공기가 더 맑아졌어요', '모두의 소득이 똑같아졌어요'], a: 0, yes: '소득이 늘고 의료, 교육, 교통이 좋아져 생활이 편리해졌어요. 한류처럼 문화도 세계에 알려졌어요.', no: ['', '공장과 자동차가 늘면서 공기는 오히려 나빠졌어요.', '잘사는 사람과 그렇지 못한 사람의 차이는 더 벌어지기도 했어요.'] },
-  { pic: 'gap', q: '빠른 경제성장으로 벌어진 소득의 차이를 줄이려면 어떻게 하는 것이 좋을까요?', o: ['가난한 사람을 돕지 않아요', '생계비와 교육비를 지원하는 제도를 만들어요', '소득이 많은 사람만 병원에 가게 해요'], a: 1, yes: '정부는 법과 제도로, 시민은 나눔과 봉사로 함께 살아가는 사회를 만들어요.', no: ['차이가 더 벌어지고 함께 살기 어려워져요.', '', '아플 때 치료받는 것은 누구에게나 필요해요.'] },
+  { pic: 'grow', q: '경제가 성장하면서 우리 생활에 생긴 좋은 변화는 어느 것일까요?', o: ['공장이 늘어 공기가 더 맑아졌어요', '병원과 학교가 늘었어요', '모두의 소득이 똑같아졌어요'], a: 1, yes: '소득이 늘고 의료, 교육, 교통이 좋아져 생활이 편리해졌어요. 한류처럼 문화도 세계에 알려졌어요.', no: ['공장과 자동차가 늘면서 공기는 오히려 나빠졌어요.', '', '잘사는 사람과 그렇지 못한 사람의 차이는 더 벌어지기도 했어요.'] },
+  { pic: 'gap', q: '빠른 경제성장으로 벌어진 소득의 차이를 줄이려면 어떻게 하는 것이 좋을까요?', o: ['생계비와 교육비를 지원하는 제도를 만들어요', '가난한 사람을 돕지 않아요', '소득이 많은 사람만 병원에 가게 해요'], a: 0, yes: '정부는 법과 제도로, 시민은 나눔과 봉사로 함께 살아가는 사회를 만들어요.', no: ['', '차이가 더 벌어지고 함께 살기 어려워져요.', '아플 때 치료받는 것은 누구에게나 필요해요.'] },
   { pic: 'env', q: '성장하면서 생긴 환경 오염을 줄이려면 기업, 정부, 시민은 무엇을 해야 할까요?', o: ['시민만 분리배출을 해요', '정부가 공장을 모두 닫아요', '모두가 맡은 자리에서 함께 노력해요'], a: 2, yes: '기업은 오염을 줄이는 시설을 갖추고, 정부는 기준을 정하고, 시민은 친환경 제품을 쓰고 아껴 써요.', no: ['한쪽만 애써서는 해결하기 어려워요.', '일자리와 필요한 물건이 모두 사라져요.', ''] },
 ];
 
