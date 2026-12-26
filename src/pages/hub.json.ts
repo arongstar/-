@@ -65,6 +65,7 @@ export const GET: APIRoute = async ({ site }) => {
       subject: s.data.subject,
       grades: s.data.grades,
       area: s.data.area,
+      units: s.data.units,
       thumbnail: existsSync(`public/tools/${s.id}/cover.jpg`) ? abs(`/tools/${s.id}/cover.jpg`) : undefined,
     }));
   const sites = all.filter((s) => !s.data.subject).map((s) => ({
