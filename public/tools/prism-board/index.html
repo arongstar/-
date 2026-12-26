@@ -127,12 +127,12 @@ function askTab({ id, name, cue, sets, art, cols = 1, after, sheetTop = '', shee
 function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '' }) {
   const col = (c, b) => `<section class="bin"><h2>${b.name}</h2>${b.sub ? `<p>${b.sub}</p>` : ''}<ul>${c.q.items.map((x, k) => (c.s.put[k] ? x : null)).filter((x) => x && x.b === b.id).map((x) => `<li>${x.t}</li>`).join('')}</ul></section>`;
   return {
-    id, name, cue, sets, look, init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
+    id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
     view(c) {
       const { q, s } = c, x = q.items[s.at], all = s.put.every(Boolean), left = s.put.filter((v) => !v).length;
       return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
-    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = x.why; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
+    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
     sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2><table class="left">${sets.flatMap((q) => q.items).slice(0, 14).map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table><h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
@@ -155,20 +155,31 @@ function orderTab({ id, name, cue, sets, q = '다음 차례는 무엇일까요?'
 function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누구인지 알 수 있는 말은 쓰지 않아요.', sheet }) {
   const load = (r) => Object.fromEntries(fields.map((f) => [f.k, typeof r?.[f.k] === 'string' ? r[f.k].slice(0, 200) : '']));
   return {
-    id, name, cue, load, noredo: true, init: () => ({ ask: false }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = false; },
+    id, name, cue, load, noredo: true, init: () => ({ ask: 0, undo: null }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = 0; c.s.undo = null; },
     view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>`).join('')}<p class="hint">${tip}</p>` }),
-    bar: (c) => (fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : ''), acts: { wipe(c) { if (c.s.ask) c.m = load({}); c.s.ask = !c.s.ask; } },
+    bar: (c) => c.s.undo ? btn('undo', '되돌리기') : fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : '',
+    acts: {
+      wipe(c) { const { s } = c, now = performance.now(); if (!s.ask) { s.ask = now + 600; return; } if (now < s.ask) return; s.undo = c.m; c.m = load({}); s.ask = 0; },
+      undo(c) { if (c.s.undo) { c.m = c.s.undo; c.s.undo = null; } },
+    },
     sheet: sheet ?? (() => `${kitHead(name)}<h2>${title}</h2>${fields.map((f) => `<p><b>${f.label}</b>${f.ph ? ` <small>${f.ph}</small>` : ''}</p>${lines(f.rows ? Math.min(3, f.rows) : 1)}`).join('')}</article>`),
   };
 }
 
 function kit({ key, tabs }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-  const raw = (() => { try { return obj(JSON.parse(localStorage.getItem(key))); } catch { return {}; } })();
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+  const read = () => {
+    const text = localStorage.getItem(key); if (text === null) return {};
+    try { const v = obj(JSON.parse(text)); if (v) return v; } catch { /* 원문을 먼저 남긴다. */ }
+    const old = key + '-old'; if (localStorage.getItem(old) === null) localStorage.setItem(old, text);
+    return {};
+  };
+  const raw = (() => { try { return read(); } catch { return {}; } })();
   const D = { tab: tabs.some((t) => t.id === raw.tab) ? raw.tab : tabs[0].id, at: {}, mine: {} };
-  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) D.mine[t.id] = t.load(obj(raw.mine)[t.id]); }
-  let full = false, run = 0, s = {};
+  let saved = {}, full = false, run = 0, s = {};
+  const load = (t, mine) => { D.mine[t.id] = t.load(mine?.[t.id]); saved[t.id] = JSON.stringify(D.mine[t.id]); };
+  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)?.[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) load(t, obj(raw.mine)); }
   const T = () => tabs.find((t) => t.id === D.tab);
   const c = {
     get s() { return s; }, get i() { return D.at[D.tab] ?? 0; }, get q() { const t = T(); return t.sets ? t.sets[D.at[t.id]] : null; }, get m() { return D.mine[D.tab]; }, set m(v) { D.mine[D.tab] = v; }, get still() { return still.matches; },
@@ -176,7 +187,14 @@ function kit({ key, tabs }) {
     // 0에서 1까지 움직인다. 움직임을 줄인 기기에서는 바로 끝 모습을 보여 준다.
     anim(ms, f, end) { const me = (run += 1); if (still.matches) { f(1); end?.(); return; } const t0 = performance.now(); const step = (t) => { if (me !== run) return; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(step); else end?.(); view(); }; requestAnimationFrame(step); },
   };
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify(D)); full = false; } catch { full = true; } };
+  // 이 창에서 고친 탭만 최신 글 위에 덧쓴다. 저장에 실패한 글은 다음에 다시 시도한다.
+  const keep = () => {
+    try {
+      const mine = obj(read().mine) ?? {}, next = {};
+      for (const [id, v] of Object.entries(D.mine)) { next[id] = JSON.stringify(v); if (next[id] !== saved[id]) mine[id] = v; }
+      localStorage.setItem(key, JSON.stringify({ ...D, mine })); saved = next; full = false; return mine;
+    } catch { full = true; }
+  };
   const fresh = () => { run += 1; const t = T(); s = t.init ? t.init(c.q, c) : {}; };
   const once = (el, h) => { if (el.h === h) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
   function bar() {
@@ -192,10 +210,16 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { if (D.tab !== i) { D.tab = i; fresh(); $('#board').scrollTop = 0; } }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
-  const act = (b) => { (DO[b.dataset.act] ?? ((i) => T().acts?.[b.dataset.act]?.(c, i)))(b.dataset.i); keep(); view(); };
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); act(b); } });
+  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const act = (b) => {
+    const prev = D.tab, { act: a, i } = b.dataset;
+    if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
+    const mine = keep();
+    if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
+    view();
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !(e.detail >= 2 && b.dataset.act === T().single)) act(b); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); if (!e.repeat) act(b); } });
   document.addEventListener('input', (e) => { const n = e.target.dataset?.in; if (!n) return; c.stop(); const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value; if (T().input) T().input(c, n, v); else s[n] = v; keep(); view(); });
   let hold = null, moved = false;
   $('#pic').addEventListener('pointerdown', (e) => { if (T().drag && !e.target.closest('input,button')) { hold = [e.clientX, e.clientY]; moved = false; } });
@@ -286,11 +310,15 @@ const see = {
   sheet: () => page('각기둥과 각뿔', `<h2>1. 그림을 보고 이름과 수를 써요.</h2><table><tr><th>그림</th><th>이름</th><th>면</th><th>모서리</th><th>꼭짓점</th></tr>${[[3, 'prism'], [4, 'prism'], [6, 'prism'], [3, 'pyramid'], [5, 'pyramid']].map(([n, k]) => `<tr><td style="width:44mm">${box(draw(solid(n, k), { ...view0, tone: { base: '#ddd', side: '#fff' } }), '', '-120 -130 240 260').replace('<svg', '<svg style="height:29mm"')}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</table><h2>2. 밑면의 변의 수를 □라고 할 때, 수를 식으로 써요.</h2><table><tr><th></th><th>면</th><th>모서리</th><th>꼭짓점</th></tr><tr><td>□각기둥</td><td></td><td></td><td></td></tr><tr><td>□각뿔</td><td></td><td></td><td></td></tr></table>`),
 };
 /* 이름 정하기 */
-const sort = { ...askTab({ id: 'name', name: '이름 정하기', cue: '놓인 모습이 아니라 면의 모양을 봐요. 끌면 돌아가요.', sets: NAMES.map((q) => ({ ...q, q: '이 도형은 무엇일까요?', o: ['각기둥', '각뿔', '둘 다 아니에요'] })), art: (q, ok, c) => box(draw(shape(q), { a: c.s.a, b: c.s.b, tone: ok ? TONE : { base: '#c7dcf2', side: '#c7dcf2' } }), '입체도형'), cols: 3 }), drag: spin };
+const prismFaces = (q) => {
+  const p = `${NUM[q.n]}각형`, pos = q.tip ? '옆으로 누운 모습이에요. ' : '';
+  return pos + (q.cut ? `크기가 다른 ${p} 2개와 사다리꼴 ${q.n}개가 있어요.` : q.k === 'prism' ? `크기가 같은 ${p} 2개가 마주 보고, 직사각형 ${q.n}개가 둘러싸요.` : `${p} 1개와 한 점에서 만나는 삼각형 ${q.n}개가 있어요.`);
+};
+const sort = { ...askTab({ id: 'name', name: '이름 정하기', cue: '놓인 모습이 아니라 면의 모양을 봐요. 끌면 돌아가요.', sets: NAMES.map((q) => ({ ...q, q: '이 도형은 무엇일까요?', o: ['각기둥', '각뿔', '둘 다 아니에요'] })), art: (q, ok, c) => box(draw(shape(q), { a: c.s.a, b: c.s.b, tone: ok ? TONE : { base: '#c7dcf2', side: '#c7dcf2' } }), prismFaces(q)), cols: 3 }), drag: spin };
 sort.init = () => ({ pick: null, a: 0.6, b: 0.42 });
-sort.sheet = () => page('이름 정하기', `<h2>1. 각기둥이면 ‘기둥’, 각뿔이면 ‘뿔’, 둘 다 아니면 ×를 써요.</h2><div class="g3">${NAMES.map((q, i) => `<div>${i + 1})${box(draw(shape(q), { a: 0.6, b: 0.42, tone: { base: '#eee', side: '#fff' } }), '')}<p>답 <u></u></p></div>`).join('')}</div><h2>2. 각기둥과 각뿔은 무엇이 다른지 두 가지 써요.</h2>${lines(3)}`);
+sort.sheet = () => page('이름 정하기', `<h2>1. 각기둥이면 ‘기둥’, 각뿔이면 ‘뿔’, 둘 다 아니면 ×를 써요.</h2><div class="g3">${NAMES.map((q, i) => `<div>${i + 1})${box(draw(shape(q), { a: 0.6, b: 0.42, tone: { base: '#eee', side: '#fff' } }), prismFaces(q))}<p>답 <u></u></p></div>`).join('')}</div><h2>2. 각기둥과 각뿔은 무엇이 다른지 두 가지 써요.</h2>${lines(3)}`);
 /* 규칙 찾기 */
-const rule = askTab({ id: 'rule', name: '규칙 찾기', cue: '하나하나 세지 않고도 알 수 있을까요?', sets: RULES, cols: 3, art: (q, ok) => box(ok ? draw(solid(q.n, q.k), { ...view0, dots: true }) : `<text x="0" y="50" font-size="150" text-anchor="middle" fill="#8aa3cc">?</text><text x="0" y="110" font-size="24" text-anchor="middle" fill="#46536a">머릿속에 먼저 그려 봐요</text>`, ok ? nameOf(q.n, q.k) : '아직 가려진 도형') });
+const rule = askTab({ id: 'rule', name: '규칙 찾기', cue: '하나하나 세지 않고도 알 수 있을까요?', sets: RULES, cols: 3, art: (q, ok) => box(ok ? draw(solid(q.n, q.k), { ...view0, dots: true }) : `<text x="0" y="50" font-size="150" text-anchor="middle" fill="#8aa3cc">?</text><text x="0" y="110" font-size="24" text-anchor="middle" fill="#46536a">머릿속에 먼저 그려 봐요</text>`, ok ? nameOf(q.n, q.k) : `${q.q} 도형은 아직 가려져 있어요.`) });
 /* 전개도 접기 */
 function netArt(d, f, a, b, tone = TONE) {
   const flat = net(d, 0), now = net(d, f), size = flat.flatMap((x) => x.p), mid = [0, 1, 2].map((i) => { const l = now.flatMap((x) => x.p.map((p) => p[i])); return (Math.min(...l) + Math.max(...l)) / 2; });
@@ -298,21 +326,28 @@ function netArt(d, f, a, b, tone = TONE) {
   const list = now.map((x) => { const q = x.p.map((p) => turnPt(p.map((v, i) => v - mid[i]), a, b)); return { ...x, q, z: q.reduce((s, t) => s + t[2], 0) / q.length }; }).sort((x, y) => x.z - y.z);
   return list.map((x) => `<path d="M${x.q.map((t) => `${(t[0] * k).toFixed(1)} ${(t[1] * k).toFixed(1)}`).join('L')}Z" fill="${tone[x.kind]}" fill-opacity="${f > 0.02 ? 0.8 : 1}" stroke="#17202e" stroke-width="3" stroke-linejoin="round"/>`).join('');
 }
+const prismNet = (d) => `직사각형 ${d.sides}개가 한 줄로 이어져요. 왼쪽부터 세어 ${d.caps.map((c) => `${c.at + 1}번째 ${c.up ? '위' : '아래'}에 ${NUM[c.n]}각형 1개`).join(', ')}가 붙어 있어요.`;
+const openTilt = 1.35;
+function setFold(s, v) {
+  if (v < s.f) { const k = v / s.f; s.a = v ? Math.atan2(Math.sin(s.a), Math.cos(s.a)) * k : 0; s.b = openTilt + (s.b - openTilt) * k; }
+  s.f = v;
+}
 const fold = {
-  id: 'net', name: '전개도 접기', cue: '접기 전에 먼저 예상해요.', sets: NETS, init: () => ({ say: null, f: 0, a: 0, b: 1.35 }), drag(c, dx, dy) { if (c.s.f > 0) spin(c, dx, dy); }, done: (c) => c.s.say !== null && c.s.f === 100,
+  id: 'net', name: '전개도 접기', cue: '접기 전에 먼저 예상해요.', sets: NETS, init: () => ({ say: null, f: 0, a: 0, b: openTilt }), drag(c, dx, dy) { if (c.s.f > 0) spin(c, dx, dy); }, done: (c) => c.s.say !== null && c.s.f === 100,
   view(c) {
     const { q, s } = c, t = closes(q), f = s.f / 100, over = s.f === 100;
     return {
-      art: box(netArt(q, f, s.a + f * 0.5, s.b - f * 0.75), over ? '다 접은 모습' : '전개도', '-200 -145 400 290'),
+      art: box(netArt(q, f, s.a + f * 0.5, s.b - f * 0.75), `${over ? '다 접은 모습' : '전개도'}. ${prismNet(q)}`, '-200 -145 400 290'),
       ctl: s.say === null ? '' : range('f', '접기', 0, 100),
       card: `<p class="q">이 전개도를 접으면 각기둥이 될까요?</p><div class="ops c2">${btn('say', '돼요', { i: 'y', on: s.say === true, off: over })}${btn('say', '안 돼요', { i: 'n', on: s.say === false, off: over })}</div>${s.say === null ? '<p class="hint">노란 면이 밑면이에요. 옆면은 몇 개인지, 밑면은 어디에 붙었는지 봐요.</p>' : !over ? '<p class="told">이제 접어서 확인해요. 접은 뒤에는 그림을 끌어 돌려 볼 수 있어요.</p>' : note(`${s.say === t ? YES : NO}${q.why}${t ? ` ${josa(nameOf(q.n, 'prism'), '이', '가')} 되었어요.` : ''}`)}`,
     };
   },
   bar: (c) => btn('go', c.s.f === 100 ? '다시 펼치기' : '접어 보기', { cls: c.s.say !== null && c.s.f < 100 ? 'go' : '', off: c.s.say === null }),
-  acts: { say(c, i) { c.s.say = i === 'y'; }, go(c) { const from = c.s.f, to = from === 100 ? 0 : 100; c.anim(1800, (k) => { c.s.f = Math.round(from + (to - from) * k); }); } },
-  sheet: () => page('전개도 접기', `<h2>1. 접었을 때 각기둥이 되면 ○, 안 되면 ×를 써요.</h2><div class="g3">${NETS.map((d, i) => `<div>${i + 1}) <u class="s"></u>${box(netArt(d, 0, 0, Math.PI / 2, { base: '#ddd', side: '#fff' }), '', '-200 -140 400 280')}</div>`).join('')}</div><h2>2. ×를 쓴 전개도 하나를 골라, 어떻게 고치면 되는지 써요.</h2>${lines(2)}<h2>3. 밑면이 삼각형인 각기둥의 전개도를 그려요.</h2><svg viewBox="0 0 170 60">${Array.from({ length: 35 }, (_, i) => `<path d="M${i * 5} 0V60" stroke="#ccc" stroke-width=".2"/>`).join('')}${Array.from({ length: 13 }, (_, i) => `<path d="M0 ${i * 5}H170" stroke="#ccc" stroke-width=".2"/>`).join('')}</svg>`),
+  acts: { say(c, i) { c.s.say = i === 'y'; }, go(c) { const from = c.s.f, to = from === 100 ? 0 : 100; c.anim(1800, (k) => { setFold(c.s, Math.round(from + (to - from) * k)); }); } },
+  input(c, n, v) { setFold(c.s, v); },
+  sheet: () => page('전개도 접기', `<h2>1. 접었을 때 각기둥이 되면 ○, 안 되면 ×를 써요.</h2><div class="g3">${NETS.map((d, i) => `<div>${i + 1}) <u class="s"></u>${box(netArt(d, 0, 0, Math.PI / 2, { base: '#ddd', side: '#fff' }), prismNet(d), '-200 -140 400 280')}</div>`).join('')}</div><h2>2. ×를 쓴 전개도 하나를 골라, 어떻게 고치면 되는지 써요.</h2>${lines(2)}<h2>3. 밑면이 삼각형인 각기둥의 전개도를 그려요.</h2><svg viewBox="0 0 170 60">${Array.from({ length: 35 }, (_, i) => `<path d="M${i * 5} 0V60" stroke="#ccc" stroke-width=".2"/>`).join('')}${Array.from({ length: 13 }, (_, i) => `<path d="M0 ${i * 5}H170" stroke="#ccc" stroke-width=".2"/>`).join('')}</svg>`),
 };
-kit({ key: 'prism-board', tabs: [see, sort, rule, fold] });
+if (typeof document !== 'undefined') kit({ key: 'prism-board', tabs: [see, sort, rule, fold] });
 
 })();</script>
 </body>

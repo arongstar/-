@@ -137,12 +137,12 @@ function askTab({ id, name, cue, sets, art, cols = 1, after, sheetTop = '', shee
 function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '' }) {
   const col = (c, b) => `<section class="bin"><h2>${b.name}</h2>${b.sub ? `<p>${b.sub}</p>` : ''}<ul>${c.q.items.map((x, k) => (c.s.put[k] ? x : null)).filter((x) => x && x.b === b.id).map((x) => `<li>${x.t}</li>`).join('')}</ul></section>`;
   return {
-    id, name, cue, sets, look, init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
+    id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
     view(c) {
       const { q, s } = c, x = q.items[s.at], all = s.put.every(Boolean), left = s.put.filter((v) => !v).length;
       return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
-    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = x.why; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
+    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
     sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2><table class="left">${sets.flatMap((q) => q.items).slice(0, 14).map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table><h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
@@ -165,20 +165,31 @@ function orderTab({ id, name, cue, sets, q = '다음 차례는 무엇일까요?'
 function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누구인지 알 수 있는 말은 쓰지 않아요.', sheet }) {
   const load = (r) => Object.fromEntries(fields.map((f) => [f.k, typeof r?.[f.k] === 'string' ? r[f.k].slice(0, 200) : '']));
   return {
-    id, name, cue, load, noredo: true, init: () => ({ ask: false }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = false; },
+    id, name, cue, load, noredo: true, init: () => ({ ask: 0, undo: null }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = 0; c.s.undo = null; },
     view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>`).join('')}<p class="hint">${tip}</p>` }),
-    bar: (c) => (fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : ''), acts: { wipe(c) { if (c.s.ask) c.m = load({}); c.s.ask = !c.s.ask; } },
+    bar: (c) => c.s.undo ? btn('undo', '되돌리기') : fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : '',
+    acts: {
+      wipe(c) { const { s } = c, now = performance.now(); if (!s.ask) { s.ask = now + 600; return; } if (now < s.ask) return; s.undo = c.m; c.m = load({}); s.ask = 0; },
+      undo(c) { if (c.s.undo) { c.m = c.s.undo; c.s.undo = null; } },
+    },
     sheet: sheet ?? (() => `${kitHead(name)}<h2>${title}</h2>${fields.map((f) => `<p><b>${f.label}</b>${f.ph ? ` <small>${f.ph}</small>` : ''}</p>${lines(f.rows ? Math.min(3, f.rows) : 1)}`).join('')}</article>`),
   };
 }
 
 function kit({ key, tabs }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-  const raw = (() => { try { return obj(JSON.parse(localStorage.getItem(key))); } catch { return {}; } })();
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+  const read = () => {
+    const text = localStorage.getItem(key); if (text === null) return {};
+    try { const v = obj(JSON.parse(text)); if (v) return v; } catch { /* 원문을 먼저 남긴다. */ }
+    const old = key + '-old'; if (localStorage.getItem(old) === null) localStorage.setItem(old, text);
+    return {};
+  };
+  const raw = (() => { try { return read(); } catch { return {}; } })();
   const D = { tab: tabs.some((t) => t.id === raw.tab) ? raw.tab : tabs[0].id, at: {}, mine: {} };
-  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) D.mine[t.id] = t.load(obj(raw.mine)[t.id]); }
-  let full = false, run = 0, s = {};
+  let saved = {}, full = false, run = 0, s = {};
+  const load = (t, mine) => { D.mine[t.id] = t.load(mine?.[t.id]); saved[t.id] = JSON.stringify(D.mine[t.id]); };
+  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)?.[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) load(t, obj(raw.mine)); }
   const T = () => tabs.find((t) => t.id === D.tab);
   const c = {
     get s() { return s; }, get i() { return D.at[D.tab] ?? 0; }, get q() { const t = T(); return t.sets ? t.sets[D.at[t.id]] : null; }, get m() { return D.mine[D.tab]; }, set m(v) { D.mine[D.tab] = v; }, get still() { return still.matches; },
@@ -186,7 +197,14 @@ function kit({ key, tabs }) {
     // 0에서 1까지 움직인다. 움직임을 줄인 기기에서는 바로 끝 모습을 보여 준다.
     anim(ms, f, end) { const me = (run += 1); if (still.matches) { f(1); end?.(); return; } const t0 = performance.now(); const step = (t) => { if (me !== run) return; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(step); else end?.(); view(); }; requestAnimationFrame(step); },
   };
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify(D)); full = false; } catch { full = true; } };
+  // 이 창에서 고친 탭만 최신 글 위에 덧쓴다. 저장에 실패한 글은 다음에 다시 시도한다.
+  const keep = () => {
+    try {
+      const mine = obj(read().mine) ?? {}, next = {};
+      for (const [id, v] of Object.entries(D.mine)) { next[id] = JSON.stringify(v); if (next[id] !== saved[id]) mine[id] = v; }
+      localStorage.setItem(key, JSON.stringify({ ...D, mine })); saved = next; full = false; return mine;
+    } catch { full = true; }
+  };
   const fresh = () => { run += 1; const t = T(); s = t.init ? t.init(c.q, c) : {}; };
   const once = (el, h) => { if (el.h === h) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
   function bar() {
@@ -202,10 +220,16 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { if (D.tab !== i) { D.tab = i; fresh(); $('#board').scrollTop = 0; } }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
-  const act = (b) => { (DO[b.dataset.act] ?? ((i) => T().acts?.[b.dataset.act]?.(c, i)))(b.dataset.i); keep(); view(); };
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); act(b); } });
+  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const act = (b) => {
+    const prev = D.tab, { act: a, i } = b.dataset;
+    if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
+    const mine = keep();
+    if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
+    view();
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !(e.detail >= 2 && b.dataset.act === T().single)) act(b); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); if (!e.repeat) act(b); } });
   document.addEventListener('input', (e) => { const n = e.target.dataset?.in; if (!n) return; c.stop(); const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value; if (T().input) T().input(c, n, v); else s[n] = v; keep(); view(); });
   let hold = null, moved = false;
   $('#pic').addEventListener('pointerdown', (e) => { if (T().drag && !e.target.closest('input,button')) { hold = [e.clientX, e.clientY]; moved = false; } });
@@ -244,12 +268,12 @@ const MAPS = [
   { see: 'globe', at: [127, 30], q: '모르는 곳까지 가는 길과 걸리는 시간을 바로 알고 싶어요. 무엇이 가장 알맞을까요?', o: ['지구본', '디지털 영상 지도', '벽에 거는 세계지도'], a: 1, yes: '디지털 영상 지도는 확대하고 줄일 수 있고, 길 찾기와 위성 사진도 볼 수 있어요. 인터넷이 되는 기기가 있어야 해요.', no: ['지구본에서는 동네의 길을 찾을 수 없어요.', '', '세계지도에서는 동네의 길을 찾을 수 없어요.'] },
 ];
 const LAND = [
-  { hot: ['kr', 'kp'], at: [127, 36], name: '우리나라', q: '우리나라의 위치를 바르게 말한 것은 어느 것일까요?', o: ['아시아 대륙의 동쪽에 있어요', '유럽 대륙의 남쪽에 있어요', '남반구에 있어요'], a: 0, yes: '아시아 대륙의 동쪽에 있고, 삼면이 바다로 둘러싸인 반도예요. 북위 33°~43° 사이에 있어요.', no: ['', '유럽은 아시아의 서쪽에 있어요.', '적도의 북쪽인지 남쪽인지 봐요.'] },
-  { hot: ['ru'], at: [90, 62], name: '러시아', q: '세계에서 영토가 가장 넓은 이 나라는 어느 대륙에 걸쳐 있을까요?', o: ['북아메리카와 아시아', '아시아와 유럽', '아시아와 아프리카'], a: 1, yes: '러시아의 영토는 약 1700만 km²예요. 유럽에서 아시아까지 동서로 길게 뻗어 있어요.', no: ['북아메리카와는 좁은 바다를 사이에 두고 떨어져 있어요.', '', '아프리카는 훨씬 남쪽에 있어요.'] },
-  { hot: ['cl'], at: [-70, -35], name: '칠레', q: '칠레의 영토는 어떤 특징이 있을까요?', o: ['동서로 넓적해요', '여러 섬으로만 이루어져 있어요', '남북으로 길게 뻗어 있어요'], a: 2, yes: '남북으로 약 4300 km나 뻗어 있어서 북쪽과 남쪽의 기후가 크게 달라요.', no: ['동서 방향의 폭을 봐요.', '대부분 남아메리카 대륙에 붙어 있어요.', ''] },
+  { hot: ['kr', 'kp'], at: [127, 36], name: '우리나라', q: '우리나라의 위치를 바르게 말한 것은 어느 것일까요?', o: ['유럽 대륙의 남쪽에 있어요', '남반구에 있어요', '아시아 대륙의 동쪽에 있어요'], a: 2, yes: '아시아 대륙의 동쪽에 있고, 삼면이 바다로 둘러싸인 반도예요. 북위 33°~43° 사이에 있어요.', no: ['유럽은 아시아의 서쪽에 있어요.', '적도의 북쪽인지 남쪽인지 봐요.', ''] },
+  { hot: ['ru'], at: [90, 62], name: '러시아', q: '세계에서 영토가 가장 넓은 이 나라는 어느 대륙에 걸쳐 있을까요?', o: ['아시아와 유럽', '북아메리카와 아시아', '아시아와 아프리카'], a: 0, yes: '러시아의 영토는 약 1700만 km²예요. 유럽에서 아시아까지 동서로 길게 뻗어 있어요.', no: ['', '북아메리카와는 좁은 바다를 사이에 두고 떨어져 있어요.', '아프리카는 훨씬 남쪽에 있어요.'] },
+  { hot: ['cl'], at: [-70, -35], name: '칠레', q: '칠레의 영토는 어떤 특징이 있을까요?', o: ['동서로 넓적해요', '남북으로 길게 뻗어 있어요', '여러 섬으로만 이루어져 있어요'], a: 1, yes: '남북으로 약 4300 km나 뻗어 있어서 북쪽과 남쪽의 기후가 크게 달라요.', no: ['동서 방향의 폭을 봐요.', '', '대부분 남아메리카 대륙에 붙어 있어요.'] },
   { hot: ['eg'], at: [30, 24], name: '이집트', q: '이집트와 바다로 바로 이어져 있는 곳은 어디일까요?', o: ['태평양', '지중해', '북극해'], a: 1, yes: '북쪽은 지중해, 동쪽은 홍해와 닿아 있어요. 아프리카 대륙의 북동쪽 끝이에요.', no: ['태평양은 아시아의 동쪽에 있어요.', '', '북극해는 북극 둘레의 바다예요.'] },
-  { hot: ['nz'], at: [172, -40], name: '뉴질랜드', q: '뉴질랜드는 어떤 나라일까요?', o: ['남반구에 있는 섬나라예요', '바다가 없는 내륙 나라예요', '북반구에 있는 반도 나라예요'], a: 0, yes: '적도의 남쪽, 오세아니아에 있는 섬나라예요. 우리나라와 계절이 반대예요.', no: ['', '둘레가 모두 바다예요.', '적도의 북쪽인지 남쪽인지 봐요.'] },
-  { hot: ['mn'], at: [104, 46], name: '몽골', q: '몽골의 위치에는 어떤 특징이 있을까요?', o: ['삼면이 바다예요', '적도가 지나가요', '바다와 닿은 곳이 없어요'], a: 2, yes: '러시아와 중국에 둘러싸인 내륙 나라예요. 초원과 사막이 넓어요.', no: ['둘레에 바다가 보이나요?', '적도는 훨씬 남쪽에 있어요.', ''] },
+  { hot: ['nz'], at: [172, -40], name: '뉴질랜드', q: '뉴질랜드는 어떤 나라일까요?', o: ['바다가 없는 내륙 나라예요', '북반구에 있는 반도 나라예요', '남반구에 있는 섬나라예요'], a: 2, yes: '적도의 남쪽, 오세아니아에 있는 섬나라예요. 우리나라와 계절이 반대예요.', no: ['둘레가 모두 바다예요.', '적도의 북쪽인지 남쪽인지 봐요.', ''] },
+  { hot: ['mn'], at: [104, 46], name: '몽골', q: '몽골의 위치에는 어떤 특징이 있을까요?', o: ['바다와 닿은 곳이 없어요', '삼면이 바다예요', '적도가 지나가요'], a: 0, yes: '러시아와 중국에 둘러싸인 내륙 나라예요. 초원과 사막이 넓어요.', no: ['', '둘레에 바다가 보이나요?', '적도는 훨씬 남쪽에 있어요.'] },
 ];
 
 const INK = '#17202e', G = { x: 200, y: 160, r: 150 }, svg = (s, n, v = '0 0 400 320') => `<svg viewBox="${v}" role="img" aria-label="${n}">${s}</svg>`;
@@ -262,7 +286,7 @@ const place = {
   view(c) {
     const { q, s } = c, g = { ...G, lon: s.lon0, lat: s.lat0 }, path = (f, n) => { let d = '', on = false; for (let i = 0; i <= n; i += 1) { const [a, b] = f(i / n), p = onGlobe(a, b, g); if (p[2] < 0) { on = false; continue; } d += `${on ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`; on = true; } return d; };
     const p = onGlobe(...q.at, g), x = onGlobe(s.lon, s.lat, g), star = (a, b) => `<path d="M${a} ${b - 11}l3.200 7 7.600.8-5.700 5 1.700 7.500-6.800-4-6.800 4 1.700-7.500-5.700-5 7.600-.8Z" fill="#ffd05c" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round" pointer-events="none"/>`, eq = onGlobe(s.lon0 + 40, 0, g), ok = near(q, s.lon, s.lat);
-    return { art: svg(globe(g, { tone: () => '#cdd9b8' }) + `<path d="${path((k) => [k * 360, 0], 120)}" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="6 5"/><path d="${path((k) => [k * 360, s.lat], 120)}" fill="none" stroke="#304b8e" stroke-width="4"/><path d="${path((k) => [s.lon, -90 + k * 180], 60)}" fill="none" stroke="#c2410c" stroke-width="4"/>${eq[2] > 0 && Math.abs(s.lat) > 6 ? tag(eq[0], eq[1] - 5, '적도', '#7a4a00', 13) : ''}${x[2] >= 0 ? `<circle cx="${x[0]}" cy="${x[1]}" r="6" fill="#fff" stroke="${INK}" stroke-width="2.500"/>` : ''}${p[2] >= 0 ? star(p[0].toFixed(1), p[1].toFixed(1)) + tag(p[0], p[1] + 28, q.n) : ''}`, `지구본. ${latName(s.lat)}, ${lonName(s.lon)}에 선이 있어요.`), ctl: range('lat', '<b class="lt">위도</b>', -90, 90) + range('lon', '<b class="ln">경도</b>', -180, 180), card: `<p class="q">${q.k}의 도시 ${q.n}에 두 선을 맞추어요.</p><p class="told">지금 <b class="lt">${latName(s.lat)}</b>, <b class="ln">${lonName(s.lon)}</b></p>${!s.say ? '<p class="hint">지구본을 끌어 돌리면 다른 쪽도 볼 수 있어요. 적도의 북쪽은 북위, 남쪽은 남위예요.</p>' : ok ? note(`${YES}${q.n}은 <b>${latName(q.at[1])}, ${lonName(q.at[0])}</b> 가까이에 있어요. 위도와 경도를 알면 지구 어디든 같은 곳을 말할 수 있어요.`) : note(`${NO}${Math.abs(q.at[1] - s.lat) > 5 ? `파란 가로선이 별보다 ${s.lat > q.at[1] ? '북쪽' : '남쪽'}에 있어요.` : '파란 가로선은 맞았어요. 빨간 세로선을 옮겨요.'}`)}` };
+    return { art: svg(globe(g, { tone: () => '#cdd9b8' }) + `<path d="${path((k) => [k * 360, 0], 120)}" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="6 5"/><path d="${path((k) => [k * 360, s.lat], 120)}" fill="none" stroke="#304b8e" stroke-width="4"/><path d="${path((k) => [s.lon, -90 + k * 180], 60)}" fill="none" stroke="#c2410c" stroke-width="4"/>${eq[2] > 0 && Math.abs(s.lat) > 6 ? tag(eq[0], eq[1] - 5, '적도', '#7a4a00', 13) : ''}${x[2] >= 0 ? `<circle cx="${x[0]}" cy="${x[1]}" r="6" fill="#fff" stroke="${INK}" stroke-width="2.500"/>` : ''}${p[2] >= 0 ? star(p[0].toFixed(1), p[1].toFixed(1)) + tag(p[0], p[1] + 28, q.n) : ''}`, `지구본. ${latName(s.lat)}, ${lonName(s.lon)}에 선이 있어요.`), ctl: range('lat', '<b class="lt">위도</b>', -90, 90) + range('lon', '<b class="ln">경도</b>', -180, 180), card: `<p class="q">${q.k}의 도시 ${q.n}에 두 선을 맞추어요.</p><p class="told">지금 <b class="lt">${latName(s.lat)}</b>, <b class="ln">${lonName(s.lon)}</b></p>${!s.say ? '<p class="hint">지구본을 끌어 돌리면 다른 쪽도 볼 수 있어요. 적도의 북쪽은 북위, 남쪽은 남위예요.</p>' : ok ? note(`${YES}${q.n}${josa(q.n, '은', '는')} <b>${latName(q.at[1])}, ${lonName(q.at[0])}</b> 가까이에 있어요. 위도와 경도를 알면 지구 어디든 같은 곳을 말할 수 있어요.`) : note(`${NO}${Math.abs(q.at[1] - s.lat) > 5 ? `파란 가로선이 별보다 ${s.lat > q.at[1] ? '북쪽' : '남쪽'}에 있어요.` : '파란 가로선은 맞았어요. 빨간 세로선을 옮겨요.'}`)}` };
   },
   bar: (c) => btn('check', '확인하기', { cls: c.s.say ? '' : 'go', off: c.s.say }) + btn('face', '별 쪽으로 돌리기'), acts: { check(c) { c.s.say = true; }, face(c) { go(c, c.q.at[0], c.q.at[1] / 2); } }, drag: turn, input(c, n, v) { c.s[n] = v; c.s.say = false; },
   sheet: () => page('위도와 경도', `<h2>1. 세계지도에서 도시를 찾아 이름을 쓰고, 위도와 경도를 어림해요. (선 사이는 30°)</h2>${flatPaper()}<table><tr><th>도시</th><th>위도</th><th>경도</th></tr>${CITY.slice(0, 6).map((q) => `<tr><td>${q.n}</td><td></td><td></td></tr>`).join('')}</table><h2>2. 위도와 경도로 위치를 말하면 어떤 점이 좋을까요?</h2>${lines(2)}`),

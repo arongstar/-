@@ -170,12 +170,12 @@ function askTab({ id, name, cue, sets, art, cols = 1, after, sheetTop = '', shee
 function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '' }) {
   const col = (c, b) => `<section class="bin"><h2>${b.name}</h2>${b.sub ? `<p>${b.sub}</p>` : ''}<ul>${c.q.items.map((x, k) => (c.s.put[k] ? x : null)).filter((x) => x && x.b === b.id).map((x) => `<li>${x.t}</li>`).join('')}</ul></section>`;
   return {
-    id, name, cue, sets, look, init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
+    id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
     view(c) {
       const { q, s } = c, x = q.items[s.at], all = s.put.every(Boolean), left = s.put.filter((v) => !v).length;
       return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
-    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = x.why; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
+    acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
     sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2><table class="left">${sets.flatMap((q) => q.items).slice(0, 14).map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table><h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
@@ -198,20 +198,31 @@ function orderTab({ id, name, cue, sets, q = '다음 차례는 무엇일까요?'
 function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누구인지 알 수 있는 말은 쓰지 않아요.', sheet }) {
   const load = (r) => Object.fromEntries(fields.map((f) => [f.k, typeof r?.[f.k] === 'string' ? r[f.k].slice(0, 200) : '']));
   return {
-    id, name, cue, load, noredo: true, init: () => ({ ask: false }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = false; },
+    id, name, cue, load, noredo: true, init: () => ({ ask: 0, undo: null }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = 0; c.s.undo = null; },
     view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>`).join('')}<p class="hint">${tip}</p>` }),
-    bar: (c) => (fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : ''), acts: { wipe(c) { if (c.s.ask) c.m = load({}); c.s.ask = !c.s.ask; } },
+    bar: (c) => c.s.undo ? btn('undo', '되돌리기') : fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : '',
+    acts: {
+      wipe(c) { const { s } = c, now = performance.now(); if (!s.ask) { s.ask = now + 600; return; } if (now < s.ask) return; s.undo = c.m; c.m = load({}); s.ask = 0; },
+      undo(c) { if (c.s.undo) { c.m = c.s.undo; c.s.undo = null; } },
+    },
     sheet: sheet ?? (() => `${kitHead(name)}<h2>${title}</h2>${fields.map((f) => `<p><b>${f.label}</b>${f.ph ? ` <small>${f.ph}</small>` : ''}</p>${lines(f.rows ? Math.min(3, f.rows) : 1)}`).join('')}</article>`),
   };
 }
 
 function kit({ key, tabs }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-  const raw = (() => { try { return obj(JSON.parse(localStorage.getItem(key))); } catch { return {}; } })();
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+  const read = () => {
+    const text = localStorage.getItem(key); if (text === null) return {};
+    try { const v = obj(JSON.parse(text)); if (v) return v; } catch { /* 원문을 먼저 남긴다. */ }
+    const old = key + '-old'; if (localStorage.getItem(old) === null) localStorage.setItem(old, text);
+    return {};
+  };
+  const raw = (() => { try { return read(); } catch { return {}; } })();
   const D = { tab: tabs.some((t) => t.id === raw.tab) ? raw.tab : tabs[0].id, at: {}, mine: {} };
-  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) D.mine[t.id] = t.load(obj(raw.mine)[t.id]); }
-  let full = false, run = 0, s = {};
+  let saved = {}, full = false, run = 0, s = {};
+  const load = (t, mine) => { D.mine[t.id] = t.load(mine?.[t.id]); saved[t.id] = JSON.stringify(D.mine[t.id]); };
+  for (const t of tabs) { if (t.sets) { const v = obj(raw.at)?.[t.id]; D.at[t.id] = Number.isInteger(v) && v >= 0 && v < t.sets.length ? v : 0; } if (t.load) load(t, obj(raw.mine)); }
   const T = () => tabs.find((t) => t.id === D.tab);
   const c = {
     get s() { return s; }, get i() { return D.at[D.tab] ?? 0; }, get q() { const t = T(); return t.sets ? t.sets[D.at[t.id]] : null; }, get m() { return D.mine[D.tab]; }, set m(v) { D.mine[D.tab] = v; }, get still() { return still.matches; },
@@ -219,7 +230,14 @@ function kit({ key, tabs }) {
     // 0에서 1까지 움직인다. 움직임을 줄인 기기에서는 바로 끝 모습을 보여 준다.
     anim(ms, f, end) { const me = (run += 1); if (still.matches) { f(1); end?.(); return; } const t0 = performance.now(); const step = (t) => { if (me !== run) return; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(step); else end?.(); view(); }; requestAnimationFrame(step); },
   };
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify(D)); full = false; } catch { full = true; } };
+  // 이 창에서 고친 탭만 최신 글 위에 덧쓴다. 저장에 실패한 글은 다음에 다시 시도한다.
+  const keep = () => {
+    try {
+      const mine = obj(read().mine) ?? {}, next = {};
+      for (const [id, v] of Object.entries(D.mine)) { next[id] = JSON.stringify(v); if (next[id] !== saved[id]) mine[id] = v; }
+      localStorage.setItem(key, JSON.stringify({ ...D, mine })); saved = next; full = false; return mine;
+    } catch { full = true; }
+  };
   const fresh = () => { run += 1; const t = T(); s = t.init ? t.init(c.q, c) : {}; };
   const once = (el, h) => { if (el.h === h) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
   function bar() {
@@ -235,10 +253,16 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { if (D.tab !== i) { D.tab = i; fresh(); $('#board').scrollTop = 0; } }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
-  const act = (b) => { (DO[b.dataset.act] ?? ((i) => T().acts?.[b.dataset.act]?.(c, i)))(b.dataset.i); keep(); view(); };
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); act(b); } });
+  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const act = (b) => {
+    const prev = D.tab, { act: a, i } = b.dataset;
+    if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
+    const mine = keep();
+    if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
+    view();
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !(e.detail >= 2 && b.dataset.act === T().single)) act(b); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); if (!e.repeat) act(b); } });
   document.addEventListener('input', (e) => { const n = e.target.dataset?.in; if (!n) return; c.stop(); const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value; if (T().input) T().input(c, n, v); else s[n] = v; keep(); view(); });
   let hold = null, moved = false;
   $('#pic').addEventListener('pointerdown', (e) => { if (T().drag && !e.target.closest('input,button')) { hold = [e.clientX, e.clientY]; moved = false; } });
@@ -260,6 +284,8 @@ function rows(s, n, max = 9) { const out = ['']; for (const w of String(s).split
 const words = (x, y, s, { n = 14, z = 16, c = INK, a = 'middle', gap = 1.4, max } = {}) => rows(s, n, max).map((l, i) => T(x, y + i * z * gap, esc(l), z, c, a)).join('');
 // 말풍선. (x, y)는 왼쪽 위, tail은 꼬리 끝
 const bubble = (x, y, w, s, { n = 14, z = 16, tail, fill = '#fff', max = 6 } = {}) => { const l = rows(s, n, max), h = l.length * z * 1.4 + 18; const [a, b] = tail ?? [x + w / 2, y + h + 14], down = b > y, m = Math.max(x + 16, Math.min(x + w - 16, a)), e = down ? y + h : y; return `<path d="M${m - 9} ${e}L${a} ${b}L${m + 9} ${e}" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${INK}" stroke-width="2"/><path d="M${m - 8} ${e}H${m + 8}" stroke="${fill}" stroke-width="4"/>${l.map((t, i) => T(x + w / 2, y + 9 + z + i * z * 1.4, esc(t), z)).join('')}`; };
+// 그림 위에 얹는 이름표. (x, y)는 가운데
+const nameTag = (x, y, s, z = 18, fill = '#fff', c = INK) => { const w = [...String(s)].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 0.93 : 0.56), 0) * z + z * 1.2; return `<rect x="${x - w / 2}" y="${y - z * 0.85}" width="${w}" height="${z * 1.7}" rx="${z * 0.45}" fill="${fill}" stroke="${INK}" stroke-width="2"/>${T(x, y + z * 0.35, s, z, c)}`; };
 const paper = (x, y, w, h, s = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.500"/>${s}`;
 
 // 직육면체와 정육면체. 점의 차례: 아래 0~3, 위 4~7
@@ -274,31 +300,35 @@ const hiddenEdges = (a) => { const v = a > 0 ? 2 : 3; return EDGE.map((e, i) => 
 const NETS = [['.#..', '@###', '.#..'], ['#...', '@###', '..#.'], ['##..', '.@..', '.##.', '..#.'], ['.#..', '@###', '...#'], ['####', '#@..'], ['..#.', '@##.', '.##.'], ['##..', '.@#.', '..##'], ['#...', '@##.', '..#.', '..#.']];
 const cells = (rows) => rows.flatMap((r, y) => [...r].flatMap((c, x) => (c === '.' ? [] : [{ x, y, base: c === '@' }])));
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), mul = (a, k) => a.map((v) => v * k);
+// 네 칸이 한 점에 모이면 그곳의 가로 접는 선은 편 채로 두고 다른 변만 45도까지 접는다.
+const squareRow = (rows) => rows.findIndex((r, y) => [...r].some((_, x) => [r, rows[y + 1]].every((s) => s && /^[#@]{2}/.test(s.slice(x)))));
+function fold(rows, f) { const y = squareRow(rows); return foldAt(rows, y < 0 ? f : f / 2, y); }
 // 바닥 칸에서 이웃으로 뻗어 가며 f(0~1)만큼 접는다 → 칸마다 네 꼭짓점과 바깥 방향
-function fold(rows, f) {
+function foldAt(rows, f, stop = -1) {
   const l = cells(rows), t = (f * Math.PI) / 2, C = Math.cos(t), N = Math.sin(t), done = new Map(), key = (c) => `${c.x},${c.y}`, b = l.find((c) => c.base);
   done.set(key(b), { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0], n: [0, 0, 1] }); const q = [b];
   while (q.length) {
     const c = q.shift(), F = done.get(key(c));
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const e = l.find((k) => k.x === c.x + dx && k.y === c.y + dy); if (!e || done.has(key(e))) continue;
-      const d = dx ? mul(F.u, dx) : mul(F.v, dy), g = add(mul(d, C), F.n, N), n = add(mul(F.n, C), d, -N), o = dx > 0 ? add(F.o, F.u) : dy > 0 ? add(F.o, F.v) : add(F.o, g);
+      const flat = dy && Math.min(c.y, e.y) === stop, d = dx ? mul(F.u, dx) : mul(F.v, dy), g = flat ? d : add(mul(d, C), F.n, N), n = flat ? F.n : add(mul(F.n, C), d, -N), o = dx > 0 ? add(F.o, F.u) : dy > 0 ? add(F.o, F.v) : add(F.o, g);
       done.set(key(e), dx ? { o, u: mul(g, dx), v: F.v, n } : { o, u: F.u, v: mul(g, dy), n }); q.push(e);
     }
   }
   return l.map((c) => { const F = done.get(key(c)); return { ...c, p: [F.o, add(F.o, F.u), add(add(F.o, F.u), F.v), add(F.o, F.v)], n: F.n }; });
 }
 const same = (a, b, k = 1) => a.every((v, i) => Math.abs(v - k * b[i]) < 1e-6);
-const closes = (rows) => { const l = fold(rows, 1); return l.length === 6 && l.every((a, i) => l.every((b, j) => i === j || !same(a.n, b.n))); };
-const clash = (rows) => { const l = fold(rows, 1); for (let i = 0; i < l.length; i += 1) for (let j = i + 1; j < l.length; j += 1) if (same(l[i].n, l[j].n)) return [i, j]; return null; };
+// 겹칠 면을 찾을 때만 모든 변을 직각으로 접었다고 가정한다.
+const closes = (rows) => cells(rows).length === 6 && squareRow(rows) < 0 && !clash(rows);
+const clash = (rows) => { const l = foldAt(rows, 1); for (let i = 0; i < l.length; i += 1) for (let j = i + 1; j < l.length; j += 1) if (same(l[i].n, l[j].n)) return [i, j]; return null; };
 const facing = (rows, i) => { const l = fold(rows, 1); return l.findIndex((b) => same(l[i].n, b.n, -1)); };
 const FIND = [{ net: 0, i: 0 }, { net: 0, i: 1 }, { net: 1, i: 0 }, { net: 2, i: 1 }, { net: 6, i: 0 }];
 const ASK = [
   { pic: 'net', q: '가로 5cm, 세로 3cm, 높이 2cm인 직육면체의 전개도예요. ㉠의 길이는 몇 cm일까요?', o: ['3cm', '2cm', '5cm'], a: 1, yes: '접으면 ㉠은 상자의 높이가 돼요. 그래서 2cm예요.', no: ['3cm는 바닥의 세로예요. 접었을 때 ㉠이 어디로 가는지 봐요.', '', '5cm는 바닥의 가로예요.'] },
-  { pic: 'net2', q: '㉡은 접었을 때 어느 변과 맞닿을까요?', o: ['초록 변', '파란 변', '노란 변'], a: 0, yes: '맞닿는 두 변은 길이가 같고, 접으면 하나의 모서리가 돼요. 두 변 사이에는 꼭짓점 하나가 있어요.', no: ['', '파란 변은 아래쪽 면의 변이에요. 앞면과 윗면 사이를 접어 봐요.', '노란 변은 가운데 줄의 끝이에요. 맨 처음 변과 만나요.'] },
+  { pic: 'net2', q: '㉡은 접었을 때 어느 변과 맞닿을까요?', o: ['ㄱ 변', 'ㄴ 변', 'ㄷ 변'], a: 0, yes: '맞닿는 두 변은 길이가 같고, 접으면 하나의 모서리가 돼요. ㉡과 ㄱ은 한 꼭짓점에서 만나요.', no: ['', 'ㄴ 변은 아래쪽 면의 변이에요. ㉡과 한 꼭짓점에서 만나는 변을 찾아요.', 'ㄷ 변은 가운데 줄의 끝이에요. 맨 처음 변과 만나요.'] },
   { pic: 'box', q: '이 상자의 모든 모서리 길이의 합은 몇 cm일까요?', o: ['10cm', '20cm', '40cm'], a: 2, yes: '길이가 같은 모서리가 4개씩 있어요. (5 + 3 + 2) × 4 = 40이에요.', no: ['세 모서리만 더했어요. 모서리는 모두 12개예요.', '같은 길이의 모서리가 몇 개씩 있는지 다시 세어 봐요.', ''] },
   { pic: 'cube', q: '“정육면체는 직육면체이다.” 이 말은 맞을까요?', o: ['틀려요. 이름이 다르니까요', '맞아요. 직사각형 6개로 둘러싸였으니까요', '틀려요. 정사각형은 직사각형이 아니니까요'], a: 1, yes: '정사각형은 직사각형이라고 할 수 있어요. 그래서 정육면체도 직육면체예요. 거꾸로는 늘 맞지는 않아요.', no: ['이름이 달라도 정해진 조건에 맞으면 돼요.', '', '정사각형은 네 각이 모두 직각이니 직사각형이라고 할 수 있어요.'] },
-  { pic: 'box', q: '한 꼭짓점에서 만나는 면은 몇 개이고, 서로 어떤 사이일까요?', o: ['2개, 평행해요', '3개, 평행해요', '3개, 수직이에요'], a: 2, yes: '방의 구석을 떠올려 봐요. 바닥과 두 벽이 서로 수직으로 만나요.', no: ['방의 구석에서 만나는 면을 세어 봐요.', '평행한 면은 만나지 않아요.', ''] },
+  { pic: 'corner', q: '한 꼭짓점에서 만나는 면은 몇 개이고, 서로 어떤 사이일까요?', o: ['2개, 평행해요', '3개, 평행해요', '3개, 수직이에요'], a: 2, yes: '방의 구석을 떠올려 봐요. 바닥과 두 벽이 서로 수직으로 만나요.', no: ['방의 구석에서 만나는 면을 세어 봐요.', '평행한 면은 만나지 않아요.', ''] },
 ];
 
 const S = `stroke="${INK}" stroke-width="2.500" stroke-linejoin="round"`, W = '#f3efe4', A = '#ffd05c', B = '#8cbbe6', C = '#7fc09a', R = '#f0a08a';
@@ -324,10 +354,18 @@ const look = {
 };
 function right({ q, s }) { const h = hiddenEdges(q.a); return s.e.map((v, k) => v === (h.includes(k) ? 2 : 1)); }
 /* 전개도 접기 */
-const foldArt = (rows, f, { a = 0, b = 1.3, bad = null } = {}) => { const l = fold(rows, f), flat = fold(rows, 0).flatMap((x) => x.p), mid = [0, 1, 2].map((i) => { const v = l.flatMap((x) => x.p.map((p) => p[i])); return (Math.min(...v) + Math.max(...v)) / 2; }), xs = flat.map((p) => p[0]), ys = flat.map((p) => p[1]), k = Math.min(400 / (Math.max(...xs) - Math.min(...xs)), 250 / (Math.max(...ys) - Math.min(...ys)), 78) * (1 - f) + 122 * f, G = l.map((x, i) => ({ i, p: x.p.map((p) => { const d = [p[0] - mid[0], -(p[1] - mid[1]), p[2] - mid[2]], [X, Y, Z] = turnPt(d, a, b); return [230 + X * k, 150 + Y * k, Z]; }) })); return G.sort((x, y) => x.p.reduce((t, p) => t + p[2], 0) - y.p.reduce((t, p) => t + p[2], 0)).map(({ i, p }) => `<path d="M${p.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L')}Z" fill="${bad?.includes(i) ? '#e4574c' : [A, B, C, R, '#c9a6e0', '#cfe08a'][i % 6]}" fill-opacity="${f > 0.02 ? 0.82 : 1}" ${S}/>`).join(''); };
+const foldArt = (rows, f, { a = 0, b = 1.3, bad = null } = {}) => { const l = fold(rows, f), flat = fold(rows, 0).flatMap((x) => x.p), mid = [0, 1, 2].map((i) => { const v = l.flatMap((x) => x.p.map((p) => p[i])); return (Math.min(...v) + Math.max(...v)) / 2; }), xs = flat.map((p) => p[0]), ys = flat.map((p) => p[1]), scale = Math.min(400 / (Math.max(...xs) - Math.min(...xs)), 250 / (Math.max(...ys) - Math.min(...ys)), 78) * (1 - f) + 122 * f, G = l.map((x, i) => ({ i, p: x.p.map((p) => { const d = [p[0] - mid[0], -(p[1] - mid[1]), p[2] - mid[2]]; return turnPt(d, a, b); }) }));
+  const all = G.flatMap((x) => x.p), k = Math.min(scale, 218 / Math.max(...all.map((p) => Math.abs(p[0]))), 138 / Math.max(...all.map((p) => Math.abs(p[1]))));
+  return G.sort((x, y) => x.p.reduce((t, p) => t + p[2], 0) - y.p.reduce((t, p) => t + p[2], 0)).map(({ i, p }) => `<path d="M${p.map((q) => `${(230 + q[0] * k).toFixed(1)} ${(150 + q[1] * k).toFixed(1)}`).join('L')}Z" fill="${bad?.includes(i) ? '#e4574c' : [A, B, C, R, '#c9a6e0', '#cfe08a'][i % 6]}" fill-opacity="${f > 0.02 ? 0.82 : 1}" ${S}/>`).join(''); };
+const cuboidNetName = (r, star) => {
+  const l = cells(r);
+  return `정사각형 ${l.length}개예요. 위에서부터 줄을 세고 왼쪽부터 칸을 세어요. ${r.map((_, y) => `${y + 1}번째 줄은 ${l.map((p, i) => p.y !== y ? '' : `${p.x + 1}번째 칸${star === undefined ? '' : ' ' + (star === i ? '별' : '가나다라마바'[i])}`).filter(Boolean).join(', ')}`).join('. ')}.`;
+};
 const net = {
   id: 'net', name: '전개도 접기', cue: '접기 전에 먼저 예상해요. 접은 다음에는 끌어서 돌려 볼 수 있어요.', sets: NETS.map((r) => ({ r })), init: () => ({ say: null, f: 0, a: 0, b: 1.5 }), drag(c, dx, dy) { if (c.s.f) { c.s.a += dx * 0.01; c.s.b = Math.max(0.1, Math.min(1.5, c.s.b + dy * 0.01)); } }, done: (c) => c.s.say !== null && c.s.f === 100,
-  view(c) { const { q, s } = c, ok = closes(q.r), end = s.f === 100, k = s.f / 100, my = s.say === 1; return { art: board(foldArt(q.r, k, { a: s.a, b: s.b, bad: end && !ok ? clash(q.r) : null }), '정사각형 여섯 개를 이은 그림'), ctl: s.say === null ? '' : range('f', '접기', 0, 100), card: `<p class="q">이 그림을 접으면 정육면체가 될까요?</p><div class="ops c2">${btn('say', '돼요', { i: 1, on: s.say === 1, off: end && !ok })}${btn('say', '안 돼요', { i: 0, on: s.say === 0, off: end && ok })}</div>${s.say === null ? '<p class="hint">바닥이 될 면을 정하고 머릿속으로 접어 봐요.</p>' : !end ? '<p class="told">이제 막대를 끝까지 옮겨 접어 봐요.</p>' : note(`${my === ok ? YES : NO}${ok ? '여섯 면이 겹치지 않고 모두 만났어요. 정육면체의 전개도예요.' : '붉은 두 면이 같은 자리에 겹치고, 반대쪽 한 면이 비어요.'}`)}` }; },
+  view(c) { const { q, s } = c, ok = closes(q.r), end = s.f === 100, k = s.f / 100, my = s.say === 1, stop = squareRow(q.r) >= 0;
+    const why = ok ? '여섯 면이 겹치지 않고 모두 만났어요. 정육면체의 전개도예요.' : `${stop ? '네 면이 한 점에 모여 이어진 변이 벌어지기 전에 멈췄어요. 끝까지 접으려 하면 ' : ''}두 면이 겹쳐서 덮지 못하는 면이 생겨요.`;
+    return { art: board(foldArt(q.r, k, { a: s.a, b: s.b, bad: end && !ok ? clash(q.r) : null }), cuboidNetName(q.r)), ctl: s.say === null ? '' : range('f', '접기', 0, 100), card: `<p class="q">이 그림을 접으면 정육면체가 될까요?</p><div class="ops c2">${btn('say', '돼요', { i: 1, on: s.say === 1, off: end && !ok })}${btn('say', '안 돼요', { i: 0, on: s.say === 0, off: end && ok })}</div>${s.say === null ? '<p class="hint">바닥이 될 면을 정하고 머릿속으로 접어 봐요.</p>' : !end ? '<p class="told">이제 막대를 끝까지 옮겨 접어 봐요.</p>' : note(`${my === ok ? YES : NO}${why}`)}` }; },
   bar: (c) => btn('go', '접어 보기', { cls: 'go', off: c.s.say === null || c.s.f === 100 }),
   acts: { say(c, i) { c.s.say = Number(i); }, go(c) { const f = c.s.f; c.anim(1400, (t) => { c.s.f = Math.round(f + (100 - f) * t); c.s.a = 0.45 * t; c.s.b = 1.5 - 1 * t; }); } }, input(c, n, v) { c.s.f = v; c.s.a = (0.45 * v) / 100; c.s.b = 1.5 - v / 100; },
   sheet: () => page('전개도 접기', `<h2>1. 정육면체의 전개도에 ○, 아닌 것에 ×를 해요.</h2><div class="g3">${NETS.slice(0, 6).map((r) => `<svg viewBox="0 0 150 116">${cells(r).map((k) => `<rect x="${17 + k.x * 28}" y="${10 + k.y * 28}" width="28" height="28" fill="#fff" stroke="#111" stroke-width="1.500"/>`).join('')}</svg>`).join('')}</div><h2>2. 내가 만든 전개도를 두 가지 그려요.</h2><svg viewBox="0 0 460 200">${Array.from({ length: 24 }, (_, i) => `<path d="M${i * 20} 0V200" stroke="#bbb" stroke-width=".7"/>`).join('')}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 20}H460" stroke="#bbb" stroke-width=".7"/>`).join('')}</svg><h2>3. 정육면체의 전개도인지 알아보는 나만의 방법을 써요.</h2>${lines(2)}`),
@@ -335,15 +373,34 @@ const net = {
 /* 마주 보는 면 */
 const face = {
   id: 'face', name: '마주 보는 면', cue: '접었을 때 별과 마주 보는 면을 찾아요.', sets: FIND, init: () => ({ pick: null }), done: (c) => c.s.pick === facing(NETS[c.q.net], c.q.i),
-  view(c) { const { q, s } = c, l = cells(NETS[q.net]), t = facing(NETS[q.net], q.i), w = Math.max(...l.map((k) => k.x)) + 1, h = Math.max(...l.map((k) => k.y)) + 1, z = Math.min(76, 260 / h), x = 230 - (w * z) / 2, y = 150 - (h * z) / 2, ok = this.done(c); return { art: board(l.map((k, i) => `<g ${i === q.i ? '' : `data-act="tap" data-i="${i}" tabindex="0" role="button" aria-label="${i + 1}번 면"`}><rect x="${x + k.x * z}" y="${y + k.y * z}" width="${z}" height="${z}" fill="${i === q.i ? A : s.pick === i ? (ok ? C : R) : '#fff'}" ${S}/>${T(x + (k.x + 0.5) * z, y + (k.y + 0.5) * z + 10, i === q.i ? '★' : '가나다라마바'[i], 28)}</g>`).join(''), '정육면체의 전개도'), card: `<p class="q">★과 평행한 면은 어느 것일까요?</p><div class="ops c3">${l.map((k, i) => (i === q.i ? '' : btn('tap', '가나다라마바'[i], { i, on: s.pick === i, off: ok && s.pick !== i }))).join('')}</div>${s.pick !== null ? note(ok ? `${YES}${l[t].x === l[q.i].x || l[t].y === l[q.i].y ? '한 줄로 이어진 면에서는 한 칸 건너뛴 면과 마주 봐요.' : '꺾인 곳을 따라 접어 보면 반대쪽에서 마주 봐요.'} 나머지 네 면은 ★과 수직이에요.` : `${NO}${Math.abs(l[s.pick].x - l[q.i].x) + Math.abs(l[s.pick].y - l[q.i].y) === 1 ? '맞닿은 면은 접으면 수직으로 만나요.' : '이 면도 접으면 ★과 모서리에서 만나요.'}`) : '<p class="hint">이웃한 면은 접으면 수직이 돼요.</p>'}` }; },
+  view(c) { const { q, s } = c, l = cells(NETS[q.net]), t = facing(NETS[q.net], q.i), w = Math.max(...l.map((k) => k.x)) + 1, h = Math.max(...l.map((k) => k.y)) + 1, z = Math.min(76, 260 / h), x = 230 - (w * z) / 2, y = 150 - (h * z) / 2, ok = this.done(c); return { art: board(l.map((k, i) => `<g ${i === q.i ? '' : `data-act="tap" data-i="${i}" tabindex="0" role="button" aria-label="${'가나다라마바'[i]} 면"`}><rect x="${x + k.x * z}" y="${y + k.y * z}" width="${z}" height="${z}" fill="${i === q.i ? A : s.pick === i ? (ok ? C : R) : '#fff'}" ${S}/>${T(x + (k.x + 0.5) * z, y + (k.y + 0.5) * z + 10, i === q.i ? '★' : '가나다라마바'[i], 28)}</g>`).join(''), cuboidNetName(NETS[q.net], q.i)), card: `<p class="q">★과 평행한 면은 어느 것일까요?</p><div class="ops c3">${l.map((k, i) => (i === q.i ? '' : btn('tap', '가나다라마바'[i], { i, on: s.pick === i, off: ok && s.pick !== i }))).join('')}</div>${s.pick !== null ? note(ok ? `${YES}${l[t].x === l[q.i].x || l[t].y === l[q.i].y ? '한 줄로 이어진 면에서는 한 칸 건너뛴 면과 마주 봐요.' : '꺾인 곳을 따라 접어 보면 반대쪽에서 마주 봐요.'} 나머지 네 면은 ★과 수직이에요.` : `${NO}${Math.abs(l[s.pick].x - l[q.i].x) + Math.abs(l[s.pick].y - l[q.i].y) === 1 ? '맞닿은 면은 접으면 수직으로 만나요.' : '이 면도 접으면 ★과 모서리에서 만나요.'}`) : '<p class="hint">이웃한 면은 접으면 수직이 돼요.</p>'}` }; },
   acts: { tap(c, i) { c.s.pick = Number(i); } },
   sheet: () => page('마주 보는 면', `<h2>1. 마주 보는 면끼리 같은 색으로 칠해요.</h2><div class="g3">${[0, 1, 6].map((n) => `<svg viewBox="0 0 150 116">${cells(NETS[n]).map((k) => `<rect x="${17 + k.x * 28}" y="${10 + k.y * 28}" width="28" height="28" fill="#fff" stroke="#111" stroke-width="1.500"/>`).join('')}</svg>`).join('')}</div><h2>2. 주사위에서 마주 보는 두 면의 눈의 수를 더하면 7이에요. 빈 면에 눈의 수를 써요.</h2><svg viewBox="0 0 460 190">${cells(NETS[0]).map((k, i) => `<rect x="${110 + k.x * 60}" y="${5 + k.y * 60}" width="60" height="60" fill="#fff" stroke="#111" stroke-width="2"/>${T(140 + k.x * 60, 43 + k.y * 60, [1, 2, 3][i] ?? '', 24, '#111')}`).join('')}</svg><h2>3. 어떻게 찾았는지 설명해요.</h2>${lines(3)}`),
 };
 /* 생각 넓히기 */
-const cuNet = (m) => { const z = 32, x = 38, y = 86, [w, d, h] = [5 * z, 3 * z, 2 * z], r = (a, b, k, n) => `<rect x="${a}" y="${b}" width="${k}" height="${n}" fill="#fff" ${S}/>`, k = 0.96; return `<g transform="translate(-6 6) scale(${k})">${r(x, y, w, d)}${r(x + w, y, h, d)}${r(x + w + h, y, w, d)}${r(x + 2 * w + h, y, h, d)}${r(x, y - h, w, h)}${r(x, y + d, w, h)}${m ? `<path d="M${x + w} ${y - h}V${y}" stroke="#c2410c" stroke-width="8"/>${T(x + w - 20, y - h / 2 + 8, '㉡', 26)}<path d="M${x + w} ${y}H${x + w + h}" stroke="#2f8f57" stroke-width="8"/><path d="M${x} ${y + d + h}H${x + w}" stroke="#2f6fb0" stroke-width="8"/><path d="M${x + 2 * w + 2 * h} ${y}V${y + d}" stroke="#e0a100" stroke-width="8"/>` : `${T(x + w / 2 + 22, y + d / 2 + 2, '바닥', 24)}<path d="M${x + w} ${y + d}V${y + d + h}" stroke="#c2410c" stroke-width="8"/>${T(x + w + 24, y + d + h / 2 + 10, '㉠', 28)}${T(x + w / 2, y + d - 10, '5cm', 20)}${T(x + 34, y + d / 2 + 8, '3cm', 20)}`}</g>`; };
-const PIC = { net: () => cuNet(0), net2: () => cuNet(1), box: () => boxArt([3, 1.8, 1.2], { faces: FACE.map((f) => ({ p: f.p, c: '#fff' })), scale: 74, cy: 140 }) + T(190, 262, '5cm', 22) + T(366, 222, '3cm', 22) + T(56, 176, '2cm', 22), cube: () => boxArt([2, 2, 2], { faces: FACE.map((f) => ({ p: f.p, c: A })) }) };
-const ask = askTab({ id: 'ask', name: '생각 넓히기', cue: '전개도와 상자를 오가며 생각해요.', sets: ASK, sheetEnd: '직육면체와 정육면체의 같은 점과 다른 점을 써요.', art: (q) => board(PIC[q.pic](), '문제의 그림') });
-kit({ key: 'cuboid-board', tabs: [turn, look, net, face, ask] });
+const cuNet = (m, plain) => {
+  const x = 20, y = 105, w = 150, d = 90, h = 60, r = (a, b, k, n) => `<rect x="${a}" y="${b}" width="${k}" height="${n}" fill="#fff" ${S}/>`;
+  const mark = (p, c, a, b, t) => `<path d="${p}" stroke="${plain ? '#111' : c}" stroke-width="7"/>${T(a, b, t, 28)}`;
+  const net = r(x, y, w, d) + r(x + w, y, h, d) + r(x + w + h, y, w, d) + r(x + 2 * w + h, y, h, d) + r(x, y - h, w, h) + r(x, y + d, w, h);
+  if (m) return net + mark('M170 45V105', '#c2410c', 148, 84, '㉡') + mark('M170 105H230', '#2f8f57', 200, 136, 'ㄱ') + mark('M20 255H170', '#2f6fb0', 95, 240, 'ㄴ') + mark('M440 105V195', '#e0a100', 418, 159, 'ㄷ');
+  return net + mark('M170 195V255', '#c2410c', 194, 234, '㉠') + T(119, 154, '바닥', 23) + T(95, 185, '5cm', 23) + T(52, 154, '3cm', 23);
+};
+const askBox = (corner) => boxArt([3, 1.8, 1.2], { faces: FACE.map((f) => ({ p: f.p, c: '#fff' })), scale: 74, cy: 140, dots: corner, hot: 0 });
+const PIC = {
+  net: (plain) => cuNet(0, plain), net2: (plain) => cuNet(1, plain),
+  box: () => askBox(false) + T(268, 241, '5cm', 24) + T(104, 237, '3cm', 24) + T(404, 151, '2cm', 24),
+  cube: (plain) => boxArt([2, 2, 2], { faces: FACE.map((f) => ({ p: f.p, c: plain ? '#fff' : A })) }), corner: () => askBox(true),
+};
+const netRow = '직사각형 4개가 한 줄로 이어지고 맨 왼쪽 면 위아래에 1개씩 붙어 있어요.';
+const picNames = {
+  net: `${netRow} 맨 왼쪽 바닥은 가로 5cm, 세로 3cm예요. ㉠은 바닥 아래에 붙은 면의 오른쪽 변이에요.`,
+  net2: `${netRow} 동그라미 친 ㉡은 위에 붙은 면의 오른쪽 변, ㄱ은 가운데 줄 둘째 면의 윗변, ㄴ은 아래에 붙은 면의 아랫변, ㄷ은 맨 오른쪽 면의 오른쪽 변이에요.`,
+  box: '가로 5cm, 세로 3cm, 높이 2cm인 상자예요.', cube: '여섯 면이 모두 같은 크기의 정사각형인 상자예요.', corner: '상자의 앞쪽 왼쪽 아래 꼭짓점에 큰 점이 있어요.',
+};
+const askPic = (q, plain = false) => { const art = PIC[q.pic](plain); return plain ? board(art.replace(/#(?:17202e|c2410c)/g, '#111'), picNames[q.pic], '0 15 460 270', '') : board(art, picNames[q.pic]); };
+const ask = askTab({ id: 'ask', name: '생각 넓히기', cue: '전개도와 상자를 오가며 생각해요.', sets: ASK, art: (q) => askPic(q) });
+ask.sheet = () => page(ask.name, ASK.map((q, i) => `<div class="box ask" style="display:grid;grid-template-columns:61mm 1fr;align-items:center;gap:4mm">${askPic(q, true)}<div><p><b>${i + 1}.</b> ${q.q}</p><p>${q.o.map((t, k) => `<span class="op">${'①②③'[k]} ${t}</span>`).join('')}</p></div></div>`).join('') + `<h2>직육면체와 정육면체의 같은 점과 다른 점을 써요.</h2>${lines(2)}`);
+if (typeof document !== 'undefined') kit({ key: 'cuboid-board', tabs: [turn, look, net, face, ask] });
 
 })();</script>
 </body>
