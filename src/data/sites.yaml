@@ -333,6 +333,18 @@
   use: 교사용
   note: 강당 화면과 스피커는 학교마다 달라요. 졸업식 전에 한 번 틀어 보세요.
 
+- id: before-vacation
+  name: 방학 전 3일 시간표
+  url: https://arongstar.kr/-/tools/before-vacation/
+  category: 수업 앱
+  subject: 학급 운영
+  grades: ['1-2', '3-4', '5-6']
+  area: 한 해 마무리
+  emoji: 🗓️
+  description: 방학 전 마지막 주에 교실 TV로 하는 활동 5가지를 하루 60~80분씩 3일로 짠 5쪽 PDF. 초성 퀴즈 · 구슬 경주 · 롤링페이퍼 · 생활계획표 · 시상식을 교시별로 어떻게 하는지와 아이들에게 할 말이 들어 있어요. 가입 없이 바로 내려받아요.
+  use: 교사용
+  note: 시간은 25명 안팎을 생각하고 짠 제안이에요. 시상식은 전날 명단과 상을 넣어 두어야 해요.
+
 - id: new-term-print
   name: 새 학기 출력소
   url: https://arongstar.kr/-/tools/new-term-print/

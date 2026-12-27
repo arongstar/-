@@ -1,0 +1,209 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const dir = '/tools/before-vacation';
+const pdf = `${dir}/before-vacation-3days.pdf`;
+const days = [
+  { n: '1일차', title: '놀면서 돌아보기', tone: 'sky', items: [
+    { name: '초성 퀴즈', time: '40분', text: '겨울·학기말 낱말 20개로 모둠 퀴즈를 해요.', img: 'chosung', href: 'https://arongstar.kr/tools/chosung/' },
+    { name: '구슬 경주 뽑기', time: '40분', text: '뽑힌 사람이 한 해 이야기를 읽어요.', img: 'marble', href: 'https://arongstar.kr/tools/marble/' },
+  ] },
+  { n: '2일차', title: '마음 나누기', tone: 'pink', items: [
+    { name: '롤링페이퍼', time: '40분', text: '종이 양식을 학생 수만큼 인쇄해 돌려 써요.', img: 'rolling', href: 'https://arongstar.kr/tools/rolling/' },
+    { name: '방학 생활계획표', time: '40분', text: '동그란 계획표에 하루를 그려요.', img: 'plan', href: 'https://arongstar.kr/tools/plan/' },
+  ] },
+  { n: '3일차', title: '시상식과 인사', tone: 'mint', items: [
+    { name: '우리 반 시상식', time: '40분', text: '상자를 열면 이름이 나와요. 상장도 인쇄돼요.', img: 'award', href: 'https://arongstar.kr/-/tools/year-end-show/' },
+    { name: '마지막 정리', time: '20분', text: '상장과 롤링페이퍼를 나눠 주고 인사해요.' },
+  ] },
+];
+const pages = ['한눈에 보기', '1일차', '2일차', '3일차', '낱말과 점검표'];
+const words = `급식실|하루에 한 번 줄 서서 가는 곳
+운동회|온 학교가 함께 뛰는 날
+체험학습|버스를 타고 떠난 날
+짝꿍|바로 옆자리 친구
+청소 시간|빗자루와 걸레가 나오는 때
+알림장|집에 가기 전에 꼭 적어요
+사물함|내 물건을 넣어 두는 칸
+실내화|교실에서 신어요
+줄넘기|폴짝폴짝 넘어요
+피구|날아오는 공을 피해요
+학급회의|우리 반 일을 함께 정해요
+도서관|조용히 책을 읽는 곳
+발표|앞에 나가 내 생각을 말해요
+우유|아침마다 상자에 담겨 와요
+쉬는 시간|종이 치면 시작되는 10분
+새 학년|3월에 시작돼요`;
+---
+<Base
+  title="방학 전 3일 시간표"
+  description="방학 전 마지막 주에 교실 TV로 하는 활동 5가지를 3일로 짠 PDF. 가입 없이 바로 내려받아요."
+  image={`${dir}/cover.jpg`}
+>
+  <div class="kit">
+    <section class="page-head">
+      <h1>방학 전 3일 시간표</h1>
+      <p>방학 전 마지막 주에 교실 TV로 하는 활동 5가지를 하루 60~80분씩 3일로 짰어요. 교시별 흐름과 아이들에게 할 말이 들어 있어요.</p>
+    </section>
+
+    <div class="in-app" id="in-app" hidden>
+      <p><strong>지금 화면에서는 저장이 안 될 수 있어요.</strong> 화면 구석의 메뉴(⋯)에서 ‘외부 브라우저에서 열기’를 누르거나, 주소를 복사해 크롬·사파리에 붙여 넣어 주세요. 아래 미리 보기는 여기서도 볼 수 있어요.</p>
+      <button type="button" class="btn" id="copy-address">주소 복사</button>
+    </div>
+
+    <section class="get">
+      <img src={url(`${dir}/cover.jpg`)} alt="방학 전 3일 시간표 PDF 네 쪽을 부채꼴로 펼친 그림" width="960" height="540" />
+      <div>
+        <a class="btn btn-primary" href={url(pdf)} download="방학전-3일-시간표.pdf">PDF 내려받기 <small>5쪽 · 1MB</small></a>
+        <p><strong>하루만 남았다면</strong> 4쪽 시상식만 하세요. 명단과 상은 전날 넣어 두어야 해요.</p>
+        <p><strong>준비할 시간이 없다면</strong> 2쪽 초성 퀴즈가 가장 쉬워요.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3일 동안 이렇게 해요</h2>
+      <p>이름을 누르면 도구가 바로 열려요. 모두 가입 없이 무료예요.</p>
+      <div class="days">
+        {days.map((d) => (
+          <div class="day">
+            <h3 class={d.tone}><span>{d.n}</span>{d.title}</h3>
+            <ul>
+              {d.items.map((a) => (
+                <li>
+                  {a.img && <img src={url(`${dir}/${a.img}.webp`)} alt="" width="480" height="360" loading="lazy" decoding="async" />}
+                  <div>
+                    <p class="what">{a.href ? <a href={a.href} target="_blank" rel="noopener">{a.name}</a> : <strong>{a.name}</strong>} <small>{a.time}</small></p>
+                    <p>{a.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>미리 보기</h2>
+      <p>누르면 크게 볼 수 있어요.</p>
+      <ol class="pages">
+        {pages.map((name, i) => (
+          <li>
+            <a href={url(`${dir}/page-${i + 1}.webp`)} target="_blank" rel="noopener">
+              <img src={url(`${dir}/page-${i + 1}.webp`)} alt={`${i + 1}쪽 ${name} 크게 보기`} width="1240" height="1754" loading="lazy" decoding="async" />
+              <span aria-hidden="true">{i + 1}쪽 {name}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="words">
+      <div>
+        <h2>초성 퀴즈 낱말 16개</h2>
+        <p>우리 반 이야기에 어울리는 학교 낱말이에요. 복사해서 그대로 붙여 넣으세요.</p>
+        <ol>
+          <li><a href="https://arongstar.kr/tools/chosung/" target="_blank" rel="noopener">초성 퀴즈</a>에서 ‘새 묶음’을 눌러요.</li>
+          <li>낱말 칸에 붙여 넣고 저장해요.</li>
+          <li>처음 켜져 있는 ‘동물’ 같은 다른 묶음은 꺼 주세요.</li>
+        </ol>
+        <button type="button" class="btn btn-primary" id="copy-words">낱말 복사</button>
+      </div>
+      <pre id="words" tabindex="0" aria-label="초성 퀴즈 낱말과 힌트">{words}</pre>
+    </section>
+
+    <section>
+      <h2>알아 두면 좋아요</h2>
+      <ul class="notes">
+        <li>시간은 25명 안팎을 생각하고 짠 제안이에요. 반에 맞게 줄이거나 늘리고, 1·2학년은 쓰는 시간을 넉넉히 잡아 주세요.</li>
+        <li>도구에 넣은 이름과 글은 쓰는 컴퓨터에 남아요. 여럿이 쓰는 컴퓨터라면 끝난 뒤 지워 주세요.</li>
+        <li>수업에 자유롭게 쓰고 같은 학년 선생님과 나눠 보세요. 자료를 파는 것은 안 돼요.</li>
+        <li>시간표와 낱말은 AI의 도움을 받아 만들었고, 화면 속 이름은 모두 지어낸 이름이에요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>함께 쓰면 좋은 자료</h2>
+      <div class="more">
+        <a href={url('/tools/graduation-intro/')}>
+          <img src={url('/tools/graduation-intro/cover.jpg')} alt="" width="960" height="540" loading="lazy" decoding="async" />
+          <span><strong>졸업식 인트로 영상</strong>졸업식 영상 맨 앞에 붙여 쓰는 23초 영상</span>
+        </a>
+        <a href={url('/sites/')}>
+          <img src={url('/tools/new-term-print/cover.jpg')} alt="" width="960" height="540" loading="lazy" decoding="async" />
+          <span><strong>수업 앱 모음</strong>교과와 학년으로 찾아 바로 쓰는 앱</span>
+        </a>
+      </div>
+      <p class="follow">새 자료는 인스타그램 <a href="https://www.instagram.com/arongstar_class/" target="_blank" rel="noopener">@arongstar_class</a>에서도 알려 드려요.</p>
+    </section>
+  </div>
+
+  <script>
+    // 인스타그램 · 카카오톡 같은 앱 안 화면에서는 파일 저장이 막힐 때가 있어 안내를 띄운다
+    if (/Instagram|KAKAOTALK|FBAN|FBAV|Line\/|NAVER\(inapp/i.test(navigator.userAgent)) document.getElementById('in-app')!.hidden = false;
+    const copy = (text: string) => (window as any).__copyText(text);
+    document.getElementById('copy-address')!.addEventListener('click', () => copy(location.origin + location.pathname));
+    document.getElementById('copy-words')!.addEventListener('click', () => copy(document.getElementById('words')!.textContent!.trim()));
+  </script>
+</Base>
+
+<style>
+  .kit section + section { margin-top: 48px; }
+  .kit h2 { font-size: 26px; margin: 0 0 6px; }
+  .kit p { margin: 0; }
+  .kit img { display: block; width: 100%; height: auto; }
+  .page-head + .get, .in-app + .get { margin-top: 0 !important; }
+
+  .in-app { display: grid; gap: 12px; justify-items: start; margin: 0 0 20px; padding: 14px 16px; border-radius: var(--radius); background: var(--warn-soft); }
+  .in-app[hidden] { display: none; }
+  .in-app strong { display: block; color: var(--warn); }
+
+  .get { display: grid; gap: 20px; align-items: center; }
+  .get > img, .more img { border-radius: var(--radius); }
+  .get .btn { width: 100%; min-height: 52px; font-size: 18px; margin-bottom: 14px; }
+  .get small { font-size: 14px; font-weight: 500; }
+  .get p + p { margin-top: 8px; }
+
+  .days { display: grid; gap: 24px; margin-top: 16px; }
+  .day h3 { margin: 0; padding: 12px 16px; border-radius: var(--radius); color: #171b3f; font-size: 20px; }
+  .day h3 span { margin-right: 8px; font-size: 16px; }
+  .sky { background: #cfe6fb; }
+  .pink { background: #ffd9e0; }
+  .mint { background: #cdeedd; }
+  .day ul { list-style: none; margin: 0; padding: 0; }
+  .day li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; }
+  .day li + li { border-top: 1px solid var(--line); }
+  .day li > div:only-child { grid-column: 1 / -1; }
+  .day li img { border-radius: 10px; }
+  .day li p { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .day .what { color: var(--text); font-size: 18px; font-weight: 700; }
+  .what small { color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+
+  .pages { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 14px; margin: 16px 0 0; padding: 0 0 10px; overflow-x: auto; scroll-snap-type: x proximity; }
+  .pages li { scroll-snap-align: start; }
+  .pages a { display: block; color: var(--text); text-decoration: none; }
+  .pages img { border: 1px solid var(--line); border-radius: 8px; }
+  .pages span { display: block; margin-top: 6px; font-size: 15px; }
+  .pages a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+  .words { display: grid; gap: 20px; }
+  .words ol, .notes { margin: 12px 0 0; padding-left: 1.3em; }
+  .words li + li, .notes li + li { margin-top: 6px; }
+  .words .btn { margin-top: 16px; min-height: 48px; font-size: 17px; }
+  .words pre { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
+
+  .more { display: grid; gap: 16px; margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .more a { color: var(--text); text-decoration: none; }
+  .more a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .more span { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .more strong { display: block; color: var(--text); font-size: 17px; }
+  .follow { margin-top: 20px !important; }
+
+  @media (min-width: 860px) {
+    .get { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; }
+    .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pages { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; }
+    .words { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+  }
+</style>
