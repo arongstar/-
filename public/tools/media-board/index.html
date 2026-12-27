@@ -153,7 +153,7 @@ function askTab({ id, name, cue, sets, art, cols = 1, after, sheetTop = '', shee
 }
 
 /* 나누어 놓기. bins: [{ id, name, sub }], sets: [{ title, items: [{ t, b, why }] }] */
-function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '' }) {
+function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써요.', look = '', split = 0 }) {
   const col = (c, b) => `<section class="bin"><h2>${b.name}</h2>${b.sub ? `<p>${b.sub}</p>` : ''}<ul>${c.q.items.map((x, k) => (c.s.put[k] ? x : null)).filter((x) => x && x.b === b.id).map((x) => `<li>${x.t}</li>`).join('')}</ul></section>`;
   return {
     id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
@@ -162,7 +162,7 @@ function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써�
       return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
     acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
-    sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2><table class="left">${sets.flatMap((q) => q.items).slice(0, 14).map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table><h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
+    sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2>${(split ? sets : [{ items: sets.flatMap((q) => q.items).slice(0, 14) }]).map((q) => `${split ? `<p><b>${q.title}</b></p>` : ''}<table class="left">${q.items.map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table>`).join('')}<h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
 
@@ -176,16 +176,16 @@ function orderTab({ id, name, cue, sets, q = '다음 차례는 무엇일까요?'
       return { art: `<ol class="steps${L.length > 6 ? ' two' : ''}">${L.map((x, i) => `<li class="${i < s.at ? 'in' : ''}${i === s.at - 1 ? ' now' : ''}"><i>${i + 1}</i><span>${i < s.at ? `${x.tag ? `<b>${x.tag}</b> ` : ''}${x.t}` : keepTag && x.tag ? `<b>${x.tag}</b>` : '&nbsp;'}</span></li>`).join('')}</ol>`, card: `<p class="told">${set.title}</p>${end ? `<p class="q">차례를 모두 맞추었어요.</p>${note(YES + last.why)}` : `<p class="q">${s.at ? q : set.first ?? '가장 먼저인 것은 무엇일까요?'}</p><div class="ops col">${mixUp(L.length).filter((i) => i >= s.at).map((i) => btn('seq', L[i].t, { i, on: s.miss === i })).join('')}</div>${s.miss !== null ? note(NO + (L[s.miss].hint ?? '그 일보다 먼저 있어야 하는 일이 남아 있어요.')) : last ? note(YES + last.why) : ''}`}` };
     },
     acts: { seq(c, i) { const k = Number(i); if (k !== c.s.at) { c.s.miss = k; return; } c.s.at += 1; c.s.miss = null; } },
-    sheet: () => `${kitHead(name)}${sets.slice(0, 3).map((set, k) => `<h2>${k + 1}. ${set.title} 차례에 맞게 번호를 써요.</h2><table class="left">${mixUp(set.items.length).map((i) => `<tr><td>${set.items[i].t}</td><td style="width:16mm"></td></tr>`).join('')}</table>`).join('')}<h2>${sheetEnd}</h2>${lines(2)}</article>`,
+    sheet: () => `${kitHead(name)}${sets.slice(0, 3).map((set, k) => `<h2>${k + 1}. ${set.title.replace(/ ?차례$/, '')} 차례에 맞게 번호를 써요.</h2><table class="left">${mixUp(set.items.length).map((i) => `<tr><td>${set.items[i].t}</td><td style="width:16mm"></td></tr>`).join('')}</table>`).join('')}<h2>${sheetEnd}</h2>${lines(2)}</article>`,
   };
 }
 
-/* 우리 반이 쓰는 칸. fields: [{ k, label, ph, rows }]. 쓴 글은 이 컴퓨터에만 남는다 */
+/* 우리 반이 쓰는 칸. fields: [{ k, label, ph, rows, half }]. half 1과 2는 한 줄에 나란히 놓는다. 쓴 글은 이 컴퓨터에만 남는다 */
 function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누구인지 알 수 있는 말은 쓰지 않아요.', sheet }) {
   const load = (r) => Object.fromEntries(fields.map((f) => [f.k, typeof r?.[f.k] === 'string' ? r[f.k].slice(0, 200) : '']));
   return {
     id, name, cue, load, noredo: true, init: () => ({ ask: 0, undo: null }), value: (c, n) => c.m[n], input(c, n, v) { c.m = { ...c.m, [n]: v.slice(0, 200) }; c.s.ask = 0; c.s.undo = null; },
-    view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>`).join('')}<p class="hint">${tip}</p>` }),
+    view: (c) => ({ art: art(c.m, c), card: `<p class="q">${title}</p>${fields.map((f) => `${f.half === 1 ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 .6em">' : ''}<label class="field">${f.label}${f.rows ? `<textarea data-in="${f.k}" rows="${f.rows}" maxlength="200" placeholder="${esc(f.ph ?? '')}">\n${esc(c.m[f.k])}</textarea>` : `<input data-in="${f.k}" type="text" maxlength="60" autocomplete="off" placeholder="${esc(f.ph ?? '')}" value="${esc(c.m[f.k])}">`}</label>${f.half === 2 ? '</div>' : ''}`).join('')}<p class="hint">${tip}</p>` }),
     bar: (c) => c.s.undo ? btn('undo', '되돌리기') : fields.some((f) => c.m[f.k]) ? btn('wipe', c.s.ask ? '정말 모두 지우기' : '모두 지우기', { on: c.s.ask }) : '',
     acts: {
       wipe(c) { const { s } = c, now = performance.now(); if (!s.ask) { s.ask = now + 600; return; } if (now < s.ask) return; s.undo = c.m; c.m = load({}); s.ask = 0; },
@@ -225,7 +225,11 @@ function kit({ key, tabs }) {
     } catch { full = true; }
   };
   const fresh = () => { run += 1; const t = T(); s = t.init ? t.init(c.q, c) : {}; };
-  const once = (el, h) => { if (el.h === h) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
+  // 끌고 있는 막대나 글을 쓰는 칸을 새로 그리면 손이 끊긴다. 한글은 글자를 만드는 동안 칸을 새로 그리면 깨진다. 글만 바뀌면 칸을 그대로 두고, 다른 것도 바뀌면 글자가 다 만들어진 뒤에 그린다.
+  let typing = false;
+  const text = (e) => e?.matches?.('textarea[data-in],input[type="text"][data-in]'), bare = (h) => h.replace(/(<textarea[^>]*>)[^<]*(?=<\/textarea>)/g, '$1').replace(/<input[^>]*type="text"[^>]*>/g, (v) => v.replace(/ value="[^"]*"/, '')).replace(/(<label class="slide"><span>)[\s\S]*?(?=<\/span><input)/g, '$1');
+  const fill = (el, h) => { const t = document.createElement('template'); t.innerHTML = h; const name = t.content.querySelectorAll('.slide>span'); el.querySelectorAll('.slide>span').forEach((e, i) => { if (name[i]) e.innerHTML = name[i].innerHTML; }); const from = [...t.content.querySelectorAll('[data-in]')].filter(text), to = [...el.querySelectorAll('[data-in]')].filter(text); to.forEach((e, i) => { if (from[i] && e.value !== from[i].value && !(typing && e === document.activeElement)) e.value = from[i].value; }); };
+  const once = (el, h) => { if (el.h === h) return; if (el.h !== undefined && bare(el.h) === bare(h)) { fill(el, h); el.h = h; return; } if (typing && text(document.activeElement) && el.contains(document.activeElement)) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
   function bar() {
     const t = T(), n = t.sets?.length ?? 0, over = Boolean(t.done?.(c)), own = t.bar ? t.bar(c) : '';
     return `${own}${own && n > 1 ? SEP : ''}${n > 1 ? `${btn('turn', '◀ 앞', { i: -1, name: '앞 문제' })}<b class="num">${c.i + 1} / ${n}</b>${btn('turn', '다음 ▶', { i: 1, cls: over ? 'go' : '', name: '다음 문제' })}` : ''}${(own || n > 1) && !(t.noredo && !t.sheet) ? SEP : ''}${t.noredo ? '' : btn('redo', '다시 하기')}${t.sheet ? btn('print', '활동지 인쇄') : ''}`;
@@ -236,7 +240,7 @@ function kit({ key, tabs }) {
     if ($('#cue').textContent !== cue) $('#cue').textContent = cue;
     document.body.dataset.tab = D.tab; const pic = $('#pic'); pic.className = `pic fig ${t.look ?? ''}`; pic.dataset.drag = t.drag ? '1' : '';
     once($('#art'), v.art); once($('#ctl'), v.ctl ?? ''); once($('#card'), v.card); once($('#bar'), bar());
-    for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val)) e.value = val; }
+    for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val) && !(typing && e === document.activeElement)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
   const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
@@ -250,6 +254,8 @@ function kit({ key, tabs }) {
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !(e.detail >= 2 && b.dataset.act === T().single)) act(b); });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest?.('svg [data-act]'); if (b) { e.preventDefault(); if (!e.repeat) act(b); } });
   document.addEventListener('input', (e) => { const n = e.target.dataset?.in; if (!n) return; c.stop(); const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value; if (T().input) T().input(c, n, v); else s[n] = v; keep(); view(); });
+  document.addEventListener('compositionstart', () => { typing = true; });
+  document.addEventListener('compositionend', () => { typing = false; setTimeout(() => { if (!typing) view(); }); });
   let hold = null, moved = false;
   $('#pic').addEventListener('pointerdown', (e) => { if (T().drag && !e.target.closest('input,button')) { hold = [e.clientX, e.clientY]; moved = false; } });
   addEventListener('pointermove', (e) => { if (!hold) return; const dx = e.clientX - hold[0], dy = e.clientY - hold[1]; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; hold = [e.clientX, e.clientY]; c.stop(); T().drag?.(c, dx, dy); view(); });
