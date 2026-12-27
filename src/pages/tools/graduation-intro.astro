@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const dir = '/tools/graduation-intro';
+const files = [
+  { file: 'graduation-intro-music.mp4', save: '졸업식_인트로_음악있음.mp4', title: '음악 있는 영상', text: '잔잔한 피아노곡이 들어 있어요. 그대로 붙여 쓰기 좋아요.', size: '20MB', main: true },
+  { file: 'graduation-intro-silent.mp4', save: '졸업식_인트로_음악없음.mp4', title: '음악 없는 영상', text: '화면은 같고 소리가 없어요. 다른 노래를 쓸 때 받으세요.', size: '19MB', main: false },
+];
+const scenes = [
+  { img: 'spring', season: '봄', text: '1·2학년, 설레던 첫걸음', alt: '봄 교실. 책상 위에 노란 책가방과 색연필이 놓여 있어요.' },
+  { img: 'summer', season: '여름', text: '3·4학년, 함께 웃던 날들', alt: '여름 교실. 책상 위에 그림책과 파란 물통이 놓여 있어요.' },
+  { img: 'autumn', season: '가을', text: '5·6학년, 훌쩍 자란 우리', alt: '가을 교실. 책과 리코더가 책상에, 축구공이 바닥에 있어요.' },
+  { img: 'winter', season: '겨울', text: '그리고, 오늘', alt: '눈 내린 겨울 교실. 책상 위에 꽃다발이 놓여 있어요.' },
+];
+---
+<Base
+  title="졸업식 인트로 영상"
+  description="초등학교 졸업식 영상 맨 앞에 붙여 쓰는 23초 인트로 영상. 가입 없이 바로 내려받아요."
+  image={`${dir}/cover.jpg`}
+>
+  <div class="grad">
+    <section class="page-head">
+      <h1>졸업식 인트로 영상</h1>
+      <p>초등학교 졸업식 영상 맨 앞에 붙여 쓰는 23초 영상이에요. 학교 이름과 연도가 없어서 어느 학교에서나 쓸 수 있어요.</p>
+    </section>
+
+    <div class="in-app" id="in-app" hidden>
+      <p><strong>지금 화면에서는 저장이 안 될 수 있어요.</strong> 화면 구석의 메뉴(⋯)에서 ‘외부 브라우저에서 열기’를 누르거나, 주소를 복사해 크롬·사파리에 붙여 넣어 주세요.</p>
+      <button type="button" class="btn" id="copy-address">주소 복사</button>
+    </div>
+
+    <section class="get">
+      <video controls playsinline preload="none" width="1280" height="720" poster={url(`${dir}/poster.jpg`)} aria-label="졸업식 인트로 영상 미리 보기">
+        <source src={url(`${dir}/preview.mp4`)} type="video/mp4" />
+      </video>
+      <div class="files">
+        <h2>내려받기</h2>
+        {files.map((f) => (
+          <div class="file">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <a class:list={['btn', f.main && 'btn-primary']} href={url(`${dir}/${f.file}`)} download={f.save} aria-label={`${f.title} 내려받기 (${f.size})`}>내려받기 <small>MP4 · {f.size}</small></a>
+          </div>
+        ))}
+        <p class="spec">가로 화면 1920×1080, 23초. 가입하지 않고 받아요.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>이런 장면이 나와요</h2>
+      <p>창밖의 계절이 바뀌면 칠판 글씨와 책상 위 물건도 바뀌어요. 마지막에는 분필로 ‘졸업을 축하합니다’가 써져요.</p>
+      <div class="scenes">
+        {scenes.map((s) => (
+          <figure>
+            <img src={url(`${dir}/${s.img}.jpg`)} alt={s.alt} width="800" height="450" loading="lazy" decoding="async" />
+            <figcaption><strong>{s.season}</strong> {s.text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="name">
+      <img src={url(`${dir}/school-name.jpg`)} alt="칠판의 노란 밑줄 아래에 OO초등학교 제OO회 졸업식이라고 넣은 예시" width="1280" height="720" loading="lazy" decoding="async" />
+      <div>
+        <h2>학교 이름 넣기</h2>
+        <p>마지막 칠판의 노란 밑줄 아래를 비워 두었어요. 쓰시는 편집 프로그램에서 글자를 얹어 주세요. 그대로 써도 어색하지 않아요.</p>
+        <ol>
+          <li><strong>19초부터 22초까지</strong> 글자를 넣어요.</li>
+          <li>글꼴은 <strong>나눔손글씨 펜</strong>, 색은 흰색에 가까운 크림색이 잘 어울려요.</li>
+          <li>영상 끝이 어두워지니 글자도 서서히 사라지게 해요.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>알아 두면 좋아요</h2>
+      <ul class="notes">
+        <li>졸업식 영상과 학급 영상에 자유롭게 넣어 쓰세요. 영상을 팔거나 음악만 떼어 쓰는 것은 안 돼요.</li>
+        <li>강당 화면과 스피커는 학교마다 달라요. 졸업식 전에 한 번 틀어 보세요.</li>
+        <li>그림과 움직임, 피아노곡은 AI로 만들고 글씨와 편집을 더했어요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>함께 쓰면 좋은 자료</h2>
+      <div class="more">
+        <a href={url('/tools/year-end-show/')}>
+          <img src={url('/tools/year-end-show/cover.jpg')} alt="" width="960" height="540" loading="lazy" decoding="async" />
+          <span><strong>우리 반 연말결산</strong>학급 마지막 날 교실 TV로 여는 시상식과 상장</span>
+        </a>
+        <a href={url('/sites/')}>
+          <img src={url('/tools/new-term-print/cover.jpg')} alt="" width="960" height="540" loading="lazy" decoding="async" />
+          <span><strong>수업 앱 모음</strong>교과와 학년으로 찾아 바로 쓰는 앱</span>
+        </a>
+      </div>
+      <p class="follow">새 자료는 인스타그램 <a href="https://www.instagram.com/arongstar_class/" target="_blank" rel="noopener">@arongstar_class</a>에서도 알려 드려요.</p>
+    </section>
+  </div>
+
+  <script>
+    // 인스타그램 · 카카오톡 같은 앱 안 화면에서는 파일 저장이 막힐 때가 있어 안내를 띄운다
+    if (/Instagram|KAKAOTALK|FBAN|FBAV|Line\/|NAVER\(inapp/i.test(navigator.userAgent)) document.getElementById('in-app')!.hidden = false;
+    document.getElementById('copy-address')!.addEventListener('click', () => (window as any).__copyText(location.origin + location.pathname));
+  </script>
+</Base>
+
+<style>
+  .grad section + section { margin-top: 48px; }
+  .grad h2 { font-size: 26px; margin: 0 0 6px; }
+  .grad p { margin: 0; }
+  .grad img { display: block; width: 100%; height: auto; }
+  .page-head + .get, .in-app + .get { margin-top: 0 !important; }
+
+  .in-app { display: grid; gap: 12px; justify-items: start; margin: 0 0 20px; padding: 14px 16px; border-radius: var(--radius); background: var(--warn-soft); }
+  .in-app strong { display: block; color: var(--warn); }
+
+  .get { display: grid; gap: 24px; align-items: center; }
+  .get video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #26392f; }
+  .file { padding: 14px 0 16px; border-top: 1px solid var(--line); }
+  .file h3 { margin: 0; font-size: 20px; }
+  .file p { margin: 0 0 10px; color: var(--muted); font-size: 16px; }
+  .file .btn { width: 100%; min-height: 48px; font-size: 17px; }
+  .file small { font-size: 14px; font-weight: 500; }
+  .spec { color: var(--muted); font-size: 15px; }
+
+  .scenes { display: grid; gap: 18px 16px; margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scenes figure { margin: 0; }
+  .scenes img, .name img, .more img { border-radius: var(--radius); }
+  .scenes figcaption { margin-top: 6px; line-height: 1.5; }
+  .scenes figcaption strong { color: var(--accent-strong); margin-right: 4px; }
+
+  .name { display: grid; gap: 20px; align-items: center; }
+  .name ol, .notes { margin: 12px 0 0; padding-left: 1.3em; }
+  .name li + li, .notes li + li { margin-top: 6px; }
+
+  .more { display: grid; gap: 16px; margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .more a { color: var(--text); text-decoration: none; }
+  .more a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .more span { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .more strong { display: block; color: var(--text); font-size: 17px; }
+  .follow { margin-top: 20px !important; }
+
+  @media (min-width: 860px) {
+    .get { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; }
+    .scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .name { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; }
+  }
+</style>
