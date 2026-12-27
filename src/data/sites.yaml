@@ -376,7 +376,7 @@
   subject: 수학
   grades: ['3-4', '5-6']
   area: 수와 연산
-  units: ['수학 5-1-4']
+  units: ['수학 4-2-2', '수학 5-1-4']
   emoji: 🍕
   description: 분수 수업을 전자칠판에서 하는 앱이에요. 막대 · 원 · 수직선에 칸을 눌러 분수를 놓고, 자주 틀리는 생각 20가지를 그림으로 함께 따져 보고, 덧셈과 뺄셈을 네 걸음으로 보여 줘요. 모둠 놀이와 그림이 든 문제지 9가지(정답지, 한 장에 네 명)도 있어요. 3~6학년, 학생 기기와 가입 없이 무료.
   use: 학생 활동 가능
@@ -413,7 +413,7 @@
   subject: 수학
   grades: ['3-4', '5-6']
   area: 자료와 가능성
-  units: ['수학 6-1-5']
+  units: ['수학 4-1-5', '수학 4-2-6', '수학 6-1-5']
   emoji: 📊
   description: 우리 반이 손을 들면 바로 표와 그래프가 되는 전자칠판 도구예요. 그림그래프, 막대, 꺾은선, 띠, 원그래프로 바꿔 보고, 막대를 끌어 직접 그려 보고, 눈을 속이는 이상한 그래프를 찾아봐요. 그래프 그리기, 맞는 말일까, 통계 포스터 같은 학습지와 정답을 바로 인쇄해요. 3~6학년, 가입 없이 무료.
   use: 학생 활동 가능
@@ -426,6 +426,7 @@
   subject: 학급 운영
   grades: ['3-4', '5-6']
   area: 학급회의
+  units: ['사회 4-2-1', '국어 4-2-3']
   emoji: 🙋
   description: 학급회의를 아이들이 이끌 수 있게 차례, 사회자가 읽을 말, 남은 시간을 전자칠판에 보여 줘요. 의견을 모으고, 좋은 점과 걱정되는 점을 살피고, 손을 들어 정한 뒤 약속으로 남겨 다시 돌아봐요. 회의록, 사회자 대본, 쪽지, 약속 게시물도 인쇄해요. 10~40분, 3~6학년, 가입 없이 무료.
   use: 학생 활동 가능
@@ -450,7 +451,7 @@
   subject: 국어
   grades: ['1-2', '3-4']
   area: 읽기와 말하기
-  units: ['국어 5-1-독서', '국어 5-2-독서', '국어 6-1-독서', '국어 6-2-독서']
+  units: ['국어 4-1-독서', '국어 4-2-독서', '국어 5-1-독서', '국어 5-2-독서', '국어 6-1-독서', '국어 6-2-독서']
   emoji: 📖
   description: 읽을 글을 붙여넣으면 어디서 쉬어 읽을지 전자칠판에서 함께 정하고, 한 문장씩 크게 보며 소리 내어 읽어요. 끊어서, 한 문단씩, 모둠 차례로 읽고, 다시 볼 문장만 모아 읽어요. 띄어 읽기 글과 살펴보기 표도 인쇄해요. 1~4학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
@@ -463,6 +464,7 @@
   subject: 수학
   grades: ['3-4']
   area: 도형과 측정
+  units: ['수학 4-1-2']
   emoji: 📐
   description: 각을 벌려 보고, 각도기의 중심과 밑금을 맞추고, 어느 눈금을 읽을지 전자칠판에서 함께 정해요. 잘못 놓은 보기의 까닭을 찾고, 각을 그리고, 삼각형과 사각형의 각을 한곳에 모아 봐요. 각도 재기, 각 그리기, 오려 붙이기 학습지도 인쇄해요. 4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -513,6 +515,7 @@
   subject: 사회
   grades: ['3-4']
   area: 역사와 지리
+  units: ['사회 4-1-1']
   emoji: 🗺️
   description: 산에 물을 20m씩 채우고 물가에 선을 그리면 등고선이 돼요. 앞에서 본 모습과 하늘에서 본 지도를 나란히 보며 높이와 비탈을 읽고, 마을 지도로 방위·기호와 범례·거리를 살펴봐요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
@@ -538,6 +541,7 @@
   subject: 수학
   grades: ['3-4']
   area: 도형과 측정
+  units: ['수학 4-1-4']
   emoji: 🔄
   description: 점을 방향과 거리로 말하며 옮기고, 도형을 밀고 뒤집고 돌린 모습을 먼저 예상한 뒤 확인해요. 조각 하나로 무늬도 꾸며요. 활동지는 A4 한 장. 초등 4학년 수학 평면도형의 이동, 가입 없이 무료.
   use: 학생 활동 가능
@@ -550,6 +554,7 @@
   subject: 과학
   grades: ['3-4']
   area: 지구와 우주
+  units: ['과학 4-2-1']
   emoji: 🌙
   description: 달의 모양이 어떻게 바뀔지 예상하며 날짜를 넘기고, 구름 낀 날의 달을 앞뒤 날로 짐작해요. 날짜와 시각을 고르면 달을 찾을 방향도 나와요. 활동지와 한 달 관찰 기록장은 A4 한 장. 초등 4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -666,7 +671,7 @@
   subject: 수학
   grades: ['3-4', '5-6']
   area: 수와 연산
-  units: ['수학 5-2-4']
+  units: ['수학 4-2-4', '수학 5-2-4']
   emoji: 🔟
   description: 0.4와 0.35 가운데 어느 쪽이 큰지 칸 그림으로 비교하고, 자릿수가 다른 소수를 줄 맞춰 더하고 빼요. 어림해서 소수점 자리를 찾는 문제도 있어요. 활동지는 A4 한 장. 초등 3~6학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -679,6 +684,7 @@
   subject: 사회
   grades: ['3-4']
   area: 경제와 시민
+  units: ['사회 4-1-3']
   emoji: 🪙
   description: 원하는 만큼 없으면 왜 골라야 하는지 그림으로 알아보고, 정해진 돈으로 물건을 골라 봐요. 우리 반이 정할 일은 기준과 점수를 매겨 함께 고를 수 있어요. 활동지는 A4 한 장. 초등 4학년 사회, 가입 없이 무료.
   use: 학생 활동 가능
@@ -691,6 +697,7 @@
   subject: 과학
   grades: ['3-4']
   area: 생명
+  units: ['과학 4-2-2']
   emoji: 🌾
   description: 먹히는 생물과 먹는 생물을 차례로 눌러 들, 연못, 바다의 먹이그물을 만들어요. 한 생물이 사라지면 다른 생물이 어떻게 될지도 생각해 봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -716,7 +723,7 @@
   subject: 국어
   grades: ['3-4', '5-6']
   area: 읽기와 말하기
-  units: ['국어 5-1-매체', '국어 6-1-3', '국어 6-1-4', '국어 6-2-3']
+  units: ['국어 4-1-2', '국어 5-1-매체', '국어 6-1-3', '국어 6-1-4', '국어 6-2-3']
   emoji: 📣
   description: 사실과 의견을 나누고, 주장을 받쳐 주는 근거를 고르고, 자료가 믿을 만한지 따져 봐요. 마지막에는 다른 의견까지 넣어 우리 반 주장을 써요. 활동지는 A4 한 장. 초등 3~6학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
@@ -858,6 +865,7 @@
   subject: 수학
   grades: ['3-4']
   area: 수와 연산
+  units: ['수학 4-1-3']
   emoji: 🍪
   description: 수 모형을 똑같이 나누며 세로 나눗셈을 한 단계씩 익혀요. 몫에 0을 써야 하는 나눗셈과, 남은 것을 하나 더 셀지 뺄지 생각하는 나머지 문제, 친구의 계산에서 틀린 곳 찾기도 있어요. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -870,6 +878,7 @@
   subject: 과학
   grades: ['3-4']
   area: 운동과 에너지
+  units: ['과학 4-1-1']
   emoji: 🧲
   description: 자석에 붙는 물체를 예상하고, 같은 극과 다른 극을 가까이하면 어떻게 되는지 확인해요. 막대자석을 반으로 자른 모습, 나침반 바늘이 움직이는 까닭, 생활에서 자석을 쓰는 까닭도 다뤄요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -920,6 +929,7 @@
   subject: 과학
   grades: ['3-4']
   area: 지구와 우주
+  units: ['과학 4-1-3']
   emoji: 🌋
   description: 화산은 모두 뾰족할까요? 화산에서 나오는 물질, 현무암과 화강암, 지진이 일어나는 까닭을 예상하고 확인해요. 지진이 났을 때 할 일도 골라 봐요. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1006,6 +1016,7 @@
   subject: 과학
   grades: ['3-4']
   area: 물질
+  units: ['과학 4-1-2']
   emoji: 💧
   description: 접시의 물이 어디로 갔는지, 얼면 무게가 달라지는지, 차가운 병의 물방울이 어디서 왔는지 예상하고 확인해요. 물의 세 가지 상태, 얼고 녹기, 증발과 끓음, 응결 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1042,6 +1053,7 @@
   subject: 과학
   grades: ['3-4']
   area: 물질
+  units: ['과학 4-2-3']
   emoji: 🎈
   description: 기체의 무게, 누를 때와 따뜻할 때의 부피, 산소와 이산화 탄소의 성질을 예상하고 단추로 확인해요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1117,7 +1129,7 @@
   subject: 도덕
   grades: ['3-4', '5-6']
   area: 마음과 관계
-  units: ['도덕 5-4', '도덕 6-2']
+  units: ['도덕 4-3', '도덕 5-4', '도덕 6-2']
   emoji: 💬
   description: 본 일과 짐작을 나누고, 친구의 말을 들어 주고, 내 마음을 전하는 말을 만들어요. 어른에게 바로 알릴 일도 구분해요. 네 가지 활동 24상황. 활동지는 A4 한 장. 초등 3~6학년 도덕·국어·학급 활동, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1143,6 +1155,7 @@
   subject: 과학
   grades: ['3-4']
   area: 생명
+  units: ['과학 4-1-4']
   emoji: 🔬
   description: 곰팡이와 버섯, 물속 작은 생물, 세균을 크게 살펴보고 단서로 어떤 생물인지 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1181,6 +1194,7 @@
   subject: 수학
   grades: ['3-4']
   area: 도형과 측정
+  units: ['수학 4-2-1', '수학 4-2-3']
   emoji: 🔷
   description: 꼭짓점을 옮겨 삼각형과 사각형을 만들고, 변과 각을 살펴 이름을 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 수학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1193,7 +1207,7 @@
   subject: 과학
   grades: ['3-4']
   area: 지구와 우주
-  units: ['도덕 5-7']
+  units: ['과학 4-2-4', '도덕 5-7']
   emoji: 🌍
   description: 날씨와 기후, 더워지는 까닭과 생활에 주는 영향을 알아보고, 우리가 할 일을 나누어 봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1206,6 +1220,7 @@
   subject: 과학
   grades: ['3-4']
   area: 지구와 우주
+  units: ['과학 4-2-1']
   emoji: ✨
   description: 태양계 식구와 행성의 크기, 거리를 비교하고, 북두칠성과 카시오페이아자리로 북극성을 찾아요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1242,6 +1257,7 @@
   subject: 과학
   grades: ['3-4']
   area: 지구와 우주
+  units: ['과학 4-1-3']
   emoji: 🏞️
   description: 흐르는 물이 땅을 깎고 옮기고 쌓는 일을 알아보고, 모래 상자에 물을 부어 비교해요. 강의 상류와 하류, 강 주변을 지키는 방법도 살펴봐요. 네 가지 활동 24문제. 활동지는 A4 한 장. 초등 3~4학년 과학, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1713,9 +1729,9 @@
   url: https://arongstar.kr/-/tools/search-board/
   category: 수업 앱
   subject: 국어
-  grades: ['5-6']
+  grades: ['3-4', '5-6']
   area: 매체
-  units: ['국어 5-1-3', '국어 5-1-매체', '국어 5-2-매체']
+  units: ['국어 4-1-매체', '국어 4-2-매체', '국어 5-1-3', '국어 5-1-매체', '국어 5-2-매체']
   emoji: 🔍
   description: 검색 결과에서 믿을 만한 자료를 고르고, 발표에 알맞은 매체를 정해요. 출처를 적는 방법도 익혀요. 활동지는 A4 한 장. 5학년 국어, 가입 없이 무료.
   use: 학생 활동 가능
@@ -1879,5 +1895,303 @@
   units: ['영어 5']
   emoji: ☀️
   description: 하루 일과, 물건값, 어제 한 일처럼 5학년에 만나는 묻고 답하기 여섯 가지예요. 낱말을 바꾸면 장면도 바뀌어요. 활동지는 A4 한 장. 5학년 영어, 가입 없이 무료.
+  use: 학생 활동 가능
+  note: 영어 목소리는 기기에 들어 있는 것을 써요. 없는 기기에서는 선생님을 따라 읽어요.
+- id: bignum-board
+  name: 만보다 큰 수
+  url: https://arongstar.kr/-/tools/bignum-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  units: ['수학 4-1-1']
+  emoji: 🔢
+  description: 만이 23개면 얼마일까요? 자리마다 숫자를 놓고, 뛰어 세고, 카드를 열어 견주며 큰 수를 익히는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: pattern-board
+  name: 규칙이 보이는 순간
+  url: https://arongstar.kr/-/tools/pattern-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 변화와 관계
+  units: ['수학 4-1-6']
+  emoji: ⚖️
+  description: 계산하지 않고도 같은 줄 알 수 있을까요? 수와 모양과 계산식에서 규칙을 찾고, 저울로 크기가 같은 두 양을 맞추는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: longmul-board
+  name: 칸칸이 곱셈과 나눗셈
+  url: https://arongstar.kr/-/tools/longmul-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  units: ['수학 4-1-3']
+  emoji: ✖️
+  description: 213 곱하기 24, 어떻게 나누어 곱할까요? 세 자리 수와 두 자리 수의 곱셈, 두 자리 수로 나누는 나눗셈을 칸 그림으로 알아보는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: addfrac-board
+  name: 모으고 덜어 내는 분수
+  url: https://arongstar.kr/-/tools/addfrac-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 수와 연산
+  units: ['수학 4-2-2']
+  emoji: 🍕
+  description: 1을 조각으로 바꾸면 뺄 수 있을까요? 조각을 옮기고 덜어 내며 분모가 같은 분수의 덧셈과 뺄셈을 알아보는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: parallel-board
+  name: 만나는 선 나란한 선
+  url: https://arongstar.kr/-/tools/parallel-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  units: ['수학 4-2-3']
+  emoji: 📐
+  description: 아무리 늘여도 만나지 않는 선은? 직선을 돌리고 점을 옮기며 수직과 평행, 평행선 사이의 거리를 알아보는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: polygon-board
+  name: 다각형 놀이터
+  url: https://arongstar.kr/-/tools/polygon-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['3-4']
+  area: 도형과 측정
+  units: ['수학 4-2-5']
+  emoji: ⬡
+  description: 별 모양을 조각 여섯 개로 채울 수 있을까요? 다각형을 찾고, 대각선을 긋고, 모양 조각으로 빈틈없이 채우는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 수학, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: heritage-board
+  name: 우리 고장 보물 답사
+  url: https://arongstar.kr/-/tools/heritage-board/
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 역사
+  units: ['사회 4-1-2']
+  emoji: 🏯
+  description: 세 시간 안에 어디 어디를 볼 수 있을까요? 국가유산을 나누고, 답사 길을 짜고, 안내판을 만들며 지역의 국가유산을 알아보는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: exchange-board
+  name: 오가는 물건 이어진 지역
+  url: https://arongstar.kr/-/tools/exchange-board/
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 경제
+  units: ['사회 4-1-3']
+  emoji: 🚚
+  description: 들마을에 없는 미역은 어디에서 올까요? 생산과 소비를 나누고, 지역 사이의 길을 잇고, 기준을 세워 물건을 고르는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: resident-board
+  name: 우리 손으로 바꾸는 마을
+  url: https://arongstar.kr/-/tools/resident-board/
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 정치
+  units: ['사회 4-2-1']
+  emoji: 🗳️
+  description: 1억 원으로 마을의 무엇을 바꿀까요? 학교 자치에서 시작해 마을 예산을 짜고 제안서를 쓰며 주민 자치를 알아보는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: problem-board
+  name: 우리 지역 해결단
+  url: https://arongstar.kr/-/tools/problem-board/
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 정치
+  units: ['사회 4-2-2']
+  emoji: 🔎
+  description: 놀이터에 쓰레기가 많은 까닭은? 자료에서 원인을 찾고, 기준으로 방안을 견주고, 우리 지역을 알리는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: place-board
+  name: 사는 곳마다 다른 하루
+  url: https://arongstar.kr/-/tools/place-board/
+  category: 수업 앱
+  subject: 사회
+  grades: ['3-4']
+  area: 지리 인식
+  units: ['사회 4-2-3']
+  emoji: 🏙️
+  description: 논이 있던 곳에 어떻게 도시가 생겼을까요? 자연환경과 인문환경, 도시가 커지는 모습, 개발의 두 모습을 살펴보는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 사회, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: predict-board
+  name: 질문하며 읽는 이야기
+  url: https://arongstar.kr/-/tools/predict-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 읽기
+  units: ['국어 4-1-독서', '국어 4-1-1', '국어 4-2-독서', '국어 4-2-4']
+  emoji: 📮
+  description: 우체통에 편지를 넣은 사람은 누구일까요? 이야기를 읽다 멈추어 예측하고, 질문을 나누고, 인물의 사이를 살펴보는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: wordnet-board
+  name: 낱말 그물 관찰 노트
+  url: https://arongstar.kr/-/tools/wordnet-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문법
+  units: ['국어 4-1-3']
+  emoji: 🕸️
+  description: 악기라는 낱말은 어떤 낱말을 품을까요? 낱말의 사이를 찾아 그물을 짜고, 자세히 관찰해 보고글을 쓰는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: manymean-board
+  name: 한 낱말 여러 뜻
+  url: https://arongstar.kr/-/tools/manymean-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문법
+  units: ['국어 4-1-4']
+  emoji: 🌳
+  description: 손이 모자란다는 말은 무슨 뜻일까요? 낱말의 여러 뜻과 가리키는 말, 중심 문장을 글 속에서 찾아보는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: speak-board
+  name: 마음이 보이는 말하기
+  url: https://arongstar.kr/-/tools/speak-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 듣기·말하기
+  units: ['국어 4-1-5', '국어 4-2-매체']
+  emoji: 🎤
+  description: 같은 말인데 왜 다르게 들릴까요? 표정과 말투와 몸짓을 바꾸며 마음을 전하고, 발표를 준비하는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: sense-board
+  name: 눈 귀 코로 쓰는 시
+  url: https://arongstar.kr/-/tools/sense-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문학
+  units: ['국어 4-1-6']
+  emoji: ☔
+  description: 비가 우산 위에서 무슨 말을 할까요? 감각적인 말을 찾고, 밋밋한 말을 바꾸어 시를 완성하는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: compare-board
+  name: 같은 책 다른 생각
+  url: https://arongstar.kr/-/tools/compare-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문학
+  units: ['국어 4-1-2', '국어 4-2-1']
+  emoji: 📚
+  description: 베짱이는 정말 게으르기만 했을까요? 두 이야기를 견주고, 의견의 까닭을 따지고, 작품을 나와 이어 보는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: hangul-board
+  name: 한글이 태어난 원리
+  url: https://arongstar.kr/-/tools/hangul-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문법
+  units: ['국어 4-2-2']
+  emoji: 🔤
+  description: 점 하나와 줄 두 개로 모음을 모두 만든다고요? 획을 더하고 하늘과 땅과 사람을 모으며 한글의 원리를 알아보는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: propose-board
+  name: 모두를 위한 제안
+  url: https://arongstar.kr/-/tools/propose-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 쓰기
+  units: ['국어 4-2-3']
+  emoji: 📋
+  description: 읽는 사람의 마음을 움직이려면 무엇부터 쓸까요? 문장의 짜임을 알고, 중심 문장을 받쳐 주고, 제안하는 글을 쓰는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: letter-board
+  name: 마음을 전하는 편지
+  url: https://arongstar.kr/-/tools/letter-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 쓰기
+  units: ['국어 4-2-5']
+  emoji: 💌
+  description: 할머니께 쓰는 편지는 무엇이 다를까요? 높임말과 이어 주는 말을 알맞게 쓰고, 편지와 온라인 대화로 마음을 전하는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: cause-board
+  name: 그래서 어떻게 됐을까
+  url: https://arongstar.kr/-/tools/cause-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['3-4']
+  area: 문학
+  units: ['국어 4-2-6']
+  emoji: 🧩
+  description: 창문을 열어 두었더니 무슨 일이 생겼을까요? 원인과 결과를 잇고, 이야기의 흐름을 살려 이어질 장면을 상상하는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 국어, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: honest-board
+  name: 정직한 한마디
+  url: https://arongstar.kr/-/tools/honest-board/
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4']
+  area: 자신과의 관계
+  units: ['도덕 4-1']
+  emoji: 🧭
+  description: 아무도 보지 못했을 때 뭐라고 말할까요? 작은 거짓말이 커지는 길과 사실을 말하는 길을 걸어 보며 정직을 생각하는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 도덕, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: moral-board
+  name: 마음의 자리 바꾸기
+  url: https://arongstar.kr/-/tools/moral-board/
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4']
+  area: 타인과의 관계
+  units: ['도덕 4-2', '도덕 4-3', '도덕 4-4']
+  emoji: 🪞
+  description: 저 친구는 왜 아무 말도 하지 않을까요? 두 사람의 마음속 말을 번갈아 듣고, 배려하는 방법과 도덕 탐구를 익히는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 도덕, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: digital-board
+  name: 누르기 전에 한 번 더
+  url: https://arongstar.kr/-/tools/digital-board/
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4']
+  area: 사회·공동체와의 관계
+  units: ['도덕 4-5']
+  emoji: 📱
+  description: 세 명에게 보낸 글은 몇 명이 읽게 될까요? 올리기 전에 살피고, 소문이 퍼지는 모습을 보며 디지털 예절을 익히는 다섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 도덕, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: dmz-board
+  name: 철조망 너머의 숲
+  url: https://arongstar.kr/-/tools/dmz-board/
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4']
+  area: 사회·공동체와의 관계
+  units: ['도덕 4-6', '도덕 4-8']
+  emoji: 🕊️
+  description: 사람이 드나들지 않은 땅에는 누가 살고 있을까요? 비무장 지대의 뜻과 그곳의 생명, 남과 북의 말을 알아보며 평화를 생각하는 여섯 가지 활동이에요. 활동지는 A4 한 장. 4학년 도덕, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: nature-board
+  name: 숲이 들려주는 부탁
+  url: https://arongstar.kr/-/tools/nature-board/
+  category: 수업 앱
+  subject: 도덕
+  grades: ['3-4']
+  area: 자연과의 관계
+  units: ['도덕 4-7']
+  emoji: 🌿
+  description: 도토리를 주워 가면 다람쥐는 무엇을 먹을까요? 숲에서 만난 일을 하나씩 바로잡고 다른 생명의 자리에서 생각하는 네 가지 활동이에요. 활동지는 A4 한 장. 4학년 도덕, 가입 없이 무료.
+  use: 학생 활동 가능
+- id: english4-board
+  name: 영어로 말하는 교실
+  url: https://arongstar.kr/-/tools/english4-board/
+  category: 수업 앱
+  subject: 영어
+  grades: ['3-4']
+  area: 말하기·쓰기
+  units: ['영어 4']
+  emoji: 🗣️
+  description: 내 모자는 어디에 있을까요? Where is my cap? 낱말을 바꾸면 장면이 바뀌고, 듣고 문장을 만들며 묻고 답하는 세 가지 활동이에요. 활동지는 A4 한 장. 4학년 영어, 가입 없이 무료.
   use: 학생 활동 가능
   note: 영어 목소리는 기기에 들어 있는 것을 써요. 없는 기기에서는 선생님을 따라 읽어요.
