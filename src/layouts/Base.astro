@@ -6,8 +6,10 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
+  /** 링크를 보냈을 때 미리 보기에 나올 그림 (public 아래 경로) */
+  image?: string;
 }
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, image } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.shortTitle}` : SITE.title;
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const isActive = (p: string) => (p === '/' ? path === '/' || path.startsWith('/lessons') : path.startsWith(p));
@@ -21,6 +23,8 @@ const isActive = (p: string) => (p === '/' ? path === '/' || path.startsWith('/l
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(url(image), Astro.site ?? 'https://arongstar.kr').href} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
