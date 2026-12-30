@@ -2538,3 +2538,289 @@
   emoji: 💬
   description: "‘새가 날아가요’에 어떤 말을 보태면 날갯짓까지 보일까요? 그림 속에서 느낌을 살리는 말을 찾고, 내 문장을 써서 친구들이 귀 기울이도록 읽어 봐요. 활동지는 A4 한 장. 3학년 국어, 가입 없이 무료."
   use: 학생 활동 가능
+- id: blocks1000-board
+  name: 백 모형 천 모형
+  url: https://arongstar.kr/-/tools/blocks1000-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 수와 연산
+  units: ['수학 2-1-1', '수학 2-2-1']
+  emoji: 🐸
+  description: "일 모형 열 개를 십 모형 하나로 바꾸면 수가 달라질까요? 모형을 묶고 개구리와 뛰어 세며, 큰 자리부터 두 수를 비교하고 숫자 카드로 가장 작은 수도 만들어요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: shapes2-board
+  name: 칠교로 만드는 도형
+  url: https://arongstar.kr/-/tools/shapes2-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 도형과 측정
+  units: ['수학 2-1-2']
+  emoji: ⛵
+  description: "칠교판에서 어떤 조각을 골라 돌리면 돛단배가 될까요? 변과 꼭짓점을 짚어 세고 칠교 조각을 맞춘 뒤, 원을 찾고 들은 대로 나무도 쌓아 봐요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: makeadd-board
+  name: 받아올림이 보여요
+  url: https://arongstar.kr/-/tools/makeadd-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 수와 연산
+  units: ['수학 2-1-3']
+  emoji: 🪙
+  description: "1원짜리 열 개를 10원짜리 하나로 바꾸면 얼마가 될까요? 가게에서 동전을 바꾸고, 두 수 사이에서 수를 옮기고, 버스와 띠 그림으로 덧셈과 뺄셈을 해요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: ruler2-board
+  name: 1센티미터에서 1미터까지
+  url: https://arongstar.kr/-/tools/ruler2-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 도형과 측정
+  units: ['수학 2-1-4', '수학 2-2-3']
+  emoji: 📏
+  description: "친구와 같은 책상을 쟀는데 왜 내 손으로는 한 뼘 더 나올까요? 뼘과 클립으로 책상을 재고, 자의 눈금을 맞춰 보고, 짧은 종이띠를 이어 1미터를 만들어요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: sortwell-board
+  name: 끼리끼리 나눠요
+  url: https://arongstar.kr/-/tools/sortwell-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 자료와 가능성
+  units: ['수학 2-1-5']
+  emoji: 🧵
+  description: "빨간 단추와 파란 단추도 한 상자에 들어갈 수 있을까요? 단추 열두 개를 여러 기준으로 나누고, 가게 주인이 되어 표를 보며 가장 많이 채울 단추를 골라요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: timestable-board
+  name: 뛰며 익히는 곱셈구구
+  url: https://arongstar.kr/-/tools/timestable-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 수와 연산
+  units: ['수학 2-1-6', '수학 2-2-2']
+  emoji: 🐸
+  description: "개구리가 3씩 일곱 번 뛰면 7씩 세 번 뛴 친구와 만날까요? 사과를 여러 가지로 묶고, 수직선에서 뛰고, 곱셈표에서 답이 같은 칸을 모두 찾아요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: calendar-board
+  name: 달력 속 약속 찾기
+  url: https://arongstar.kr/-/tools/calendar-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 도형과 측정
+  units: ['수학 2-2-4']
+  emoji: 📅
+  description: "친구와 셋째 토요일에 만나기로 했다면 달력 어디에 동그라미를 그릴까요? 주먹으로 달마다 며칠인지 짚어 보고, 하루를 시간으로 나누고, 생일까지 몇 달 남았는지 세어 봐요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: classgraph-board
+  name: 우리 반이 좋아하는 것
+  url: https://arongstar.kr/-/tools/classgraph-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 자료와 가능성
+  units: ['수학 2-2-5']
+  emoji: 📊
+  description: "우리 반에서 가장 먹고 싶은 과일을 고르면 어느 줄이 가장 길어질까요? 친구들의 카드를 한 장씩 세어 표를 만들고, 한 명에 한 칸씩 동그라미를 그려 봐요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: rules2-board
+  name: 다음엔 무엇이 올까
+  url: https://arongstar.kr/-/tools/rules2-board/
+  category: 수업 앱
+  subject: 수학
+  grades: ['1-2']
+  area: 변화와 관계
+  units: ['수학 2-2-6']
+  emoji: 🧩
+  description: "돌아가는 별은 다음에 어느 칸에서 반짝일까요? 무늬 띠의 빈칸을 채우고 쌓기나무를 한 층 더 쌓으며 찾은 규칙으로 수 표와 달력에 숨은 수도 찾아봐요. 활동지는 A4 한 장. 2학년 수학, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: wordplay-board
+  name: 말이 통통 튀어요
+  url: https://arongstar.kr/-/tools/wordplay-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 문학
+  units: ['국어 2-1-2']
+  emoji: 💬
+  description: "‘사과’ 다음에는 어떤 낱말 돌을 밟아야 강을 건널 수 있을까요? 끝말을 잇고 시장에서 본 것을 하나씩 덧붙이며 놀고, 나만의 수수께끼를 지어 친구에게 내요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: mydiary-board
+  name: 겪은 일이 글이 돼요
+  url: https://arongstar.kr/-/tools/mydiary-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 쓰기
+  units: ['국어 2-1-3']
+  emoji: 📔
+  description: "친구와 함께 놀았는데 서로 다른 일이 기억에 남을 수 있을까요? 하루 그림을 차례로 놓고 마음에 남은 일을 골라, 날씨까지 내 말로 재미있게 일기에 담아요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: readmood-board
+  name: 목소리로 그리는 이야기
+  url: https://arongstar.kr/-/tools/readmood-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 문학
+  units: ['국어 2-1-4', '국어 2-2-1']
+  emoji: 📖
+  description: "노란 우산을 두드리는 빗소리를 목소리로 그릴 수 있을까요? 시에 어울리는 장면을 꾸미고, 종이배를 띄운 두 친구의 마음을 살려 읽고, 시 한 줄을 새로 써요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: mindguess-board
+  name: 마음을 알아차려요
+  url: https://arongstar.kr/-/tools/mindguess-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 문학, 쓰기
+  units: ['국어 2-1-5', '국어 2-2-4']
+  emoji: 💌
+  description: "눈물이 뚝 떨어진 서연이에게 무슨 일이 있었을까요? 눈썹과 입, 손을 눌러 보고 이야기 속 말과 행동으로 마음을 짐작한 뒤, 내 마음을 담은 쪽지를 써요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: mythought-board
+  name: 내 생각에는 까닭이 있어요
+  url: https://arongstar.kr/-/tools/mythought-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 듣기·말하기
+  units: ['국어 2-1-6', '국어 2-2-7']
+  emoji: 🎈
+  description: "생각 풍선에 어떤 끈을 묶어야 하늘로 두둥실 떠오를까요? 짧은 글에서 생각을 찾고 두 친구의 말을 들어 본 뒤, 내 생각에 까닭을 붙여 말해요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: kindtalk-board
+  name: 주고받는 말 한마디
+  url: https://arongstar.kr/-/tools/kindtalk-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 듣기·말하기
+  units: ['국어 2-1-1', '국어 2-1-7', '국어 2-2-2']
+  emoji: 💬
+  description: "“그랬구나!” 하고 대답하면 친구의 이야기가 어떻게 이어질까요? 말 공을 주고받고, 고운 말로 바꿔 보고, 친구가 그린 그림에서 멋진 곳을 찾아 칭찬해요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: rightword-board
+  name: 다르다와 틀리다
+  url: https://arongstar.kr/-/tools/rightword-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 문법
+  units: ['국어 2-2-5']
+  emoji: 📖
+  description: "양말 무늬가 같지 않을 때와 사과 수를 잘못 말했을 때, 어떤 말을 쓸까요? 그림 두 장을 바꿔 보며 알맞은 낱말을 찾고 내 문장을 만들어요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: lookinto-board
+  name: 글 속 보물찾기
+  url: https://arongstar.kr/-/tools/lookinto-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 읽기와 매체
+  units: ['국어 2-2-3', '국어 2-2-6']
+  emoji: 🔎
+  description: "문이 열리는 영상을 소리 없이 보면 무엇을 놓칠까요? 글과 그림에 숨은 단서를 찾고, 영상의 소리를 껐다 켜 보고, 꼭 필요한 말만 모아 우리 반 포스터를 만들어요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: storymaker-board
+  name: 나도 이야기 작가
+  url: https://arongstar.kr/-/tools/storymaker-board/
+  category: 수업 앱
+  subject: 국어
+  grades: ['1-2']
+  area: 문학
+  units: ['국어 2-2-8', '국어 2-1-8']
+  emoji: 📖
+  description: "숲에서 찾은 알에서 누가 깨어날까요? 그림 카드 세 장을 모아 첫 문장을 만들고, 갈림길에서 이어질 일을 골라요. 처음과 가운데와 끝을 생각하며 내 이야기도 써요. 활동지는 A4 한 장. 2학년 국어, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: aboutme-board
+  name: 나는 이런 사람이에요
+  url: https://arongstar.kr/-/tools/aboutme-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-1-나']
+  emoji: 🌼
+  description: "내가 좋아하는 것과 잘하는 것을 담으면 어떤 꽃이 필까요? 아기 때와 지금을 견주고, 하루 습관과 몸으로 느끼는 마음을 살핀 뒤 내 꿈 이름표를 꾸며요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: forestfriend-board
+  name: 숲과 연못의 친구들
+  url: https://arongstar.kr/-/tools/forestfriend-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-1-자연']
+  emoji: 🌿
+  description: "개굴개굴 소리가 나는 물가와 반짝이는 길 끝에는 누가 숨어 있을까요? 숲과 연못의 친구들을 찾고, 서로 돕는 모습을 살펴본 뒤 고마운 마음을 글로 전해요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: mytown2-board
+  name: 우리 마을 한 바퀴
+  url: https://arongstar.kr/-/tools/mytown2-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-1-마을']
+  emoji: 🏘️
+  description: "왼쪽 길과 오른쪽 길 중 어디로 가야 고소한 빵 냄새가 날까요? 그림지도를 따라 이웃을 만나고, 가게에서 장을 본 뒤 내가 좋아하는 곳으로 친구를 초대해요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: worldtrip-board
+  name: 세계 친구들과 안녕
+  url: https://arongstar.kr/-/tools/worldtrip-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-1-세계']
+  emoji: 🧳
+  description: "다른 나라 친구도 우리처럼 제기를 찰까요? 여행 가방을 열어 여섯 나라의 인사와 음식을 만나고, 날씨에 맞게 집을 바꾸고, 닮은 놀이를 해 본 뒤 엽서를 써요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: fourseason-board
+  name: 계절이 바뀌면
+  url: https://arongstar.kr/-/tools/fourseason-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-2-계절']
+  emoji: 🍂
+  description: "분홍 꽃이 가득했던 나무는 겨울에 어떤 모습일까요? 달을 넘겨 나무를 살피고, 날씨에 맞는 옷을 챙기고, 계절의 소리와 빛깔을 두 줄 시에 담아요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: heroes2-board
+  name: 닮고 싶은 사람
+  url: https://arongstar.kr/-/tools/heroes2-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-2-인물']
+  emoji: 💌
+  description: "상자 속 붓과 거북선은 누구의 이야기를 들려줄까요? 실마리를 열어 옛사람이 한 일을 알아보고, 우리 둘레에서 고마운 분을 찾아 닮고 싶은 마음을 편지에 담아요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: handytool-board
+  name: 물건의 쓸모를 찾아서
+  url: https://arongstar.kr/-/tools/handytool-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-2-물건']
+  emoji: 🔍
+  description: "동그란 돋보기 속 작은 구멍들은 어떤 물건의 한 부분일까요? 그림을 펼쳐 쓸모를 알아보고, 상자에 바퀴를 달거나 작은 옷을 바꾸어 쓰며 내 발명품을 소개해요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능
+- id: memories-board
+  name: 우리 반 기억 상자
+  url: https://arongstar.kr/-/tools/memories-board/
+  category: 수업 앱
+  subject: 통합교과
+  grades: ['1-2']
+  area: 통합
+  units: ['통합교과 2-2-기억']
+  emoji: 📦
+  description: "통통 튀는 공 소리를 들으면 누구와 놀던 날이 떠오르나요? 봄부터 겨울까지 우리 반의 일을 기억 길에 놓고, 고마웠던 일과 달라진 내 모습을 카드에 담아요. 활동지는 A4 한 장. 2학년 통합교과, 가입 없이 무료."
+  use: 학생 활동 가능

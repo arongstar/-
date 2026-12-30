@@ -81,6 +81,6 @@ export const CATEGORY_ORDER = [
 ];
 
 // 「수업 앱」을 묶어 보여 주는 교과 순서
-export const SUBJECT_ORDER = ['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '학급 운영'];
+export const SUBJECT_ORDER = ['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '통합교과', '학급 운영'];
 export const GRADE_BANDS = ['1-2', '3-4', '5-6'] as const;
 export const gradeLabel = (g: string) => `${g.replace('-', '~')}학년`;

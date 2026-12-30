@@ -40,9 +40,12 @@ table.fit{border-collapse:collapse;width:100%}.fit td,.fit th{border:1px solid v
 @media(max-width:960px){#top{padding:.3em .5em}#tabs{flex-wrap:wrap}#stage{padding:.4em}#board{overflow:auto}.split{height:auto;grid-template-columns:1fr}.pic{height:auto}.pic #art>svg{height:auto;max-height:62vh}#cue{font-size:1.1em}.sep{display:none}.bins{height:auto;min-height:9em}}
 @media(max-width:600px){.bins.n4,.bins.n3{--n:2}.ops.c4{grid-template-columns:repeat(2,1fr)}}
 @page{size:A4;margin:12mm 14mm}
+@media(max-width:600px){.little #bar{gap:.3em;padding:.4em .3em}.little #bar .b{padding:.45em .5em;font-size:.88em;letter-spacing:-.03em}.little #bar .num{font-size:.9em}}
 @media print{html,body{height:auto;background:#fff;display:block}#top,#bar,#stage{display:none!important}#paper{position:static;width:auto;height:auto;overflow:visible;visibility:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* 적는 칸이 많으면 촘촘하게 */
 #card:has(.field~.field~.field~.field~.field) .field{margin:.12em 0;font-size:.95em;line-height:1.25}#card:has(.field~.field~.field~.field~.field) .field input,#card:has(.field~.field~.field~.field~.field) .field textarea{padding:.22em .5em;margin-top:0;min-height:40px}#card:has(.field~.field~.field~.field~.field) .q{margin-bottom:.1em}
+/* 1·2학년: 글자와 단추를 크게 */
+@media screen and (min-width:960px){.little .card{font-size:1.5em;gap:.55em}.little #tabs button{font-size:1.12em}.little #bar .b{font-size:1.1em}.little .card .b{min-height:max(56px,2.7em)}.little #cue{font-size:1.5em}.little .hint{font-size:.88em}}
 /* 앱들이 함께 쓰는 모양. 앱의 app.css 뒤에 붙는다. 화면에만 쓰고 인쇄에는 손대지 않는다. 기준은 docs/design.md */
 @media screen{
 :root{--main:#304b8e;--deep:#1f3266;--tint:#e4ecf8;--desk:#f5f3ea;--line:#c3cfe3;--edge:#8a9ab8;--lit:#ffd05c;--ink:var(--main);--text:#17202e;--soft:#46536a;--yes:#17603a;--yesbg:#e2f4e6;--no:#8f3a06;--nobg:#ffedd9}
@@ -134,7 +137,7 @@ function person(o = {}) {
   const light = (h, k = 0.3) => '#' + [1, 3, 5].map((i) => { const v = parseInt(six(h).slice(i, i + 2), 16); return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0'); }).join('');
   const body = o.coat ? '#ffffff' : top, w = adult ? 14 : 12, sy = adult ? 21 : 19, end = legs ? (adult ? 46 : 40) : 45;
   // 머리카락: 뒤쪽과 앞쪽
-  const back = { short: '', curly: '', cap: '', bob: p('M-14.500 -3Q-18 9 -14 14Q-8 17 0 16Q8 17 14 14Q18 9 14.500 -3Z', hc), tail: p('M-12 -8Q-23 -9 -22 3Q-21 11 -16 13Q-17 5 -12 1ZM12 -8Q23 -9 22 3Q21 11 16 13Q17 5 12 1Z', hc) }[hair];
+  const back = { short: '', curly: '', cap: '', bob: p('M-14.500 -3Q-17.500 5 -16 10.500Q-13 13.500 -8 11.500L-6 0H6L8 11.500Q13 13.500 16 10.500Q17.500 5 14.500 -3Z', hc), tail: p('M-12 -8Q-23 -9 -22 3Q-21 11 -16 13Q-17 5 -12 1ZM12 -8Q23 -9 22 3Q21 11 16 13Q17 5 12 1Z', hc) }[hair];
   const front = {
     short: p('M-14.600 1Q-17 -16 0 -17.500Q3 -21 6 -17Q17 -14 14.600 1Q13 -4 10.500 -6.500Q7 -4 3.500 -7Q-1 -4.500 -4.500 -7.500Q-8 -4 -11.500 -5.500Q-13.500 -3 -14.600 1Z', hc) + p('M-9 -12Q-5 -15 0 -14.800', 'none', 1.5, light(hc)),
     bob: p('M-15 4Q-18 -17 0 -17.500Q18 -17 15 4Q12.500 -1 11.500 -6.500Q3 -4 -3 -9.500Q-7 -4.500 -11.500 -5Q-12.500 0 -15 4Z', hc) + p('M-10 -11.500Q-6 -14.800 0 -14.800', 'none', 1.5, light(hc)),
@@ -273,7 +276,8 @@ function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누�
   };
 }
 
-function kit({ key, tabs }) {
+// little: 1·2학년 앱. 글자와 단추가 커지고, 한국어 목소리가 든 기기에서는 '읽어 주기' 단추가 생긴다
+function kit({ key, tabs, little = 0 }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
   const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
   const read = () => {
@@ -308,9 +312,12 @@ function kit({ key, tabs }) {
   const text = (e) => e?.matches?.('textarea[data-in],input[type="text"][data-in]'), bare = (h) => h.replace(/(<textarea[^>]*>)[^<]*(?=<\/textarea>)/g, '$1').replace(/<input[^>]*type="text"[^>]*>/g, (v) => v.replace(/ value="[^"]*"/, '')).replace(/(<label class="slide"><span>)[\s\S]*?(?=<\/span><input)/g, '$1');
   const fill = (el, h) => { const t = document.createElement('template'); t.innerHTML = h; const name = t.content.querySelectorAll('.slide>span'); el.querySelectorAll('.slide>span').forEach((e, i) => { if (name[i]) e.innerHTML = name[i].innerHTML; }); const from = [...t.content.querySelectorAll('[data-in]')].filter(text), to = [...el.querySelectorAll('[data-in]')].filter(text); to.forEach((e, i) => { if (from[i] && e.value !== from[i].value && !(typing && e === document.activeElement)) e.value = from[i].value; }); };
   const once = (el, h) => { if (el.h === h) return; if (el.h !== undefined && bare(el.h) === bare(h)) { fill(el, h); el.h = h; return; } if (typing && text(document.activeElement) && el.contains(document.activeElement)) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
+  const synth = little ? window.speechSynthesis : null, voice = () => synth?.getVoices().find((v) => /^ko/i.test(v.lang) && v.localService);
+  const aloud = () => { const v = voice(); if (!v) return; const l = [...document.querySelectorAll('#card .told,#card .q,#card .ops .b,#card .note')].map((e) => e.textContent.replace(/[✓↻◀▶↺]/g, ' ').trim()).filter(Boolean), u = new SpeechSynthesisUtterance((l.length ? l : [$('#cue').textContent]).join('. ')); synth.cancel(); u.voice = v; u.lang = v.lang; u.rate = 0.9; synth.speak(u); };
+  if (little) { document.body.classList.add('little'); synth?.addEventListener?.('voiceschanged', () => view()); addEventListener('pagehide', () => synth?.cancel()); }
   function bar() {
     const t = T(), n = t.sets?.length ?? 0, over = Boolean(t.done?.(c)), own = t.bar ? t.bar(c) : '';
-    return `${own}${own && n > 1 ? SEP : ''}${n > 1 ? `${btn('turn', '◀ 앞', { i: -1, name: '앞 문제' })}<b class="num">${c.i + 1} / ${n}</b>${btn('turn', '다음 ▶', { i: 1, cls: over ? 'go' : '', name: '다음 문제' })}` : ''}${(own || n > 1) && !(t.noredo && !t.sheet) ? SEP : ''}${t.noredo ? '' : btn('redo', '다시 하기')}${t.sheet ? btn('print', '활동지 인쇄') : ''}`;
+    return `${voice() ? btn('aloud', '읽어 주기') + SEP : ''}${own}${own && n > 1 ? SEP : ''}${n > 1 ? `${btn('turn', '◀ 앞', { i: -1, name: '앞 문제' })}<b class="num">${c.i + 1} / ${n}</b>${btn('turn', '다음 ▶', { i: 1, cls: over ? 'go' : '', name: '다음 문제' })}` : ''}${(own || n > 1) && !(t.noredo && !t.sheet) ? SEP : ''}${t.noredo ? '' : btn('redo', '다시 하기')}${t.sheet ? btn('print', '활동지 인쇄') : ''}`;
   }
   function view() {
     const t = T(), v = t.view(c), cue = full ? '이 브라우저에 저장하지 못했어요.' : typeof t.cue === 'function' ? t.cue(c) : t.cue;
@@ -321,9 +328,9 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val) && !(typing && e === document.activeElement)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const DO = { aloud, tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
   const act = (b) => {
-    const prev = D.tab, { act: a, i } = b.dataset;
+    const prev = D.tab, { act: a, i } = b.dataset; if (a !== 'aloud') synth?.cancel();
     if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
     const mine = keep();
     if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
