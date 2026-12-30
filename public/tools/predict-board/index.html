@@ -30,7 +30,7 @@ svg{user-select:none;-webkit-user-select:none}svg text{font-family:Body,"Malgun 
 .q{font-size:1.42em;font-weight:700;line-height:1.35}.told{font-size:1.15em}.hint{color:#46536a}.note{font-size:1.12em}.num{min-width:4em;text-align:center;font-size:1.15em}.sum{font-size:1.45em;font-weight:700}.item{background:var(--tint);border-radius:.5em;padding:.5em .7em}
 .slide{display:flex;gap:.6em;align-items:center;font-weight:700;flex:1 1 13em;min-height:44px}.slide span{white-space:nowrap}.slide input{flex:1;accent-color:var(--main);height:44px;min-width:6em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.frac i{font-style:normal;padding:0 .25em}.frac i+i{border-top:.09em solid}
-.bins{width:100%;height:100%;display:grid;gap:.5em;grid-template-columns:repeat(var(--n,3),1fr)}.bins.n2{--n:2}.bins.n3{--n:3}.bins.n4{--n:4}.bin{background:var(--tint);border-radius:.7em;padding:.5em;overflow:auto;display:flex;flex-direction:column;gap:.3em}.bin h2{font-size:1.2em;text-align:center;color:var(--deep)}.bin>p{text-align:center;font-size:.95em;color:#46536a}.bin li{background:#fff;border-radius:.45em;padding:.3em .55em;margin-top:.35em;box-shadow:0 0 0 1px var(--line);font-weight:700;font-size:1.04em}
+.bins{width:100%;height:100%;display:grid;gap:.5em;grid-template-columns:repeat(var(--n,3),1fr)}.bins.n2{--n:2}.bins.n3{--n:3}.bins.n4{--n:4}.bin{background:var(--tint);border-radius:.7em;padding:.5em;overflow:auto;display:flex;flex-direction:column;gap:.3em}.bin h2{font-size:1.2em;text-align:center;color:var(--deep)}.bin>p{text-align:center;font-size:.95em;color:#46536a}.bin li{background:#fff;border-radius:.45em;padding:.3em .55em;margin-top:.35em;box-shadow:0 0 0 1px var(--line);font-weight:700;font-size:1.04em}@media(min-width:960px){.bins.few h2{font-size:1.4em}.bins.few .bin>p{font-size:1.08em}.bins.few li{font-size:1.24em;padding:.5em .6em;margin-top:.45em}}
 #pic.list #art{align-items:stretch}.steps{margin:0;padding:.3em;list-style:none;width:100%;display:grid;gap:.4em;align-content:center}.steps.two{grid-template-columns:1fr 1fr;grid-auto-flow:row}.steps li{font-size:1.12em;display:flex;gap:.6em;align-items:center;border-radius:.6em;padding:.35em .6em;box-shadow:inset 0 0 0 1px var(--line);min-height:2.7em;font-weight:700}.steps i{font-style:normal;flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep)}.steps b{color:var(--deep)}.steps .in{background:var(--tint)}.steps .in i{background:var(--main);color:#fff}.steps .now{box-shadow:inset 0 0 0 .16em var(--main)}
 table.fit{border-collapse:collapse;width:100%}.fit td,.fit th{border:1px solid var(--line);padding:.3em .5em;text-align:center}.fit th{background:var(--tint)}
 .field{display:flex;flex-direction:column;gap:.15em;font-weight:700}.field input,.field textarea{border:0;box-shadow:inset 0 0 0 .1em var(--edge);border-radius:.5em;padding:.35em .6em;min-height:46px;width:100%;font-weight:500;background:#fff;resize:none}
@@ -40,9 +40,12 @@ table.fit{border-collapse:collapse;width:100%}.fit td,.fit th{border:1px solid v
 @media(max-width:960px){#top{padding:.3em .5em}#tabs{flex-wrap:wrap}#stage{padding:.4em}#board{overflow:auto}.split{height:auto;grid-template-columns:1fr}.pic{height:auto}.pic #art>svg{height:auto;max-height:62vh}#cue{font-size:1.1em}.sep{display:none}.bins{height:auto;min-height:9em}}
 @media(max-width:600px){.bins.n4,.bins.n3{--n:2}.ops.c4{grid-template-columns:repeat(2,1fr)}}
 @page{size:A4;margin:12mm 14mm}
+@media(max-width:600px){.little #bar{gap:.3em;padding:.4em .3em}.little #bar .b{padding:.45em .5em;font-size:.88em;letter-spacing:-.03em}.little #bar .num{font-size:.9em}}
 @media print{html,body{height:auto;background:#fff;display:block}#top,#bar,#stage{display:none!important}#paper{position:static;width:auto;height:auto;overflow:visible;visibility:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* 적는 칸이 많으면 촘촘하게 */
 #card:has(.field~.field~.field~.field~.field) .field{margin:.12em 0;font-size:.95em;line-height:1.25}#card:has(.field~.field~.field~.field~.field) .field input,#card:has(.field~.field~.field~.field~.field) .field textarea{padding:.22em .5em;margin-top:0;min-height:40px}#card:has(.field~.field~.field~.field~.field) .q{margin-bottom:.1em}
+/* 1·2학년: 글자와 단추를 크게 */
+@media screen and (min-width:960px){.little .card{font-size:1.5em;gap:.55em}.little #tabs button{font-size:1.12em}.little #bar .b{font-size:1.1em}.little .card .b{min-height:max(56px,2.7em)}.little #cue{font-size:1.5em}.little .hint{font-size:.88em}}
 /* 앱들이 함께 쓰는 모양. 앱의 app.css 뒤에 붙는다. 화면에만 쓰고 인쇄에는 손대지 않는다. 기준은 docs/design.md */
 @media screen{
 :root{--main:#304b8e;--deep:#1f3266;--tint:#e4ecf8;--desk:#f5f3ea;--line:#c3cfe3;--edge:#8a9ab8;--lit:#ffd05c;--ink:var(--main);--text:#17202e;--soft:#46536a;--yes:#17603a;--yesbg:#e2f4e6;--no:#8f3a06;--nobg:#ffedd9}
@@ -91,7 +94,7 @@ function person(o = {}) {
   const light = (h, k = 0.3) => '#' + [1, 3, 5].map((i) => { const v = parseInt(six(h).slice(i, i + 2), 16); return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0'); }).join('');
   const body = o.coat ? '#ffffff' : top, w = adult ? 14 : 12, sy = adult ? 21 : 19, end = legs ? (adult ? 46 : 40) : 45;
   // 머리카락: 뒤쪽과 앞쪽
-  const back = { short: '', curly: '', cap: '', bob: p('M-14.500 -3Q-18 9 -14 14Q-8 17 0 16Q8 17 14 14Q18 9 14.500 -3Z', hc), tail: p('M-12 -8Q-23 -9 -22 3Q-21 11 -16 13Q-17 5 -12 1ZM12 -8Q23 -9 22 3Q21 11 16 13Q17 5 12 1Z', hc) }[hair];
+  const back = { short: '', curly: '', cap: '', bob: p('M-14.500 -3Q-17.500 5 -16 10.500Q-13 13.500 -8 11.500L-6 0H6L8 11.500Q13 13.500 16 10.500Q17.500 5 14.500 -3Z', hc), tail: p('M-12 -8Q-23 -9 -22 3Q-21 11 -16 13Q-17 5 -12 1ZM12 -8Q23 -9 22 3Q21 11 16 13Q17 5 12 1Z', hc) }[hair];
   const front = {
     short: p('M-14.600 1Q-17 -16 0 -17.500Q3 -21 6 -17Q17 -14 14.600 1Q13 -4 10.500 -6.500Q7 -4 3.500 -7Q-1 -4.500 -4.500 -7.500Q-8 -4 -11.500 -5.500Q-13.500 -3 -14.600 1Z', hc) + p('M-9 -12Q-5 -15 0 -14.800', 'none', 1.5, light(hc)),
     bob: p('M-15 4Q-18 -17 0 -17.500Q18 -17 15 4Q12.500 -1 11.500 -6.500Q3 -4 -3 -9.500Q-7 -4.500 -11.500 -5Q-12.500 0 -15 4Z', hc) + p('M-10 -11.500Q-6 -14.800 0 -14.800', 'none', 1.5, light(hc)),
@@ -129,13 +132,15 @@ const SLOT = 'font:inherit;color:inherit;border:0;border-radius:.3em;padding:.12
 const cut = (t) => { let k = -1; return t.split(/(\{[^}]*\}|\[[^\]]*\])/).filter(Boolean).map((v) => (v[0] === '{' ? { t: v.slice(1, -1), k: (k += 1) } : v[0] === '[' ? { t: v.slice(1, -1), u: 1 } : { t: v })); };
 const plain = (t) => t.replace(/[{}[\]]/g, '');
 const sheetOf = (h, body) => `<div style="${PAPER}">${h ? `<p style="margin:0 0 .4em;font-size:1.35em;font-weight:800;color:#2f4b8f">${h}</p>` : ''}${body}</div>`;
+// 짧은 글은 종이 가운데에 더 크게 쓴다
+const textFit = (t, z) => (t.length < 44 ? `font-size:${(z * 1.35).toFixed(2)}em;text-align:center` : `font-size:${z}em`);
 /* 글에서 찾아 누르기. sets: [{ title, text, q, a, yes, no: [누를 곳마다] }] */
 function tapTab({ id, name, cue, sets, size = 1.95, block = 0, tip = '글을 소리 내어 읽고, 글 속에서 찾아 눌러요.', sheetEnd = '찾은 까닭을 써요.' }) {
   return {
     id, name, cue, sets, look: 'list', init: () => ({ pick: null }), done: (c) => c.s.pick === c.q.a,
     view(c) {
       const { q, s } = c, ok = s.pick === q.a;
-      return { art: sheetOf(q.title, `<div style="font-size:${size}em;line-height:1.75">${cut(block ? q.text.replace(/\n/g, '') : q.text).map((p) => (p.k === undefined ? (p.u ? `<b style="border-bottom:.16em solid #e58a3c">${esc(p.t)}</b>` : esc(p.t).replace(/\n/g, '<br>')) : `<button type="button" data-act="pick" data-i="${p.k}" aria-pressed="${s.pick === p.k}" style="${SLOT}${block ? 'text-align:left;display:block;width:100%;line-height:1.4;padding:.4em .5em;margin:.35em 0;' : ''}background:${s.pick !== p.k ? '#e6eefb' : ok ? '#bfe6c9' : '#fbd3bf'}">${esc(p.t)}</button>`)).join('')}</div>`),
+      return { art: sheetOf(q.title, `<div style="${block ? `font-size:${size}em` : textFit(q.text, size)};line-height:1.75">${cut(block ? q.text.replace(/\n/g, '') : q.text).map((p) => (p.k === undefined ? (p.u ? `<b style="border-bottom:.16em solid #e58a3c">${esc(p.t)}</b>` : esc(p.t).replace(/\n/g, '<br>')) : `<button type="button" data-act="pick" data-i="${p.k}" aria-pressed="${s.pick === p.k}" style="${SLOT}${block ? 'text-align:left;display:block;width:100%;line-height:1.4;padding:.4em .5em;margin:.35em 0;' : ''}background:${s.pick !== p.k ? '#e6eefb' : ok ? '#bfe6c9' : '#fbd3bf'}">${esc(p.t)}</button>`)).join('')}</div>`),
         card: `<p class="q">${q.q}</p>${s.pick === null ? `<p class="hint">${tip}</p>` : note(ok ? YES + q.yes : NO + q.no[s.pick])}` };
     },
     acts: { pick(c, i) { c.s.pick = Number(i); } },
@@ -150,7 +155,7 @@ function swapTab({ id, name, cue, sets, size = 1.95, art, sheet, free = '' }) {
     view(c) {
       const { q, s } = c, L = slots(q), bad = L.findIndex((p, i) => s.v[i] !== p.a), ok = this.done(c); let k = -1;
       const text = q.parts.map((p) => { if (typeof p === 'string') return esc(p).replace(/\n/g, '<br>'); k += 1; const w = !free && s.chk && s.v[k] !== p.a; return `<button type="button" data-act="turnw" data-i="${k}" aria-label="${esc(p.o[s.v[k]])}, 눌러서 바꾸기" style="${SLOT}font-weight:800;background:${w ? '#fbd3bf' : ok ? '#bfe6c9' : '#ffe39a'};box-shadow:0 .09em 0 #b58a1f">${esc(p.o[s.v[k]])} <span style="font-size:.7em">↻</span></button>`; }).join('');
-      const body = `<div style="font-size:${size}em;line-height:1.9">${text}</div>`;
+      const body = `<div style="${art ? `font-size:${size}em` : textFit(q.parts.map((p) => (typeof p === 'string' ? p : p.o[0])).join(''), size)};line-height:1.9">${text}</div>`;
       return { art: art ? art(q, s.v, L) : sheetOf(q.title, body), card: `<p class="q">${q.say}</p>${art ? body : ''}${free ? (ok ? note(q.yes) : `<p class="hint">${free}</p>`) : !s.chk ? '<p class="hint">노란 말을 누르면 다른 말로 바뀌어요. 모두 고르고 확인해요.</p>' : note(ok ? YES + q.yes : NO + L[bad].no)}` };
     },
     bar: (c) => (free ? '' : btn('check', '확인하기', { cls: 'go', off: c.s.chk === 1 })),
@@ -197,7 +202,7 @@ function sortTab({ id, name, cue, bins, sets, sheetEnd = '더 찾은 예를 써�
     id, name, cue, sets, look, single: 'put', init: (q) => ({ put: q.items.map(() => false), at: 0, miss: null, told: null }), done: (c) => c.s.put.every(Boolean),
     view(c) {
       const { q, s } = c, x = q.items[s.at], all = s.put.every(Boolean), left = s.put.filter((v) => !v).length;
-      return { art: `<div class="bins n${bins.length}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
+      return { art: `<div class="bins n${bins.length}${q.items.length < 7 ? ' few' : ''}">${bins.map((b) => col(c, b)).join('')}</div>`, card: `<p class="told">${q.title}</p>${all ? `<p class="q">모두 나누었어요.</p>${note(YES + s.told)}<p class="hint">왼쪽을 보며 같은 칸끼리 무엇이 닮았는지 말해 봐요.</p>` : `<p class="q item">${x.t}</p><div class="ops ${bins.length > 3 ? 'c2' : 'col'}">${bins.map((b) => btn('put', b.name, { i: b.id, on: s.miss === b.id })).join('')}</div>${s.miss ? note(NO + (x.hint ?? '다른 칸의 설명을 다시 읽어 봐요.')) : s.told ? note(YES + s.told) : '<p class="hint">어느 칸에 어울릴지 먼저 말해 봐요.</p>'}<p class="hint">남은 것 ${left}개</p>`}` };
     },
     acts: { put(c, i) { const { q, s } = c, x = q.items[s.at]; if (!x) return; if (x.b !== i) { s.miss = i; return; } s.put[s.at] = true; s.miss = null; s.told = `<b>‘${x.t}’</b> ${x.why}`; s.at = s.put.findIndex((v) => !v); if (s.at < 0) s.at = q.items.length - 1; } },
     sheet: () => `${kitHead(name)}<h2>1. 알맞은 칸의 이름을 써요. (${bins.map((b) => b.name).join(' · ')})</h2>${(split ? sets : [{ items: sets.flatMap((q) => q.items).slice(0, 14) }]).map((q) => `${split ? `<p><b>${q.title}</b></p>` : ''}<table class="left">${q.items.map((x) => `<tr><td>${x.t}</td><td class="ans"></td></tr>`).join('')}</table>`).join('')}<h2>2. ${sheetEnd}</h2>${lines(2)}</article>`,
@@ -233,7 +238,8 @@ function writeTab({ id, name, cue, title, fields, art, tip = '이름처럼 누�
   };
 }
 
-function kit({ key, tabs }) {
+// little: 1·2학년 앱. 글자와 단추가 커지고, 한국어 목소리가 든 기기에서는 '읽어 주기' 단추가 생긴다
+function kit({ key, tabs, little = 0 }) {
   const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)');
   const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
   const read = () => {
@@ -268,9 +274,12 @@ function kit({ key, tabs }) {
   const text = (e) => e?.matches?.('textarea[data-in],input[type="text"][data-in]'), bare = (h) => h.replace(/(<textarea[^>]*>)[^<]*(?=<\/textarea>)/g, '$1').replace(/<input[^>]*type="text"[^>]*>/g, (v) => v.replace(/ value="[^"]*"/, '')).replace(/(<label class="slide"><span>)[\s\S]*?(?=<\/span><input)/g, '$1');
   const fill = (el, h) => { const t = document.createElement('template'); t.innerHTML = h; const name = t.content.querySelectorAll('.slide>span'); el.querySelectorAll('.slide>span').forEach((e, i) => { if (name[i]) e.innerHTML = name[i].innerHTML; }); const from = [...t.content.querySelectorAll('[data-in]')].filter(text), to = [...el.querySelectorAll('[data-in]')].filter(text); to.forEach((e, i) => { if (from[i] && e.value !== from[i].value && !(typing && e === document.activeElement)) e.value = from[i].value; }); };
   const once = (el, h) => { if (el.h === h) return; if (el.h !== undefined && bare(el.h) === bare(h)) { fill(el, h); el.h = h; return; } if (typing && text(document.activeElement) && el.contains(document.activeElement)) return; const f = el.contains(document.activeElement) ? document.activeElement : null, q = f && (f.dataset.in ? `[data-in="${f.dataset.in}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.i === undefined ? '' : `[data-i="${CSS.escape(f.dataset.i)}"]`}` : ''), sel = f && f.selectionStart; el.innerHTML = h; el.h = h; if (q) { const n = el.querySelector(q); n?.focus({ preventScroll: true }); if (n && typeof sel === 'number') try { n.setSelectionRange(sel, sel); } catch { /* 글자 칸이 아님 */ } } };
+  const synth = little ? window.speechSynthesis : null, voice = () => synth?.getVoices().find((v) => /^ko/i.test(v.lang) && v.localService);
+  const aloud = () => { const v = voice(); if (!v) return; const l = [...document.querySelectorAll('#card .told,#card .q,#card .ops .b,#card .note')].map((e) => e.textContent.replace(/[✓↻◀▶↺]/g, ' ').trim()).filter(Boolean), u = new SpeechSynthesisUtterance((l.length ? l : [$('#cue').textContent]).join('. ')); synth.cancel(); u.voice = v; u.lang = v.lang; u.rate = 0.9; synth.speak(u); };
+  if (little) { document.body.classList.add('little'); synth?.addEventListener?.('voiceschanged', () => view()); addEventListener('pagehide', () => synth?.cancel()); }
   function bar() {
     const t = T(), n = t.sets?.length ?? 0, over = Boolean(t.done?.(c)), own = t.bar ? t.bar(c) : '';
-    return `${own}${own && n > 1 ? SEP : ''}${n > 1 ? `${btn('turn', '◀ 앞', { i: -1, name: '앞 문제' })}<b class="num">${c.i + 1} / ${n}</b>${btn('turn', '다음 ▶', { i: 1, cls: over ? 'go' : '', name: '다음 문제' })}` : ''}${(own || n > 1) && !(t.noredo && !t.sheet) ? SEP : ''}${t.noredo ? '' : btn('redo', '다시 하기')}${t.sheet ? btn('print', '활동지 인쇄') : ''}`;
+    return `${voice() ? btn('aloud', '읽어 주기') + SEP : ''}${own}${own && n > 1 ? SEP : ''}${n > 1 ? `${btn('turn', '◀ 앞', { i: -1, name: '앞 문제' })}<b class="num">${c.i + 1} / ${n}</b>${btn('turn', '다음 ▶', { i: 1, cls: over ? 'go' : '', name: '다음 문제' })}` : ''}${(own || n > 1) && !(t.noredo && !t.sheet) ? SEP : ''}${t.noredo ? '' : btn('redo', '다시 하기')}${t.sheet ? btn('print', '활동지 인쇄') : ''}`;
   }
   function view() {
     const t = T(), v = t.view(c), cue = full ? '이 브라우저에 저장하지 못했어요.' : typeof t.cue === 'function' ? t.cue(c) : t.cue;
@@ -281,9 +290,9 @@ function kit({ key, tabs }) {
     for (const e of document.querySelectorAll('[data-in]')) { const val = t.value ? t.value(c, e.dataset.in) : c.s[e.dataset.in]; if (val !== undefined && e.value !== String(val) && !(typing && e === document.activeElement)) e.value = val; }
   }
   function paper() { const t = T(); $('#paper').innerHTML = t.sheet ? t.sheet(c) : ''; const el = $('.page'); if (!el) return; el.style.zoom = ''; const r = el.getBoundingClientRect(), max = (r.width / 182) * 270; if (r.height > max) el.style.zoom = Math.max(0.5, max / r.height); }
-  const DO = { tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
+  const DO = { aloud, tab(i) { D.tab = i; }, turn(i) { const n = T().sets.length; D.at[D.tab] = (c.i + Number(i) + n) % n; fresh(); }, redo() { fresh(); T().redo?.(c); }, print() { paper(); window.print(); } };
   const act = (b) => {
-    const prev = D.tab, { act: a, i } = b.dataset;
+    const prev = D.tab, { act: a, i } = b.dataset; if (a !== 'aloud') synth?.cancel();
     if (DO[a]) DO[a](i); else T().acts?.[a]?.(c, i);
     const mine = keep();
     if (D.tab !== prev) { const t = T(); if (mine && t.load) load(t, mine); fresh(); $('#board').scrollTop = 0; }
@@ -307,7 +316,8 @@ const page = (t, body) => `${kitHead(t)}${body}</article>`;
 // 여러 앱이 함께 쓰는 그림 도구. people.js 뒤에 붙인다
 const INK = '#17202e';
 const T = (x, y, s, z = 16, c = INK, a = 'middle') => `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}">${s}</text>`;
-const board = (s, n, v = '0 0 460 300', bg = '#eef3fa') => { const [x, y, w, h] = v.split(' ').map(Number); return `<svg viewBox="${v}" role="img" aria-label="${n}" style="overflow:hidden;border-radius:14px">${bg ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>` : ''}${s}</svg>`; };
+// 화면 비율이 달라도 그림이 틀 밖으로 나가지 않게 테두리에서 자른다
+const board = (s, n, v = '0 0 460 300', bg = '#eef3fa') => { const [x, y, w, h] = v.split(' ').map(Number), id = `frame${v.replace(/[^\d]+/g, '_')}`; return `<svg viewBox="${v}" role="img" aria-label="${n}" style="overflow:hidden;border-radius:14px">${bg ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>` : ''}<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${s}</g></svg>`; };
 const who = (x, y, s, o) => `<g transform="translate(${x} ${y}) scale(${s})">${person({ legs: 1, ...o })}</g>`;
 // 글을 낱말에서 끊어 n자 안팎의 줄로 나눈다
 function rows(s, n, max = 9) { const out = ['']; for (const w of String(s).split(/\s+/).filter(Boolean)) { let v = w; while (v.length > n) { if (out[out.length - 1]) out.push(''); out[out.length - 1] = v.slice(0, n); v = v.slice(n); out.push(''); } const l = out[out.length - 1]; if ((l + ' ' + v).trim().length > n) out.push(v); else out[out.length - 1] = `${l} ${v}`.trim(); } const l = out.filter(Boolean); if (l.length > max) { l.length = max; l[max - 1] = `${l[max - 1].slice(0, n - 1)}…`; } return l; }

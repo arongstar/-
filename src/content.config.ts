@@ -47,7 +47,7 @@ const sites = defineCollection({
     category: z.string(),
     description: z.string(),
     // 「수업 앱」에만 적는다: 교과 · 학년군('1-2', '3-4', '5-6') · 영역 · 그림이 없을 때 쓸 이모지
-    subject: z.enum(['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '학급 운영']).optional(),
+    subject: z.enum(['국어', '수학', '사회', '과학', '영어', '음악', '미술', '도덕', '체육', '실과', '통합교과', '학급 운영']).optional(),
     grades: z.array(z.enum(['1-2', '3-4', '5-6'])).default([]),
     area: z.string().optional(),
     // 맞는 단원: '교과 학년-학기-단원' (도덕 · 실과는 '교과 학년-단원', 영어는 '영어 학년')
